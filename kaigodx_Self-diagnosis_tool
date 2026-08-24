@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>介護DX指数 KDXI｜生産性向上・ICT化率 自己診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12232b;
+    --paper:#f3f6f4;
+    --card:#ffffff;
+    --line:#d8e2df;
+    --deep:#0f3d3e;
+    --teal:#1c6e6a;
+    --teal-soft:#e4efec;
+    --amber:#c9832b;
+    --amber-soft:#f6ead4;
+    --red:#b5442f;
+    --red-soft:#f6e2dc;
+    --green:#2e7d4f;
+    --green-soft:#e1efe3;
+    --shadow: 0 10px 30px -18px rgba(15,61,62,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 90% -10%, #e7f0ec 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+    line-height:1.7;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HEADER ---------- */
+  header.hero{
+    background:
+      linear-gradient(180deg, var(--deep) 0%, #123f3d 62%, #0e3230 100%);
+    color:#f2f7f4;
+    padding:56px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 64px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:920px;margin:0 auto;padding:0 24px;position:relative;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-size:12.5px; letter-spacing:.14em; font-weight:700;
+    color:#bfe3d6; text-transform:uppercase;
+    border:1px solid rgba(191,227,214,0.35);
+    padding:5px 12px; border-radius:999px;
+    background:rgba(191,227,214,0.06);
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#7fd9b4;box-shadow:0 0 0 3px rgba(127,217,180,0.18);}
+  h1{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-weight:900;
+    font-size:clamp(28px,4.6vw,42px);
+    margin:20px 0 10px;
+    letter-spacing:.01em;
+  }
+  h1 small{
+    display:block; font-size:.42em; font-weight:600; color:#a9cfc2; margin-top:8px; letter-spacing:.05em;
+  }
+  .hero-desc{max-width:56ch; color:#cfe4dd; font-size:13px;}
+  .hero-desc br{content:""; display:block; margin-top:2px;}
+  /* ---------- SECTIONS ---------- */
+  main{max-width:920px;margin:0 auto;padding:0 24px;}
+  .intro-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:26px 28px; margin-top:-34px; box-shadow:var(--shadow);
+    font-size:14.5px; color:#33484a;
+  }
+  .intro-card b{color:var(--deep);}
+  .section-head{
+    display:flex; align-items:baseline; gap:14px; margin:56px 0 22px;
+  }
+  .section-head .idx{
+    font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:13px;
+    color:var(--teal); border:1px solid var(--teal); border-radius:999px; padding:4px 12px;
+    letter-spacing:.06em;
+  }
+  .section-head h2{font-family:'Zen Kaku Gothic New',sans-serif; font-size:21px; margin:0; color:var(--deep);}
+
+  /* ---------- QUESTION CARD ---------- */
+  .q-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:24px 26px; margin-bottom:16px; box-shadow:var(--shadow);
+    position:relative;
+  }
+  .q-top{display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:4px;}
+  .q-top-left{display:flex; align-items:center; gap:14px;}
+  .q-icon{
+    flex:none; width:44px; height:44px; border-radius:12px;
+    background:var(--teal-soft); border:1px solid #cfe3de;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--teal);
+  }
+  .q-icon svg{width:24px; height:24px; stroke:var(--teal); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+  .q-title{font-family:'Zen Kaku Gothic New',sans-serif; font-weight:700; font-size:16.5px; color:var(--ink);}
+  .q-weight{
+    flex:none; font-size:11.5px; font-weight:700; color:var(--teal);
+    background:var(--teal-soft); border-radius:8px; padding:4px 9px; white-space:nowrap;
+  }
+  .q-method{font-size:13px; color:#5c7370; margin:4px 0 16px;}
+  .q-method span{color:var(--teal); font-weight:600;}
+  .levels{display:flex; flex-direction:column; gap:8px;}
+  .level{
+    display:flex; align-items:center; gap:12px;
+    border:1px solid var(--line); border-radius:10px; padding:10px 14px;
+    cursor:pointer; transition:.15s border-color, .15s background;
+    font-size:13.6px;
+  }
+  .level:hover{border-color:var(--teal);}
+  .level input{accent-color:var(--teal); width:16px; height:16px; flex:none;}
+  .level .lv-score{
+    flex:none; font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:12px;
+    color:#8aa39f; width:34px;
+  }
+  .level.checked{border-color:var(--teal); background:var(--teal-soft);}
+  .level.checked .lv-score{color:var(--deep);}
+
+  /* ---------- RESULT ---------- */
+  #result{
+    margin-top:60px; scroll-margin-top:24px;
+  }
+  .score-panel{
+    background:linear-gradient(160deg, var(--deep), #164c48 70%);
+    color:#f2f7f4; border-radius:20px; padding:38px 34px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .score-panel::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+    border-radius:50%; background:radial-gradient(circle, rgba(127,217,180,0.28), transparent 70%);
+  }
+  .score-flex{display:flex; align-items:center; gap:34px; flex-wrap:wrap; position:relative;}
+  .score-ring{position:relative; width:168px; height:168px; flex:none;}
+  .score-ring svg{transform:rotate(-90deg);}
+  .score-ring .bg{stroke:rgba(255,255,255,0.14);}
+  .score-ring .fg{stroke:#7fd9b4; stroke-linecap:round; transition:stroke-dashoffset .8s ease;}
+  .score-ring .center{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .score-ring .center .num{font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:40px;}
+  .score-ring .center .den{font-size:11px; color:#bfe3d6; letter-spacing:.05em;}
+  .score-verdict{font-family:'Zen Kaku Gothic New',sans-serif; font-weight:900; font-size:22px; margin:0 0 6px;}
+  .score-sub{color:#cfe4dd; font-size:13.6px; max-width:44ch;}
+  .badge-pass{display:inline-block; margin-top:12px; font-size:12px; font-weight:700; letter-spacing:.04em;
+    padding:5px 12px; border-radius:999px; border:1px solid rgba(127,217,180,0.5); color:#bfe3d6;}
+
+  .breakdown{margin-top:28px;}
+  .bd-row{display:grid; grid-template-columns:190px 1fr 52px; align-items:center; gap:12px; margin-bottom:10px; font-size:13px;}
+  .bd-label{color:#f2f7f4; font-weight:600;}
+  .bd-bar-bg{height:9px; border-radius:999px; background:rgba(255,255,255,0.16); overflow:hidden;}
+  .bd-bar-fg{height:100%; border-radius:999px; background:linear-gradient(90deg,#7fd9b4,#bfe3d6);}
+  .bd-val{text-align:right; font-weight:700; color:#f2f7f4; font-family:'Zen Kaku Gothic New',sans-serif;}
+
+  .advice{
+    margin-top:34px; background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:24px 26px; box-shadow:var(--shadow);
+  }
+  .advice h3{font-family:'Zen Kaku Gothic New',sans-serif; margin:0 0 4px; font-size:16.5px; color:var(--deep);}
+  .advice .lead{font-size:12.5px; color:#6a827e; margin:0 0 14px;}
+  .advice ul{margin:0; padding-left:0; list-style:none;}
+  .advice li{
+    display:flex; gap:12px; padding:16px 0; border-top:1px solid var(--line); font-size:14px;
+    align-items:flex-start;
+  }
+  .advice li:first-child{border-top:none; padding-top:2px;}
+  .advice .tag{
+    flex:none; font-size:11px; font-weight:700; padding:3px 9px; border-radius:7px; height:fit-content;
+    font-family:'Zen Kaku Gothic New',sans-serif; margin-top:2px;
+  }
+  .tag.low{background:var(--red-soft); color:var(--red);}
+  .tag.mid{background:var(--amber-soft); color:var(--amber);}
+  .tag.good{background:var(--green-soft); color:var(--green);}
+  .advice-body{flex:1; min-width:0;}
+  .advice-head{font-weight:700; color:var(--ink); margin-bottom:10px;}
+  .advice-block{font-size:13.4px; line-height:1.75; padding:10px 13px; border-radius:9px; margin-bottom:8px;}
+  .advice-block:last-child{margin-bottom:0;}
+  .advice-block b{display:block; font-size:11px; font-weight:700; letter-spacing:.03em; margin-bottom:3px;}
+  .advice-block.problem{background:var(--red-soft); color:#7a3325;}
+  .advice-block.problem b{color:var(--red);}
+  .advice-block.solution{background:var(--teal-soft); color:#1d3f3c;}
+  .advice-block.solution b{color:var(--teal);}
+  .advice-block.praise{background:var(--green-soft); color:#1e4a30;}
+  .advice-block.praise b{color:var(--green);}
+
+  .actions{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;}
+  button{
+    font-family:'Zen Kaku Gothic New',sans-serif; font-weight:700; font-size:14px;
+    border-radius:10px; padding:13px 22px; cursor:pointer; border:none;
+  }
+  #calcBtn{background:var(--teal); color:#fff; box-shadow:0 8px 18px -8px rgba(28,110,106,0.6);}
+  #calcBtn:hover{background:var(--deep);}
+  #printBtn, #resetBtn{background:transparent; border:1px solid var(--line); color:#33484a;}
+  #printBtn:hover, #resetBtn:hover{border-color:var(--teal); color:var(--teal);}
+  #progress{
+    position:sticky; top:0; z-index:20; height:4px; background:var(--line);
+  }
+  #progress-fg{height:100%; width:0%; background:var(--teal); transition:width .2s;}
+
+  footer{max-width:920px;margin:70px auto 0;padding:24px 24px 0; border-top:1px solid var(--line);
+    font-size:12px; color:#7a908c;}
+
+  @media (max-width:640px){
+    .bd-row{grid-template-columns:1fr; row-gap:6px;}
+    .bd-val{text-align:left;}
+    .score-flex{flex-direction:column; align-items:flex-start;}
+  }
+  @media print{
+    @page{ size: A4; margin: 14mm; }
+    html, body{
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color-adjust: exact;
+    }
+    header.hero, .actions, #progress{display:none;}
+    body{background:#fff; padding:0; font-size:12px;}
+    .wrap, main{max-width:100%; padding:0;}
+    main{margin-top:0;}
+
+    /* 設問部分はコンパクトに、改ページ跨ぎを抑制 */
+    .section-head{margin:18px 0 12px;}
+    .q-card{padding:14px 16px; margin-bottom:10px; box-shadow:none; border:1px solid #cfd8d6; break-inside:avoid;}
+    .q-method{margin-bottom:10px;}
+    .levels{gap:5px;}
+    .level{padding:6px 10px;}
+    .level.checked{background:var(--teal-soft) !important;}
+
+    /* 診断結果は新しいページから開始 */
+    #result{
+      display:block !important;
+      break-before: page;
+      page-break-before: always;
+      margin-top:0;
+    }
+    .score-panel{
+      break-inside:avoid;
+      box-shadow:none;
+      background:linear-gradient(160deg, var(--deep), #164c48 70%) !important;
+    }
+    .breakdown, .advice{break-inside:avoid;}
+    .bd-item{break-inside:avoid;}
+    .advice li{break-inside:avoid;}
+    .q-card, .intro-card, .advice{box-shadow:none;}
+    footer{margin-top:24px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"><div id="progress-fg"></div></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span>KAIGO DX INDEX ／ 生産性向上ガイドライン準拠</span>
+    <h1>介護DX指数 診断シート<small>厚労省「介護サービス事業における生産性向上（業務改善）に資するガイドライン」の実践事例に基づく自己採点ツール</small></h1>
+    <p class="hero-desc">10の設問に回答するだけで、ペーパーレス化・ICT化・<br>業務時間削減・コスト・ケアの質を軸にした<br>「KDXIスコア（100点満点）」を自動算出します。<br>合格ラインは50点です。</p>
+  </div>
+</header>
+
+<main>
+  <div class="section-head"><span class="idx">01–03</span><h2>ペーパーレス・ICT基盤</h2></div>
+  <div id="q-group-1"></div>
+
+  <div class="section-head"><span class="idx">04–06</span><h2>業務時間・情報共有の効率化</h2></div>
+  <div id="q-group-2"></div>
+
+  <div class="section-head"><span class="idx">07–08</span><h2>コストとケアの質</h2></div>
+  <div id="q-group-3"></div>
+
+  <div class="section-head"><span class="idx">09–10</span><h2>定着の仕組み（手順書・PDCA）</h2></div>
+  <div id="q-group-4"></div>
+
+  <div class="actions">
+    <button id="calcBtn">スコアを計算する →</button>
+    <button id="resetBtn">回答をリセット</button>
+    <button id="printBtn">この結果を印刷 / PDF保存</button>
+  </div>
+
+  <section id="result" style="display:none;">
+    <div class="section-head"><span class="idx">RESULT</span><h2>診断結果</h2></div>
+
+    <div class="score-panel">
+      <div class="score-flex">
+        <div class="score-ring">
+          <svg width="168" height="168" viewBox="0 0 168 168">
+            <circle class="bg" cx="84" cy="84" r="74" fill="none" stroke-width="14"/>
+            <circle class="fg" id="ringFg" cx="84" cy="84" r="74" fill="none" stroke-width="14"
+              stroke-dasharray="464.9" stroke-dashoffset="464.9"/>
+          </svg>
+          <div class="center">
+            <div class="num" id="scoreNum">0</div>
+            <div class="den">/ 100点</div>
+          </div>
+        </div>
+        <div>
+          <p class="score-verdict" id="verdictTitle">未診断</p>
+          <p class="score-sub" id="verdictSub">設問に回答し、スコアを計算してください。</p>
+          <span class="badge-pass" id="passBadge">基準：50点</span>
+        </div>
+      </div>
+
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+
+    <div class="advice">
+      <h3>設問ごとのコメント</h3>
+      <p class="lead">達成率が低い項目から順に表示しています。Lv.0〜2はガイドラインをもとにした問題点と改善のポイントを、Lv.3〜4は他の設問と比較した称賛コメントと、より効果を高めるための発展的なアイデアを表示します。</p>
+      <ul id="adviceList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  本ツールは厚生労働省「介護サービス事業における生産性向上（業務改善）に資するガイドライン（令和6年度改訂版・施設系サービス）」の事例区分（職場環境の整備／業務の明確化と役割分担／手順書の作成／記録・報告様式の工夫／情報共有の工夫／OJTの仕組みづくり／理念・行動指標の徹底）を参考に構成した独自の自己診断シートです。算出値は目安であり、公式の効果測定を代替するものではありません。
+</footer>
+
+<script>
+/* ==========================================================
+   データ定義：10設問（重要度ウエイト合計=100点）
+   levels: 5段階（0〜4）。selectedIndex/4 × weight = 獲得点
+   ========================================================== */
+const QUESTIONS = [
+  {
+    id:"q1", group:1, weight:11,
+    title:"① ペーパーレス率（帳票の電子化）",
+    method:"測定方法：<span>電子化した帳票数 ÷ 全帳票数</span>（介護記録・申し送り・ケアプラン等）",
+    levels:[
+      "紙帳票が中心。電子化はほぼ0〜20%",
+      "一部帳票（勤務表など）のみ電子化。20〜40%",
+      "主要帳票の半分程度が電子化。40〜60%",
+      "多くの帳票がタブレット等で電子化。60〜80%",
+      "帳票の80%以上が電子化され、印刷はほぼ不要"
+    ]
+  },
+  {
+    id:"q2", group:1, weight:11,
+    title:"② ICT化率（業務全体のICT対応割合）",
+    method:"測定方法：<span>ICTで運用できている業務数 ÷ 全業務数</span>（記録・バイタル・シフト・請求等）",
+    levels:[
+      "ICT機器はほぼ未導入",
+      "記録システムなど一部のみ導入",
+      "主要業務の半分程度がICT対応",
+      "記録・シフト・情報共有など大半がICT対応",
+      "業務の90%以上がICTで運用され、紙運用は例外的"
+    ]
+  },
+  {
+    id:"q3", group:1, weight:6,
+    title:"③ 業務時間調査・見える化の実施状況",
+    method:"測定方法：<span>タイムスタディ／気づきシート等によるムリ・ムラ・ムダ（3M）の可視化</span>の実施度",
+    levels:[
+      "業務時間を調査したことがない",
+      "一部職員・一部業務のみ調査したことがある",
+      "全職員対象に単発で調査を実施した",
+      "定期的（半年〜年1回）に調査し3Mを洗い出している",
+      "調査結果をもとに業務分担表・シフトを継続的に見直している"
+    ]
+  },
+  {
+    id:"q4", group:2, weight:16,
+    title:"④ 記録業務時間の削減率",
+    method:"測定方法：<span>導入前後の1人当たり記録時間の比較</span>（分/日）",
+    levels:[
+      "削減効果は測定していない、または未削減",
+      "10%未満の削減",
+      "10〜25%の削減",
+      "25〜40%の削減",
+      "40%以上の削減、または記録がリアルタイム化された"
+    ]
+  },
+  {
+    id:"q5", group:2, weight:8,
+    title:"⑤ 情報共有の迅速化（インカム・チャット・スマホ集約）",
+    method:"測定方法：<span>申し送り・情報共有にかかる時間の短縮</span>と機器の一元化状況",
+    levels:[
+      "口頭・PHS・内線が中心で情報伝達に時間差がある",
+      "一部フロアでインカム等を試験導入",
+      "全フロアでインカム等を導入したがルール未整備",
+      "チャンネル設計・運用ルールがあり混線が少ない",
+      "端末を1台に集約し、申し送り時間が大幅に短縮された"
+    ]
+  },
+  {
+    id:"q6", group:2, weight:9,
+    title:"⑥ 介護ロボット・見守り／排泄予測機器の活用度",
+    method:"測定方法：<span>導入台数・活用委員会の有無</span>と夜間巡視・体位変換等の負担軽減効果",
+    levels:[
+      "介護ロボット・見守り機器は未導入",
+      "モニター導入のみで現場活用が進んでいない",
+      "一部ユニットで見守り・排泄予測機器等を活用",
+      "複数機器を導入し、委員会等で活用を推進している",
+      "データに基づきケア内容（訪室・誘導等）を継続的に最適化している"
+    ]
+  },
+  {
+    id:"q7", group:3, weight:9,
+    title:"⑦ コスト削減率（紙・印刷・保管費）",
+    method:"測定方法：<span>年間の紙代・印刷代・保管コストの削減額／削減率</span>",
+    levels:[
+      "コストは測定していない、または未削減",
+      "10%未満の削減",
+      "10〜30%の削減",
+      "30〜50%の削減",
+      "50%以上の削減、または保管スペースを他用途に転用できた"
+    ]
+  },
+  {
+    id:"q8", group:3, weight:13,
+    title:"⑧ ケアの質・安全性（事故・ヒヤリハット・誤薬等）",
+    method:"測定方法：<span>ヒヤリハット・誤薬・転倒等の件数の増減</span>（ICT/情報共有導入前後）",
+    levels:[
+      "件数は横ばい、または悪化・未測定",
+      "特定の項目でわずかに改善が見られる",
+      "全体で10〜20%程度の減少",
+      "全体で20〜40%程度の減少",
+      "40%以上の減少、または重大事故がゼロを継続"
+    ]
+  },
+  {
+    id:"q9", group:4, weight:9,
+    title:"⑨ 手順書・マニュアルの整備とOJTの仕組み化",
+    method:"測定方法：<span>フロー図付き手順書の整備率</span>と新人教育の標準化度",
+    levels:[
+      "手順書はなく、口頭・経験頼みで教育している",
+      "一部業務のみ文書化されている（文字中心）",
+      "主要業務は手順書化されているが更新されていない",
+      "写真・フロー図付きの手順書があり定期的に見直している",
+      "手順書がOJT・気づきシート等と連動し継続的に改善されている"
+    ]
+  },
+  {
+    id:"q10", group:4, weight:8,
+    title:"⑩ 定期的な振り返り（PDCA）と理念の浸透",
+    method:"測定方法：<span>導入機器・取組の振り返り頻度</span>と、理念・行動指針の職員周知度",
+    levels:[
+      "導入後の振り返りは行っていない",
+      "課題が出たときのみ場当たり的に見直す",
+      "年1回程度、委員会等で振り返りを実施",
+      "定期的に振り返り、実行計画を練り直している",
+      "PDCAが定着し、理念・行動指針が現場の判断基準として機能している"
+    ]
+  }
+];
+
+const TOTAL_WEIGHT = QUESTIONS.reduce((s,q)=>s+q.weight,0); // = 100
+
+/* ==========================================================
+   レベル別アドバイス ＆ ガイドライン参照
+   （厚労省「介護サービス事業における生産性向上（業務改善）に
+   資するガイドライン」施設系サービスの事例番号・掲載ページに対応）
+   ========================================================== */
+const ADVICE = {
+  q1: { // ペーパーレス率
+    problem: "紙帳票の廃棄基準や保管ルールが定まっておらず、書類が増え続けて収納・検索に時間がかかっている、あるいは電子化を進めても紙の運用が並行して残り二重管理になっている状態が典型的な課題です。",
+    steps: [
+      "紙帳票を全量洗い出し、廃棄基準と保管ルールを明文化しましょう。使用頻度の低い帳票から電子化を検討します。",
+      "重複入力や転記が発生している帳票を特定し、統合できるものがないか整理しましょう。",
+      "スマートフォン・タブレットで直接入力できる帳票を増やし、選択式・音声入力で記入の手間を減らしましょう。",
+      "残る紙帳票について「本当に紙で保管する必要があるか」を再確認し、電子保存への移行ルールを整えましょう。",
+      "現状の電子化水準を維持しつつ、記録・情報共有・請求まで一気通貫で扱う統合支援システムの導入も検討しましょう。"
+    ],
+    bonus: [
+      "他の項目と比べても電子化は着実に進んでいます。次は記入者ごとに表現がばらつきやすい自由記述欄を定型フォーマット化し、集計・分析にそのまま使えるデータへ磨き込みましょう。",
+      "電子化率は最上位水準です。ここからは記録を「作る」だけでなく、蓄積データをAIで解析して事故予兆の把握やケアの効果測定に活かす「使う」フェーズに進むと、他施設との差がさらに広がります。"
+    ]
+  },
+  q2: { // ICT化率
+    problem: "「助成金が出るから」など目的が曖昧なままICT機器を導入し、現場でどう使うかが共有されずモニターとして放置されてしまう状態が典型的な課題です。",
+    steps: [
+      "現状の全業務を洗い出し、ICT化できる業務とできない業務を仕分けしましょう。",
+      "記録・シフト作成など負担の大きい業務から優先的にICTツールを試験導入しましょう。",
+      "導入したICTツールの活用ルールを定め、説明会や指導役の配置で全職員が使いこなせるようにしましょう。",
+      "ICT・介護ロボット・介護助手の活用を組み合わせ、人員配置の見直しまで踏み込みましょう。",
+      "定期的にICT活用状況を振り返り、新たな機器・システムへの追加投資を検討しましょう。"
+    ],
+    bonus: [
+      "ICT活用は施設全体に定着してきています。次は複数のICTツール間でデータを連携させ、二重入力をなくす「システム間連携」に着手すると、さらに効果が広がります。",
+      "ICT化はほぼ完了しています。今後は職員一人ひとりの活用スキルに差が出ていないか点検し、得意な職員が教える仕組みや簡単なリテラシー研修を設けることで、効果を組織全体で均質化しましょう。"
+    ]
+  },
+  q3: { // 業務時間調査
+    problem: "感覚や慣習に頼って業務が分担されており、特定の職員に業務が偏っていたり、本来不要になった作業が惰性で続いていたりしても、誰も気づけない状態が典型的な課題です。",
+    steps: [
+      "異なる2日間（繁忙日・通常日）で全職員の業務を10分単位で記録する業務時間調査を実施しましょう。",
+      "調査結果から、特定の職員に偏っている業務（ムラ）や慣習で続く不要業務（ムダ）を洗い出しましょう。",
+      "ECRS（取り除く・つなげる・組み替える・簡素化）の視点で業務手順を見直しましょう。",
+      "調査を半年〜年1回のペースで継続し、業務分担表やシフトに反映する仕組みを作りましょう。",
+      "調査結果をもとに人員配置基準そのものを見直し、標準化・簡素化・平準化を組織全体に定着させましょう。"
+    ],
+    bonus: [
+      "定期的な業務時間調査が定着しています。調査結果を人事評価やキャリアパスの参考データとしても活用するなど、『改善』だけでなく『人材育成』にも広げてみましょう。",
+      "業務改善のPDCAが高いレベルで回っています。他施設・他法人とデータを比較するベンチマーキングを行うと、自施設だけでは気づけない改善余地が見つかることがあります。"
+    ]
+  },
+  q4: { // 記録業務時間の削減率
+    problem: "見守りと記録の作業が分断されており、業務終了後にまとめて記録するため内容の抜け漏れが生じたり、同じ情報を複数の帳票へ転記する二度手間が発生している状態です。",
+    steps: [
+      "見守りと記録が分断されている場合は、スマートフォン等でその場記録ができる仕組みを導入しましょう。",
+      "頻出する記入内容を定型文・選択式にし、二重入力や転記をなくしましょう。",
+      "ナースコールやセンサーの情報を記録システムに自動転記する仕組みを検討しましょう。",
+      "記録データを申し送りにもそのまま活用し、二重の作業をなくしましょう。",
+      "削減できた時間を「見守り」「利用者との会話」など直接ケアへ再配分する運用を定着させましょう。"
+    ],
+    bonus: [
+      "記録時間の削減は大きく進んでいます。次は削減できた時間を『誰が』『何に』使っているかを可視化し、直接ケアへの再配分が実際に行われているかを定量的に確認してみましょう。",
+      "記録業務の効率化はトップクラスです。ここからは記録データを家族への情報共有（面会時の様子の共有等）にも活用し、利用者・家族の満足度向上につなげる展開を検討しましょう。"
+    ]
+  },
+  q5: { // 情報共有の迅速化
+    problem: "PHSや内線で職員を探す時間がかかったり、申し送りに時間を要して対応が後手に回ったりと、情報伝達の遅れが業務全体のロスにつながっている状態です。",
+    steps: [
+      "PHSや内線で職員を探す時間が大きい場合、まずは簡単なやり取りからインカムを試験導入しましょう。",
+      "「ユニット名＋名前」を先に言うなど、聞き取りやすい会話のルールを決めましょう。",
+      "フロア・職種別にチャンネルを分け、情報の混線を防ぎましょう。",
+      "重要情報はインカムだけでなくパソコン上の共有システムなど複数手段で残し、聞き逃しを防ぎましょう。",
+      "見守り支援システムとインカムを併用し、リアルタイムの状態把握と情報共有を一体化しましょう。"
+    ],
+    bonus: [
+      "情報共有の仕組みは高いレベルで整っています。よく発生する連絡パターンをテンプレート化すると、さらに時間短縮が見込めます。",
+      "情報共有はほぼ理想的な状態です。次は夜間・緊急時などイレギュラー時の情報共有フローを個別に整備し、平常時と非常時の両方で強い体制を作りましょう。"
+    ]
+  },
+  q6: { // 介護ロボット・見守り機器
+    problem: "機器を導入しても現場に活用方法が伝わっておらず、「モニターとして渡されただけ」で業務が増えたと受け止められ、活用が進まない状態が典型的な課題です。",
+    steps: [
+      "まずは委員会を立ち上げ、現場の意見を集めながら課題に合った機器を選定しましょう。",
+      "モニターとして導入した機器を、シフト表に組み込むなど全職員が使う仕組みに変えましょう。",
+      "夜間巡視・体位変換・排泄介助など、特に負担の大きい業務に絞って見守り支援・排泄予測機器を導入しましょう。",
+      "複数機器の導入と業務の仕分けを組み合わせ、人員配置の見直しまで実施しましょう。",
+      "導入後も定期的に効果を振り返り、活用対象や運用ルールを継続的に見直しましょう。"
+    ],
+    bonus: [
+      "機器の導入・活用は順調に進んでいます。導入効果をヒヤリハット件数や腰痛発生率など数値で職員に共有すると、さらに前向きな活用意欲が高まります。",
+      "介護ロボット活用は先進的な水準です。次は複数機器のデータを組み合わせてケアの質の可視化（例：睡眠データ×排泄データ）に挑戦し、他施設への横展開のモデルケースを目指しましょう。"
+    ]
+  },
+  q7: { // コスト削減
+    problem: "廃棄基準や保管ルールが不明確なまま書類・物品が増え続け、収納スペースや管理コストが膨らんでいる状態が典型的な課題です。",
+    steps: [
+      "紙代・印刷代・保管費用を年間ベースで可視化しましょう。",
+      "廃棄基準と権限を明確にした文書管理規程を作成し、不要な保管物を整理しましょう。",
+      "消耗品や固定資産（介護用品・車両等）の使用実態を調べ、削減余地を洗い出しましょう。",
+      "近隣の法人・施設との共同購入を検討し、価格交渉力を高めましょう。",
+      "共同購入の対象をエネルギー等にも広げ、法人・グループ全体でコスト構造を最適化しましょう。"
+    ],
+    bonus: [
+      "コスト削減は着実に成果が出ています。削減できたコストの一部を職員研修や新たな機器投資に再配分する『好循環』の仕組みを明文化すると、取組の継続性が高まります。",
+      "コスト構造の最適化はかなり進んでいます。次は削減額を見える化して職員にも共有し、コスト意識が現場のモチベーションにもつながる仕組みを作りましょう。"
+    ]
+  },
+  q8: { // ケアの質・安全性
+    problem: "ヒヤリハットの件数が少なく「気づく力」が養われていない、あるいは情報共有が不十分でリスクの把握や対応が後手に回っている状態が典型的な課題です。",
+    steps: [
+      "ヒヤリハットを継続的に記録する仕組みがなければ、「気づきシート」の運用から始めましょう。",
+      "職員が書いた気づきを定期的に会議で共有し、対策を話し合う場を設けましょう。",
+      "インカムの活用マニュアルを整備し、指示・状況報告の伝え方を統一して聞き逃しを防ぎましょう。",
+      "見守り支援システム等のデータを活用し、事故が起きやすい時間帯・状況を分析しましょう。",
+      "科学的な効果検証（身体負荷の測定等）を取り入れ、職員・利用者双方の負担軽減を継続的に検証しましょう。"
+    ],
+    bonus: [
+      "事故・ヒヤリハットの減少は大きな成果です。件数だけでなく重大度別に分析し、軽微な事例からも学びを得る仕組みを強化すると、さらに質が高まります。",
+      "安全性・ケアの質はトップクラスです。この実績を職員のやりがいや採用広報にも活用し、良い人材の確保にもつなげていきましょう。"
+    ]
+  },
+  q9: { // 手順書・OJT
+    problem: "業務のやり方が職員によって異なり、指導する人によって教える内容や手順にばらつきが生じて、新人育成に時間がかかっている状態です。",
+    steps: [
+      "業務ごとに職員の手順を書き出し、ベテランのやり方を可視化しましょう。",
+      "文字だけでなく写真やフロー図を使い、誰が見ても分かる手順書に整えましょう。",
+      "ユニットごとに一日の業務の流れを記載した手順書を作成し、優先順位を明確にしましょう。",
+      "後輩が先輩に質問できる仕組み（短時間ミーティング等）を作り、日々の疑問をその場で解消しましょう。",
+      "手順書と気づきシートを連動させ、継続的に更新される仕組みを定着させましょう。"
+    ],
+    bonus: [
+      "手順書・OJTの仕組みはよく整っています。手順書を職員が自分たちで定期的に見直す『更新担当制』を作ると、現場感覚を保ったまま最新状態を維持できます。",
+      "教育の仕組みは非常に成熟しています。ベテラン職員の暗黙知を動画マニュアル化するなど、退職・異動によるノウハウ喪失のリスクにも備えましょう。"
+    ]
+  },
+  q10: { // PDCA・理念浸透
+    problem: "導入した機器や取組を振り返る機会がなく、当初の計画のまま形骸化してしまう、あるいは理念が現場に浸透せずイレギュラー時の判断が職員ごとにばらつく状態です。",
+    steps: [
+      "導入した機器・取組について、まずは効果と課題を確認する振り返りの場を設けましょう。",
+      "振り返りで見つかった課題を整理し、次の実行計画に反映する習慣をつけましょう。",
+      "理念やビジョンを職員に伝える研修を実施し、自分の業務に落とし込んで考える機会を作りましょう。",
+      "理念を具体的な言葉に言い換え、職員と一緒に作り上げることで浸透度を高めましょう。",
+      "定期的な振り返り（PDCA）を組織文化として定着させ、理念が現場の判断基準として機能するようにしましょう。"
+    ],
+    bonus: [
+      "振り返りと理念浸透の仕組みがしっかり機能しています。振り返りの記録を『年間の成果レポート』としてまとめ、職員全体で成果を共有する場を作るとさらに定着します。",
+      "組織文化としてPDCAと理念が根付いています。次は理念に共感する採用者を増やすため、理念を軸にした採用ブランディングへの展開も検討してみましょう。"
+    ]
+  }
+};
+
+/* ==========================================================
+   設問レンダリング
+   ========================================================== */
+const groupTargets = {1:"#q-group-1",2:"#q-group-2",3:"#q-group-3",4:"#q-group-4"};
+const answers = {}; // id -> level index (0-4)
+
+/* シンプルなラインアイコン（設問テーマに対応） */
+const ICONS = {
+  q1: `<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15h6M9.5 9h2"/></svg>`, // ペーパーレス：帳票
+  q2: `<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/></svg>`, // ICT化：チップ
+  q3: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 2h4M12 2v3"/></svg>`, // 業務時間調査：ストップウォッチ
+  q4: `<svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7.5"/><path d="M11 9v4l2.5 1.5M16 2l3 2M4 4l2.5 2"/><path d="M15 3.5l4 4"/></svg>`, // 記録時間削減：時計＋加速
+  q5: `<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-1v-6h3M4 15v-3h3v6H6a2 2 0 0 1-2-2z"/></svg>`, // 情報共有：ヘッドセット
+  q6: `<svg viewBox="0 0 24 24"><rect x="6" y="9" width="12" height="9" rx="2"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/><path d="M12 9V6M9 6h6M4 13h2M18 13h2"/></svg>`, // 介護ロボット
+  q7: `<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/><path d="M9 7.2v3.6M7.4 9h3.2"/></svg>`, // コスト削減：コイン
+  q8: `<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><path d="M9 12.5l2 2 4-4.5"/></svg>`, // ケアの質：シールド
+  q9: `<svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H18v18H7.5A2.5 2.5 0 0 0 5 22.5z"/><path d="M9 8h6M9 11h6"/></svg>`, // 手順書：ノート
+  q10: `<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14.5-4.6M20 12a8 8 0 0 1-14.5 4.6"/><path d="M18 4v4h-4M6 20v-4h4"/></svg>` // PDCA：循環矢印
+};
+
+QUESTIONS.forEach(q=>{
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.innerHTML = `
+    <div class="q-top">
+      <div class="q-top-left">
+        <div class="q-icon">${ICONS[q.id] || ''}</div>
+        <div class="q-title">${q.title}</div>
+      </div>
+      <div class="q-weight">配点 ${q.weight}点</div>
+    </div>
+    <div class="q-method">${q.method}</div>
+    <div class="levels">
+      ${q.levels.map((lv,i)=>`
+        <label class="level" data-qid="${q.id}" data-idx="${i}">
+          <input type="radio" name="${q.id}" value="${i}">
+          <span class="lv-score">Lv.${i}</span>
+          <span>${lv}</span>
+        </label>
+      `).join('')}
+    </div>
+  `;
+  document.querySelector(groupTargets[q.group]).appendChild(card);
+});
+
+// クリック時のハイライト & 進捗更新 & 次の設問へ自動スクロール
+document.querySelectorAll('.level').forEach(label=>{
+  label.addEventListener('click', ()=>{
+    const qid = label.dataset.qid;
+    const idx = parseInt(label.dataset.idx,10);
+    const alreadyAnswered = answers[qid] !== undefined;
+    answers[qid] = idx;
+    document.querySelectorAll(`.level[data-qid="${qid}"]`).forEach(l=>l.classList.remove('checked'));
+    label.classList.add('checked');
+    updateProgress();
+
+    // 初回回答時のみ、次の未回答設問（なければ計算ボタン）へスクロール
+    if (!alreadyAnswered){
+      scrollToNextQuestion(qid);
+    }
+  });
+});
+
+function scrollToNextQuestion(currentQid){
+  const currentIndex = QUESTIONS.findIndex(q => q.id === currentQid);
+  const next = QUESTIONS.slice(currentIndex + 1).find(q => answers[q.id] === undefined);
+  window.setTimeout(()=>{
+    if (next){
+      const nextCard = document.querySelector(`.level[data-qid="${next.id}"]`).closest('.q-card');
+      nextCard.scrollIntoView({behavior:'smooth', block:'center'});
+    } else {
+      document.getElementById('calcBtn').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }, 280);
+}
+
+function updateProgress(){
+  const answered = Object.keys(answers).length;
+  const pct = Math.round((answered / QUESTIONS.length) * 100);
+  document.getElementById('progress-fg').style.width = pct + '%';
+}
+
+/* ==========================================================
+   採点処理
+   ========================================================== */
+document.getElementById('calcBtn').addEventListener('click', ()=>{
+  const missing = QUESTIONS.filter(q => answers[q.id] === undefined);
+  if (missing.length > 0){
+    alert('未回答の設問が ' + missing.length + ' 件あります。すべての設問に回答してください。\n（先頭の未回答：' + missing[0].title + '）');
+    document.querySelector(`.q-card:has(.level[data-qid="${missing[0].id}"])`)?.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  let total = 0;
+  const details = QUESTIONS.map(q=>{
+    const idx = answers[q.id];
+    const frac = idx / 4;
+    const pts = q.weight * frac;
+    total += pts;
+    return {q, idx, frac, pts};
+  });
+
+  total = Math.round(total * 10) / 10;
+  renderResult(total, details);
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(!confirm('すべての回答をリセットしますか？')) return;
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  document.querySelectorAll('.level').forEach(l=>{
+    l.classList.remove('checked');
+    l.querySelector('input').checked = false;
+  });
+  document.getElementById('result').style.display = 'none';
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+function renderResult(total, details){
+  const resultEl = document.getElementById('result');
+  resultEl.style.display = 'block';
+
+  // リング
+  const circumference = 2 * Math.PI * 74;
+  const offset = circumference * (1 - total/100);
+  const ring = document.getElementById('ringFg');
+  ring.setAttribute('stroke-dasharray', circumference.toFixed(1));
+  requestAnimationFrame(()=>{ ring.style.strokeDashoffset = offset.toFixed(1); });
+  document.getElementById('scoreNum').textContent = total;
+
+  // 判定
+  let title, sub, color;
+  if (total >= 85){
+    title = '先進的：DXが定着しています'; color='#7fd9b4';
+    sub = '複数の事例（見守り支援システム・記録の一元化・理念浸透）が組織的に機能しています。他事業所への横展開や、より高度な機器（自動体位変換ベッド等）の検討段階です。';
+  } else if (total >= 70){
+    title = '良好：DXが定着しつつあります'; color='#a9d9c1';
+    sub = '主要業務のICT化は進んでいますが、一部領域（コスト測定・PDCAの定着等）に伸びしろがあります。下記の優先項目から着手してください。';
+  } else if (total >= 50){
+    title = '標準：基準ラインを達成'; color='#e3c98a';
+    sub = '合格基準（50点）はクリアしていますが、事例に照らすとまだ改善余地が大きい領域があります。配点の大きい項目から優先的に取り組むと効果的です。';
+  } else {
+    title = '要改善：基準ラインに未達'; color='#e3a08a';
+    sub = 'まずは業務時間調査（3Mの可視化）と記録のICT化など、配点の大きい項目から着手することで、スコアと現場負担の両方が改善しやすくなります。';
+  }
+  document.getElementById('verdictTitle').textContent = title;
+  document.getElementById('verdictSub').textContent = sub;
+  document.getElementById('ringFg').style.stroke = color;
+
+  const badge = document.getElementById('passBadge');
+  badge.textContent = (total >= 50 ? '基準クリア（50点以上）' : '基準未達（50点未満）') + ' ／ 合計 ' + total + '点';
+  badge.style.borderColor = color;
+  badge.style.color = color;
+
+  // 内訳バー
+  const bd = document.getElementById('breakdown');
+  bd.innerHTML = details.map(d=>{
+    const pct = Math.round(d.frac*100);
+    return `
+      <div class="bd-row">
+        <div class="bd-label">${d.q.title.replace(/^[①-⑩]\s*/,'')}</div>
+        <div class="bd-bar-bg"><div class="bd-bar-fg" style="width:${pct}%"></div></div>
+        <div class="bd-val">${Math.round(d.pts*10)/10}/${d.q.weight}</div>
+      </div>`;
+  }).join('');
+
+  // アドバイス：全設問を達成率の低い順に表示。Lv.0-2は問題点＋改善、Lv.3-4は称賛＋発展アイデア
+  const sorted = [...details].sort((a,b)=> (a.frac - b.frac) || (b.q.weight - a.q.weight));
+  const adviceList = document.getElementById('adviceList');
+  adviceList.innerHTML = sorted.map(d=>{
+    const adv = ADVICE[d.q.id];
+    const isGood = d.idx >= 3;
+    let tag, tagClass, block;
+    if (isGood){
+      tag = d.idx === 4 ? '◎ 最上位水準' : '◎ 好調';
+      tagClass = 'good';
+      block = `<div class="advice-block praise"><b>他の設問と比較したコメント</b>${adv.bonus[d.idx - 3]}</div>`;
+    } else {
+      tag = d.frac <= 0.25 ? '優先度：高' : '優先度：中';
+      tagClass = d.frac <= 0.25 ? 'low' : 'mid';
+      block = `
+        <div class="advice-block problem"><b>考えられる問題点</b>${adv.problem}</div>
+        <div class="advice-block solution"><b>改善のポイント</b>${adv.steps[d.idx]}</div>`;
+    }
+    return `
+      <li>
+        <span class="tag ${tagClass}">${tag}</span>
+        <div class="advice-body">
+          <div class="advice-head">${d.q.title}（現在 Lv.${d.idx}／配点${d.q.weight}点）</div>
+          ${block}
+        </div>
+      </li>`;
+  }).join('');
+
+  resultEl.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+</body>
+</html>
