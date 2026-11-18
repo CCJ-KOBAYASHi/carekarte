@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>措置費管理システム（養護老人ホーム）</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--bd:#d9dde5;--pri:#1f6f5c;--mut:#667085;--neg:#c0392b;--sub:#eef3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--fg:#e8ebf0;--card:#1c222c;--bd:#323b4a;--pri:#4fb89d;--mut:#98a2b3;--neg:#ff7b6b;--sub:#202a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181f;--fg:#e8ebf0;--card:#1c222c;--bd:#323b4a;--pri:#4fb89d;--mut:#98a2b3;--neg:#ff7b6b;--sub:#202a2a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.6 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+header{padding:12px 16px;background:var(--pri);color:#fff}header h1{margin:0;font-size:17px}header small{opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:6px;cursor:pointer}
+nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+main{padding:14px;max-width:1200px;margin:auto}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 8px}.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--bd);padding:4px 7px;white-space:nowrap;text-align:left}th{background:var(--sub)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:var(--sub)}.neg{color:var(--neg)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}label{display:block;font-size:12px;color:var(--mut)}
+input,select,textarea{width:100%;padding:6px;border:1px solid var(--bd);border-radius:5px;background:var(--bg);color:var(--fg);font:inherit}
+.b{border:0;background:var(--pri);color:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;margin:6px 6px 0 0}.b.s{background:var(--mut)}.b.d{background:var(--neg)}
+.note{color:var(--mut);font-size:12px}.big{font-size:20px;font-weight:700}.tab{display:none}.tab.on{display:block}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}.md.on{display:flex}.md .card{width:min(520px,92vw);max-height:90vh;overflow:auto;margin:0}.md input{margin-bottom:8px}
+.ov{background:#fff3b0;color:#222}[contenteditable]{cursor:text}[contenteditable]:focus{outline:2px solid var(--pri);background:var(--sub)}#rt input,#rt select{padding:3px;min-width:70px}.rpa h3{text-align:center;font-size:18px;letter-spacing:.25em;margin:14px 0}.rpa p{margin:6px 0}.rpa table{margin:8px 0}details{margin:8px 0}summary{cursor:pointer}
+@media print{header,nav,.np{display:none!important}.card{border:0}}
+</style></head><body>
+<header><h1>措置費管理システム（養護老人ホーム）</h1><small>利用者台帳・清算・概算請求｜東京都国保連「措置費支払代行事務の手引」準拠（ブラウザ内保存）</small></header>
+<nav id="nav"></nav>
+<main>
+<section id="t0" class="tab"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>利用者台帳</h2><button class="b" style="margin:0" onclick="addR()">新規利用者追加</button></div><div class="sc"><table id="rt"></table></div></div>
+<div class="card"><h2 id="ft">利用者の登録・編集</h2><div class="g" id="fm"></div>
+<label>入退院履歴（1行1件：入院日~退院日。退院前は右を空欄　例 2026-09-25~2026-10-03）</label><textarea id="f_stays" hidden></textarea><div id="stl"></div><button class="b s" onclick="addSt()">＋入院期間を追加</button>
+<label>外泊日数（1行1件：年月:日数　例 2026-09:2　※出園日・帰園日は含めない）</label><textarea id="f_g" hidden></textarea><div id="gpl"></div><button class="b s" onclick="addGp()">＋外泊期間を追加</button><p class="note" id="conv"></p>
+<button class="b" onclick="saveR()">保存</button><button class="b s" onclick="clr()">新規入力に戻す</button><button class="b d" onclick="delR()">この利用者を削除</button></div></section>
+
+<section id="t1" class="tab"><div class="card np"><label>清算月</label><input type="month" id="ym" style="max-width:180px"><span class="note"> 請求月＝清算月の2か月後</span></div>
+<div class="card"><h2>清算内訳（別記2・3の算出基礎）</h2><div class="sc"><table id="ct"></table></div></div>
+<div class="card" style="border:2px solid var(--pri)"><h2>計算の根拠</h2><div id="ex" class="note">清算内訳の金額マスをクリックすると、計算式をここに表示します。金額は直接書き換えられ、手入力値は黄色で表示されます（空欄にすると自動計算に戻ります）。氏名・番号のマスも直接編集できます。</div></div><div class="card"><h2>当月の異動一覧（変更通知書＝毎月5日までに郵送・持参。FAX・メール不可）</h2><div class="sc"><table id="mv"></table></div></div></section>
+
+<section id="t2" class="tab"><div class="card np"><label>清算月</label><input type="month" id="ym2" style="max-width:180px"></div><div id="bill"></div></section>
+
+<section id="t3" class="tab"><div class="card"><h2>単価設定（決定通知書の単価に修正してください。初期値は手引の記載例）</h2><div class="g" id="pg"></div><button class="b" onclick="savePrice()">単価を保存</button></div>
+<div class="card"><h2>データ管理</h2>
+<p class="note">データはこのブラウザ内（localStorage）に保存されます。端末移行・保存は、上段の「データバックアップ」「バックアップ復元」をご利用ください。</p></div></section>
+<section id="t4" class="tab"><div class="card np"><div style="display:flex;justify-content:space-between;align-items:center"><h2>帳票出力</h2><button class="b s" style="margin:0" onclick="mdOpen()">マスタ設定</button></div><div style="display:flex;gap:12px;align-items:flex-end;overflow-x:auto"><div style="min-width:260px"><label>帳票</label><select id="rsel" onchange="rpt()"><option value="0">被措置者名簿</option><option value="1" selected>老人保護措置費請求書</option><option value="2">老人保護措置費精算書</option><option value="3">介護サービス利用者負担加算申請書</option><option value="4">老人保護措置費差額請求書</option><option value="5">措置費請求/精算額一覧</option><option value="6">入所者動静表</option><option value="7">年度総括表</option></select></div><div><label>対象月（請求月）</label><input type="month" id="ym3" onchange="rpt()"></div><span class="note" style="padding-bottom:8px;white-space:nowrap">※精算書・精算額は前月分</span></div><details><summary>文書番号・振込口座（帳票に反映）</summary><div class="g" id="fac"></div></details><button class="b" onclick="print()">印刷 / PDF保存</button><p class="note">請求書・精算書は添付様式（初日入所者・初日入院者方式、翌月精算）に準拠。国保連方式の請求は「請求書」タブをご利用ください。</p></div><div id="bkm" class="md np"><div class="card"><h2>データバックアップ</h2><p class="note" id="bkw"></p><textarea id="bkt" rows="8" readonly onfocus="this.select()"></textarea><button class="b" onclick="bkCopy()">コピー</button><button class="b s" onclick="$('#bkm').classList.remove('on')">閉じる</button></div></div><div id="md" class="md np" onclick="if(event.target==this)mdClose()"><div class="card"><h2>マスタ設定</h2><label>保険者（市区町村名）→各帳票の宛先に反映</label><input id="md_city" placeholder="例：○○市"><label>住所</label><input id="md_addr"><label>施設名</label><input id="md_name" placeholder="例：養護老人ホーム■■"><label>施設長名</label><input id="md_head"><button class="b" onclick="mdSave()">保存して閉じる</button><button class="b s" onclick="mdClose()">キャンセル</button></div></div><div id="rpa" class="card rpa"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),yen=n=>(n<0?'-':'')+Math.abs(n).toLocaleString('ja-JP');
+const PL=[['jimu0','事務費（一般）',150438],['jimu5','事務費（特定施設サービス利用者）',100001],['jimu6','事務費（障害者等加算対象者）',188921],['seikatsu','一般生活費',52780],['touki','冬期加算（11〜3月）',2070],['nichiyo','日用品費',1000],['nichiyoT','日用品費冬期加算',0],['hifuku','被服費加算（4月1日在籍）',13160],['kimatsu','期末加算（12月1日在籍）',23150],['byo','病弱者加算（月額）',1000],['tok','加算の特例（月額）',1000]];
+function def(empty){const p={};PL.forEach(x=>p[x[0]]=x[2]);return{price:p,recv:{},adj:{},res:empty?[]:[
+{id:1,no:'67890',kana:'コトブキ ○○○',agn:'9999',ag:'●●福祉事務所',start:'2020-04-01',end:'',type:'0',burden:'一般',byo:0,tok:0,care:0,ins:0,stays:'2026-09-25~2026-10-03',g:'2026-09:1'},
+{id:2,no:'12345',kana:'アキヤマ ○○',agn:'9999',ag:'●●福祉事務所',start:'2022-06-01',end:'',type:'6',burden:'都費',byo:1,tok:0,care:0,ins:2100,stays:'',g:''},
+{id:3,no:'54321',kana:'ヒラサワ ○○',agn:'9999',ag:'●●福祉事務所',start:'2026-09-10',end:'',type:'0',burden:'一般',byo:0,tok:0,care:0,ins:0,stays:'',g:''}]}}
+let S;try{S=JSON.parse(localStorage.getItem('sochihi'))}catch(e){}if(!S||!S.res)S=def(false);
+function save(){try{localStorage.setItem('sochihi',JSON.stringify(S))}catch(e){}}
+const dim=ym=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate()},ds=(ym,d)=>ym+'-'+String(d).padStart(2,'0');
+const addM=(ym,n)=>{let[y,m]=ym.split('-').map(Number);m+=n-1;y+=Math.floor(m/12);m=((m%12)+12)%12+1;return y+'-'+String(m).padStart(2,'0')};
+const win=ym=>[11,12,1,2,3].includes(+ym.slice(5)),en=(r,d)=>r.start&&r.start<=d&&(!r.end||d<r.end);
+const pStays=t=>(t||'').split('\n').map(l=>l.trim().split('~')).filter(a=>a[0]).map(a=>({a:a[0].trim(),b:(a[1]||'').trim()}));
+const pG=t=>{const o={};(t||'').split('\n').forEach(l=>{const a=l.split(':');if(a[1])o[a[0].trim()]=+a[1]});return o};
+function calc(r,ym){const N=dim(ym),P=S.price,st=pStays(r.stays),g=pG(r.g);let e=0,l=0,h=0;
+for(let d=1;d<=N;d++){const x=ds(ym,d);if(!en(r,x))continue;e++;let s=0,i=0;st.forEach(t=>{if(t.a<=x&&(!t.b||x<=t.b))i=1;if(t.a<x&&(!t.b||x<t.b))s=1});if(!s)l++;if(i)h++}
+l=Math.max(0,l-(g[ym]||0));const w=win(ym),m=+ym.slice(5),f=Math.floor;
+let se=f(P.seikatsu*l/N),to=w?f(P.touki*l/N):0;if(w)se+=f((P.seikatsu+P.touki)*l/N)-se-to;
+const en1=en(r,ds(ym,1)),o={jimu:en1?P['jimu'+r.type]:0,seikatsu:se,touki:to,nichiyo:f((+P.nichiyo+(w?+P.nichiyoT:0))*h/N),nW:w?f((+P.nichiyo+ +P.nichiyoT)*h/N)-f(+P.nichiyo*h/N):0,hifuku:m==4&&en1?P.hifuku:0,kimatsu:m==12&&en1?P.kimatsu:0,
+byo:r.byo?f(P.byo*Math.max(0,e-h)/N):0,tok:r.tok?f(P.tok*e/N):0,care:e>0?+r.care||0:0,ins:e>0?+r.ins||0:0,days:l,hdays:h,g:g[ym]||0,e};
+const V=S.ov||{};['jimu','seikatsu','touki','nichiyo','hifuku','kimatsu','byo','tok','care','ins'].forEach(k=>{const x=V[ym+'|'+r.id+'|'+k];if(x!=null)o[k]=+x});o.total=['jimu','seikatsu','touki','nichiyo','hifuku','kimatsu','byo','tok','care','ins'].reduce((a,k)=>a+o[k],0);return o}
+function approx(M){const d=ds(addM(M,-2),dim(addM(M,-2))),c={'0':0,'5':0,'6':0},P=S.price,m=+M.slice(5);S.res.forEach(r=>{if(en(r,d))c[r.type]++});
+const rows=['0','5','6'].map(t=>{const u=+P['jimu'+t]+ +P.seikatsu+(win(M)?+P.touki:0)+(m==4?+P.hifuku:0)+(m==12?+P.kimatsu:0);return{t,u,n:c[t],amt:u*c[t]}});
+return{rows,total:rows.reduce((a,r)=>a+r.amt,0),d}}
+const TN={'0':'事務費（一般）','5':'特定施設サービス','6':'障害者等加算'};
+function show(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));document.querySelectorAll('#nav button').forEach((e,j)=>e.classList.toggle('on',i==j));if(i==1)rc();if(i==2)rb();if(i==0)rr();if(i==4)rpt()}
+function rr(){$('#rt').innerHTML='<tr><th>被措置者番号</th><th>氏名</th><th>実施機関</th><th>種別</th><th>費用負担</th><th>措置開始</th><th>廃止（翌日）</th><th></th></tr>'+S.res.map(r=>`<tr><td>${r.no}</td><td>${r.kana}</td><td>${r.agn} ${r.ag}</td><td>${TN[r.type]}</td><td>${r.burden}</td><td>${r.start}</td><td>${r.end||''}${r.end?'（'+(r.why||'')+'）':''}</td><td><button class="b s" style="margin:0" onclick="edit(${r.id})">編集</button></td></tr>`).join('')}
+const FL=[['no','被措置者番号','text'],['kana','氏名（カナ）','text'],['agn','実施機関番号','text'],['ag','実施機関名','text'],['start','措置開始日','date'],['end','措置廃止日（事実発生の翌日）','date'],['why','廃止理由','text'],['care','介護サービス利用者負担加算（月額）','number'],['ins','介護保険料加算（月額）','number']];
+function buildForm(){$('#fm').innerHTML=FL.map(f=>`<div><label>${f[1]}</label><input id="f_${f[0]}" type="${f[2]}"></div>`).join('')+
+'<div><label>事務費単価種別</label><select id="f_type"><option value="0">空欄：障害者等加算対象者以外</option><option value="5">5：特定施設サービス利用者</option><option value="6">6：障害者等加算対象者</option></select></div><div><label>費用負担者</label><select id="f_burden"><option>一般</option><option>都費</option></select></div><div><label>病弱者加算</label><select id="f_byo"><option value="0">なし</option><option value="1">認定</option></select></div><div><label>加算の特例</label><select id="f_tok"><option value="0">なし</option><option value="1">認定</option></select></div>'}
+let cur=null;function clr(){cur=null;$('#ft').textContent='利用者の登録・編集（新規）';FL.forEach(f=>$('#f_'+f[0]).value='');['type','burden','byo','tok'].forEach(k=>$('#f_'+k).selectedIndex=0);$('#f_stays').value='';$('#f_g').value='';calUI(null)}
+function edit(id,ns){const r=S.res.find(x=>x.id==id);cur=id;$('#ft').textContent='利用者の編集：'+r.kana;FL.forEach(f=>$('#f_'+f[0]).value=r[f[0]]||'');['type','burden','byo','tok'].forEach(k=>$('#f_'+k).value=r[k]);$('#f_stays').value=r.stays;$('#f_g').value=r.g;calUI(r);if(!ns)scrollTo(0,document.body.scrollHeight)}
+function saveR(){const o={};FL.forEach(f=>o[f[0]]=$('#f_'+f[0]).value);['type','burden'].forEach(k=>o[k]=$('#f_'+k).value);['byo','tok'].forEach(k=>o[k]=+$('#f_'+k).value);o.stays=$('#f_stays').value;o.g=$('#f_g').value;o.gp=curG.map(x=>({...x}));
+if(!o.kana||!o.start)return alert('氏名と措置開始日は必須です');if(cur){Object.assign(S.res.find(x=>x.id==cur),o)}else{cur=Date.now();S.res.push({id:cur,...o})}save();rr();edit(cur,1)}
+function delR(){if(cur&&confirm('削除しますか？')){S.res=S.res.filter(x=>x.id!=cur);save();clr();rr()}}
+function rc(){const ym=$('#ym').value,K=[['jimu','事務費'],['seikatsu','一般生活費'],['touki','冬期加算'],['nichiyo','日用品費'],['hifuku','被服加算'],['kimatsu','期末加算'],['byo','病弱者'],['tok','加算特例'],['care','介護ｻｰﾋﾞｽ'],['ins','介護保険料']];
+let T={total:0};K.forEach(k=>T[k[0]]=0);let h='<tr><th>番号</th><th>氏名</th><th>負担</th><th>種別</th><th>生活日数</th><th>入院日数</th><th>外泊</th>'+K.map(k=>'<th>'+k[1]+'</th>').join('')+'<th>合計</th></tr>';
+S.res.forEach(r=>{const o=calc(r,ym);if(!o.e&&!o.total)return;K.forEach(k=>T[k[0]]+=o[k[0]]);T.total+=o.total;h+=`<tr><td contenteditable onblur="nf(${r.id},'no',this)">${r.no}</td><td contenteditable onblur="nf(${r.id},'kana',this)">${r.kana}</td><td>${r.burden}</td><td>${r.type=='0'?'':r.type=='5'?'特':'障'}</td><td class="n">${o.days}</td><td class="n">${o.hdays}</td><td class="n">${o.g}</td>${K.map(k=>{const ok=S.ov&&S.ov[ym+'|'+r.id+'|'+k[0]]!=null;return '<td class="n'+(ok?' ov':'')+'" contenteditable data-r="'+r.id+'" data-k="'+k[0]+'" data-o="'+o[k[0]]+'" onfocus="ex(this)" onblur="ovS(this)">'+yen(o[k[0]])+'</td>'}).join('')}<td class="n">${yen(o.total)}</td></tr>`});
+h+='<tr class="tot"><td colspan="7">合計</td>'+K.map(k=>'<td class="n">'+yen(T[k[0]])+'</td>').join('')+'<td class="n">'+yen(T.total)+'</td></tr>';$('#ct').innerHTML=h;T.total+=(+S.adj[ym]||0);
+const f=ym+'-01',l=ds(ym,dim(ym));let m='<tr><th>番号</th><th>氏名</th><th>連絡区分</th><th>内容</th><th>日付</th></tr>',c=0;
+S.res.forEach(r=>{const ev=[];if(r.start.slice(0,7)==ym)ev.push(['2 登録','措置開始（開始理由1:新規／5:措置替）',r.start]);if(r.end&&r.end.slice(0,7)==ym)ev.push(['3 変更','措置廃止（'+(r.why||'理由要確認')+'）',r.end]);
+pStays(r.stays).forEach(s=>{if(s.a.slice(0,7)==ym)ev.push(['3 変更','入院',s.a]);if(s.b&&s.b.slice(0,7)==ym)ev.push(['3 変更','退院',s.b])});const g=pG(r.g)[ym];if(g)ev.push(['3 変更','外泊日数 '+g+'日（出帰園日除く）','']);
+ev.forEach(e=>{c++;m+=`<tr><td>${r.no}</td><td>${r.kana}</td><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`})});$('#mv').innerHTML=c?m:'<tr><td>異動はありません</td></tr>'}
+function rb(){const C=$('#ym2').value,M=addM(C,2);let sum=0;S.res.forEach(r=>sum+=calc(r,C).total);const adj=+S.adj[C]||0,set=sum+adj,A=approx(C),recv=S.recv[C]!=null&&S.recv[C]!==''?+S.recv[C]:A.total,N=approx(M),diff=set-recv,req=N.total+diff;
+const ro=a=>a.rows.map(r=>`<tr><td>${TN[r.t]}</td><td class="n">${yen(r.u)}</td><td class="n">${r.n}</td><td class="n">${yen(r.amt)}</td></tr>`).join('');
+$('#bill').innerHTML=`<div class="card"><h2>請求書　${M.replace('-','年')}月分概算額請求および${C.replace('-','年')}月分清算</h2><table style="max-width:560px">
+<tr><td>①${M.slice(5)}月分概算金額（前々月末日措置人員 ${N.d} 時点）</td><td class="n">${yen(N.total)}</td></tr>
+<tr><td>②${C.slice(5)}月分概算受領額</td><td class="n"><input id="rv" type="number" value="${recv}" style="width:130px;text-align:right" onchange="S.recv['${C}']=this.value;save();rb()"></td></tr>
+<tr><td>③${C.slice(5)}月分清算金額（個別計算 ${yen(sum)}＋強制異動等 <input type="number" value="${adj}" style="width:100px" onchange="S.adj['${C}']=this.value;save();rb()">）</td><td class="n">${yen(set)}</td></tr>
+<tr><td>④差引過不足額（③－②）</td><td class="n ${diff<0?'neg':''}">${yen(diff)}</td></tr>
+<tr class="tot"><td>請求金額（①＋④）</td><td class="n big">${yen(req)}</td></tr></table>
+<p class="note">${req<0?'繰越相殺の結果が返納額となる場合は、国保連所定の方法による返還請求となります（請求書は作成しません）。':'請求書は毎月5日までに提出（支払は毎月15日）。'}　強制異動は実施機関の同意を得て変更通知書で通知します。</p>
+</div>
+<div class="card"><h2>${M.slice(5)}月分 概算額請求内訳（単価×前々月末日措置人員）</h2><table style="max-width:560px"><tr><th>区分</th><th>単価合計</th><th>措置人員</th><th>金額</th></tr>${ro(N)}<tr class="tot"><td colspan="3">概算金額</td><td class="n">${yen(N.total)}</td></tr></table></div>
+<div class="card"><h2>${C.slice(5)}月分 概算受領額の内訳（自動算出）</h2><table style="max-width:560px"><tr><th>区分</th><th>単価合計</th><th>措置人員</th><th>金額</th></tr>${ro(A)}<tr class="tot"><td colspan="3">合計</td><td class="n">${yen(A.total)}</td></tr></table></div>`}
+function pgBuild(){$('#pg').innerHTML=PL.map(x=>`<div><label>${x[1]}</label><input type="number" id="p_${x[0]}" value="${S.price[x[0]]}"></div>`).join('')}
+function savePrice(){PL.forEach(x=>S.price[x[0]]=+$('#p_'+x[0]).value);save();alert('保存しました')}
+function exp(){$('#bk').value=JSON.stringify(S)}function imp(){try{const o=JSON.parse($('#bk').value);if(!o.res)throw 0;S=o;save();init()}catch(e){alert('読み込めません')}}
+function init(){$('#nav').innerHTML=['利用者台帳','清算計算・異動','請求書','単価・データ','帳票出力'].map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join('')+`<button style="margin-left:auto" onclick="bkup()">データバックアップ</button><button onclick="$('#bkf').click()">バックアップ復元</button><input type="file" id="bkf" hidden onchange="rstr(this)">`;buildForm();pgBuild();
+const d=new Date(),def2=addM(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),-2);['#ym','#ym2'].forEach(s=>{$(s).value=def2;$(s).onchange=()=>{$('#ym').value=$('#ym2').value=$(s).value;rc();rb()}});show(0)}
+const FAC=[['no','文書番号'],['bank','銀行名・支店'],['kind','預金種別'],['acc','口座番号'],['holder','口座名義人']];
+const sm=a=>a.reduce((x,y)=>x+y,0),tri=n=>n<0?'△'+yen(-n):yen(n),wk=M=>'令和'+(+M.slice(0,4)-2018)+'年'+(+M.slice(5))+'月',fy=M=>{const y=+M.slice(0,4);return +M.slice(5)>=4?y:y-1};
+const td=()=>{const d=new Date();return '令和'+(d.getFullYear()-2018)+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'};
+const T=(h,b)=>`<table><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr>${b}</table>`;
+const tr=a=>'<tr>'+a.map(x=>typeof x=='number'||/^△[\d,]+$/.test(x)?'<td class="n">'+(typeof x=='number'?yen(x):x)+'</td>':'<td>'+x+'</td>').join('')+'</tr>';
+const hd=t=>{const F=S.fac;return `<p>第 ${F.no||'　　　'} 号</p><p style="text-align:right">${td()}</p><p>${F.city||'○○市'}福祉事務所長 様</p><p style="text-align:right;line-height:1.9">住所 ${F.addr||''}<br>施設名 ${F.name||''}<br>施設長名 ${F.head||''} ㊞</p><h3>${t}</h3>`};
+const bnk=()=>{const F=S.fac;return '<p>下記口座へ振込願います。</p>'+T(['銀行名','預金種別','口座番号','口座名義人'],tr([F.bank||'',F.kind||'',F.acc||'',F.holder||'']))};
+const hosp=(r,d)=>pStays(r.stays).some(s=>s.a<=d&&(!s.b||d<=s.b));
+function snap(M){const d=M+'-01',w=win(M),m=+M.slice(5),P=S.price;let n1=0,n2=0,j1=0,j2=0;
+S.res.forEach(r=>{if(!en(r,d))return;const u=+P['jimu'+r.type];if(hosp(r,d)){n2++;j2+=u}else{n1++;j1+=u}});
+const q=(nm,u,c1,c2,on)=>({nm,u,n1:on&&c1?n1:0,a1:on&&c1?n1*u:0,n2:on&&c2?n2:0,a2:on&&c2?n2*u:0});
+const R=[{nm:'事務費',u:+P.jimu0,n1,a1:j1,n2,a2:j2},q('一般生活費',+P.seikatsu,1,0,1),q('日用品費',+P.nichiyo,0,1,1),q('冬期加算（入院）',+P.nichiyoT,0,1,w),q('冬期加算（一般）',+P.touki,1,0,w),q('期末加算',+P.kimatsu,1,1,m==12),q('被服費加算',+P.hifuku,1,1,m==4),{nm:'その他加算',u:0,n1:0,a1:0,n2:0,a2:0}];
+R.forEach(r=>r.tot=r.a1+r.a2);return R}
+function sett(C){const N=dim(C),R=[0,1,2,3,4,5,6,7].map(()=>[{n:0,a:0},{n:0,a:0},{n:0,a:0}]);
+S.res.forEach(r=>{const o=calc(r,C);if(!o.e)return;const c=o.e==N&&o.g==0?(o.hdays==0?0:o.hdays>=N?1:2):2;
+[o.jimu,o.seikatsu,o.nichiyo-o.nW,o.nW,o.touki,o.kimatsu,o.hifuku,o.byo+o.tok+o.care+o.ins].forEach((x,i)=>{if(x){R[i][c].n++;R[i][c].a+=x}})});return R}
+const tot=mm=>sm(snap(mm).map(r=>r.tot)),st=mm=>sm(S.res.map(r=>calc(r,mm).total))+(+S.adj[mm]||0);
+function rSeikyu(M){const C=addM(M,-1),R=snap(M),A=snap(C),B=sett(C),dif=R.map((_,i)=>sm(B[i].map(x=>x.a))-A[i].tot);let b='';
+R.forEach((r,i)=>b+=tr([r.nm,r.u,r.n1,r.a1,r.n2,r.a2,tri(dif[i]),r.tot+dif[i],i==0?'種別単価の合計':'']));
+const tt=sm(R.map((r,i)=>r.tot+dif[i]));b+=tr(['計','','',sm(R.map(r=>r.a1)),'',sm(R.map(r=>r.a2)),tri(sm(dif)),tt,'']);
+return hd('措置費請求書')+`<p style="font-size:16px">一金 <b>${yen(tt)}</b> 円也</p><p>但し ${wk(M)}分（${+C.slice(5)}月分差額）老人福祉法による老人保護措置費として上記の金額を請求します。</p>`+T(['費目の種類','保護単価','初日入所者(人)','金額','初日入院者(人)','金額','精算過不足額','計','備考'],b)+bnk()}
+function rSeisan(M){const C=addM(M,-1),A=snap(C),B=sett(C);let b='',ta=0,tb=0;
+A.forEach((a,i)=>{const c=B[i],bt=sm(c.map(x=>x.a));ta+=a.tot;tb+=bt;b+=tr([a.nm,a.tot,c[0].n,c[0].a,c[1].n,c[1].a,c[2].a,bt,tri(bt-a.tot)])});
+b+=tr(['計',ta,'',sm(B.map(x=>x[0].a)),'',sm(B.map(x=>x[1].a)),sm(B.map(x=>x[2].a)),tb,tri(tb-ta)]);
+return hd('措置費精算書')+`<p>さきに概算交付を受けた${wk(C)}分措置費について、下記のとおり精算します。</p><p style="text-align:center">記</p>`+T(['費目の種類','前月概算受入額 A','全日入所者(人)','金額','全日入院者(人)','金額','中途入退所・入退院者(金額)','計 B','過不足額'],b)+'<p class="note">（注）過不足額がA＞Bの場合は△で表示。精算書の過不足額は請求書の精算過不足欄に転記してください。</p>'}
+function rKaigo(M){let b='',t=0;S.res.forEach(r=>{const o=calc(r,M);if(o.care>0){t+=o.care;b+=tr([r.no,r.kana,r.ag||'',o.e,o.care])}});
+return hd('介護サービス利用者負担加算申請書')+`<p>老人福祉法による老人保護措置費の${wk(M)}分について、介護サービス利用者負担加算の対象者がいるため、下記のとおり申請します。</p>`+T(['被措置者番号','氏名','実施機関','在所日数','加算申請額（区市町村負担額）'],b||tr(['対象者なし','','','','']))+`<p>合計 <b>${yen(t)}</b> 円</p>`}
+function cnt(k,mm){const d=mm+'-01',m=+mm.slice(5);let n=0;S.res.forEach(r=>{if(!en(r,d))return;const h=hosp(r,d);if(k.startsWith('jimu')?r.type==k.slice(4):k=='seikatsu'||k=='touki'?!h:k=='nichiyo'?h:1)n++});
+return (k=='touki'&&!win(mm))||(k=='hifuku'&&m!=4)||(k=='kimatsu'&&m!=12)?0:n}
+function rSagaku(M){const g=S.sg=S.sg||{k:'jimu0',o:0,n:0,f:M,t:M},L={jimu0:'事務費（一般）',jimu5:'事務費（特定）',jimu6:'事務費（障害者等）',seikatsu:'一般生活費',touki:'冬期加算',nichiyo:'日用品費',hifuku:'被服費加算',kimatsu:'期末加算'};
+const inp=(k,t)=>`<input type="${t}" value="${g[k]}" onchange="S.sg.${k}=this.value;rpt()">`;let b='',tt=0,mm=g.f,z=0;
+while(mm<=g.t&&z++<24){const n=cnt(g.k,mm),d=(g.n-g.o)*n;tt+=d;b+=tr([wk(mm),n,d]);mm=addM(mm,1)}
+return `<div class="np g"><div><label>費目</label><select onchange="S.sg.k=this.value;rpt()">${Object.keys(L).map(k=>`<option value="${k}"${k==g.k?' selected':''}>${L[k]}</option>`).join('')}</select></div><div><label>旧単価</label>${inp('o','number')}</div><div><label>新単価</label>${inp('n','number')}</div><div><label>開始月</label>${inp('f','month')}</div><div><label>終了月</label>${inp('t','month')}</div></div>`+hd('措置費差額請求書')+`<p>一金 <b>${yen(tt)}</b> 円也</p><p>但し ${L[g.k]}の単価改定（${yen(+g.o)}円→${yen(+g.n)}円）に伴う${wk(g.f)}～${wk(g.t)}分の差額として請求します。</p>`+T(['対象月','人数（初日在籍）','差額'],b+tr(['計','',tt]))+bnk()}
+function rIchiran(M){const y=fy(M);let b='',s=[0,0,0,0];for(let i=0;i<12;i++){const mm=addM(y+'-04',i),pm=addM(mm,-1),a=tot(mm),B=st(mm),d=B-a,req=a+st(pm)-tot(pm);[a,B,d,req].forEach((x,j)=>s[j]+=x);b+=tr([wk(mm),a,B,tri(d),req])}
+return `<h3>措置費請求/精算額一覧　令和${y-2018}年度</h3>`+T(['月','概算額','精算額 B','過不足額（B−A）','請求書の計（概算＋前月精算過不足）'],b+tr(['計',s[0],s[1],tri(s[2]),s[3]]))}
+function rDosei(M){const pe=ds(addM(M,-1),dim(addM(M,-1))),le=ds(M,dim(M)),ev=[];
+S.res.forEach(r=>{if(r.start.slice(0,7)==M)ev.push([r.start,r,'入所']);if(r.end&&r.end.slice(0,7)==M)ev.push([r.end,r,/死亡/.test(r.why||'')?'死亡':'退所']);pStays(r.stays).forEach(s=>{if(s.a.slice(0,7)==M)ev.push([s.a,r,'入院']);if(s.b&&s.b.slice(0,7)==M)ev.push([s.b,r,'退院'])})});
+ev.sort((a,b)=>a[0]<b[0]?-1:1);const c=k=>ev.filter(e=>e[2]==k).length;
+return `<h3>入所者動静表　${wk(M)}</h3>`+T(['前月末在籍','入所','退所','死亡','入院','退院','月末在籍','月末入院中'],tr([S.res.filter(r=>en(r,pe)).length,c('入所'),c('退所'),c('死亡'),c('入院'),c('退院'),S.res.filter(r=>en(r,le)).length,S.res.filter(r=>en(r,le)&&hosp(r,le)).length]))+T(['日付','番号','氏名','区分','備考'],ev.map(e=>tr([e[0],e[1].no,e[1].kana,e[2],e[2]=='退所'||e[2]=='死亡'?e[1].why||'':''])).join('')||tr(['異動なし','','','','']))}
+function rSoukatsu(M){const y=fy(M),ms=[...Array(12)].map((_,i)=>addM(y+'-04',i)),K=[['事務費',o=>o.jimu],['一般生活費',o=>o.seikatsu],['日用品費',o=>o.nichiyo],['冬期加算',o=>o.touki],['期末加算',o=>o.kimatsu],['被服費加算',o=>o.hifuku],['その他加算（病弱・特例・介護）',o=>o.byo+o.tok+o.care+o.ins]];
+const D=ms.map(mm=>S.res.map(r=>calc(r,mm)));let b='';K.forEach(k=>{const v=D.map(d=>sm(d.map(k[1])));b+=tr([k[0],...v,sm(v)])});
+const adj=ms.map(mm=>+S.adj[mm]||0);b+=tr(['強制異動等の調整額',...adj,sm(adj)]);const tt=D.map((d,i)=>sm(d.map(o=>o.total))+adj[i]);b+=tr(['精算額 計',...tt,sm(tt)]);
+b+=tr(['月初在籍人員',...ms.map(mm=>S.res.filter(r=>en(r,mm+'-01')).length),'']);
+return `<h3>年度総括表　令和${y-2018}年度</h3><div class="sc">`+T(['費目',...ms.map(m=>(+m.slice(5))+'月'),'年計'],b)+'</div>'}
+function rMeibo(M){const f=M+'-01',l=ds(M,dim(M)),L=S.res.filter(r=>r.start<=l&&(!r.end||r.end>f));
+return `<h3>被措置者名簿　${wk(M)}</h3>`+T(['No.','被措置者番号','氏名','実施機関','事務費種別','費用負担','措置開始','措置廃止','入院中'],L.map((r,i)=>tr([i+1,r.no,r.kana,r.agn+' '+r.ag,TN[r.type],r.burden,r.start,r.end||'',hosp(r,l)?'入院中':''])).join('')+tr(['','','計 '+L.length+'名','','','','','','']))}
+function rpt(){S.fac=Object.assign({city:'○○市',name:'養護老人ホーム■■'},S.fac||{});const f=$('#fac');if(S.fac.name==='桜が丘 養護老人ホーム')S.fac.name='養護老人ホーム■■';
+if(!f.innerHTML)f.innerHTML=FAC.map(x=>`<div><label>${x[1]}</label><input value="${S.fac[x[0]]||''}" onchange="S.fac['${x[0]}']=this.value;save();rpt()"></div>`).join('');
+if(!$('#ym3').value){const d=new Date();$('#ym3').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+$('#rpa').innerHTML=[rMeibo,rSeikyu,rSeisan,rKaigo,rSagaku,rIchiran,rDosei,rSoukatsu][+$('#rsel').value]($('#ym3').value)}
+const KN={jimu:'事務費',seikatsu:'一般生活費',touki:'冬期加算',nichiyo:'日用品費',hifuku:'被服加算',kimatsu:'期末加算',byo:'病弱者',tok:'加算特例',care:'介護サービス',ins:'介護保険料'};
+function rf(id,k,v){if(['byo','tok','care','ins'].includes(k))v=+v;S.res.find(x=>x.id==id)[k]=v;save();if(cur==id)edit(id,1)}
+function nf(id,k,el){const r=S.res.find(x=>x.id==id),v=el.textContent.trim();if(v!==r[k]){r[k]=v;save();rc()}}
+function rr(){const fi=(r,k,t='text')=>`<input type="${t}" value="${r[k]||''}" onchange="rf(${r.id},'${k}',this.value)">`,fs=(r,k,o)=>`<select onchange="rf(${r.id},'${k}',this.value)">${o.map(x=>`<option value="${x[0]}"${x[0]==r[k]?' selected':''}>${x[1]}</option>`).join('')}</select>`,
+O=[['0','空欄:障害者等以外'],['5','5:特定'],['6','6:障害者等']],B=[['一般','一般'],['都費','都費']],Y=[['0','なし'],['1','認定']];
+$('#rt').innerHTML='<tr><th>被措置者番号</th><th>氏名</th><th>機関番号</th><th>実施機関名</th><th>種別</th><th>費用負担</th><th>措置開始</th><th>廃止（翌日）</th><th>廃止理由</th><th>病弱</th><th>特例</th><th>介護ｻｰﾋﾞｽ加算</th><th>介護保険料加算</th><th></th></tr>'+S.res.map(r=>`<tr onclick="edit(${r.id},1)"><td>${fi(r,'no')}</td><td>${fi(r,'kana')}</td><td>${fi(r,'agn')}</td><td>${fi(r,'ag')}</td><td>${fs(r,'type',O)}</td><td>${fs(r,'burden',B)}</td><td>${fi(r,'start','date')}</td><td>${fi(r,'end','date')}</td><td>${fi(r,'why')}</td><td>${fs(r,'byo',Y)}</td><td>${fs(r,'tok',Y)}</td><td>${fi(r,'care','number')}</td><td>${fi(r,'ins','number')}</td><td><button class="b s" style="margin:0" onclick="edit(${r.id})">入退院・外泊</button></td></tr>`).join('')}
+function ex(el){const r=S.res.find(x=>x.id==el.dataset.r),k=el.dataset.k,ym=$('#ym').value,N=dim(ym),P=S.price,w=win(ym),m=+ym.slice(5),sv=S.ov;S.ov=null;const o=calc(r,ym);S.ov=sv;const y=n=>yen(+n)+'円';
+const F={jimu:`月初日（${ym}-01）在籍者のみ・日割りなし。種別「${TN[r.type]}」の単価 ${y(P['jimu'+r.type])} × 月初日在籍（${o.jimu?'該当':'非該当'}）`,
+seikatsu:`単価 ${y(P.seikatsu)} × 生活日数 ${o.days}日 ÷ 実日数 ${N}日（円未満切捨て）。生活日数＝在籍${o.e}日−入院中（入退院当日は除く）−外泊${o.g}日${w?'。冬期は合算日割りとの端数差を加算':''}`,
+touki:w?`冬期加算単価 ${y(P.touki)} × 生活日数 ${o.days}日 ÷ ${N}日（円未満切捨て）`:'冬期加算は11〜3月のみ。当月は対象外',
+nichiyo:`（日用品費 ${y(P.nichiyo)}${w?'＋冬期加算 '+y(P.nichiyoT):''}）× 入院日数 ${o.hdays}日（入退院当日を含む）÷ ${N}日`,
+hifuku:m==4?`4月1日在籍者に支給（日割りなし）。単価 ${y(P.hifuku)}`:'被服費加算は4月のみ。当月は対象外',
+kimatsu:m==12?`12月1日在籍者に支給（日割りなし）。単価 ${y(P.kimatsu)}`:'期末加算は12月のみ。当月は対象外',
+byo:r.byo?`病弱者加算 ${y(P.byo)} × （在籍${o.e}日−入院${o.hdays}日）÷ ${N}日`:'病弱者加算の認定なし',
+tok:r.tok?`加算の特例 ${y(P.tok)} × 在籍${o.e}日 ÷ ${N}日`:'加算の特例の認定なし',
+care:`認定月額 ${y(r.care||0)}（在籍月に支給）`,ins:`認定月額 ${y(r.ins||0)}（在籍月に支給）`};
+const cur=+el.dataset.o;$('#ex').innerHTML=`<b>${r.kana}／${KN[k]}（${ym}）</b><br>計算式：${F[k]}<br>自動計算値：<b>${y(o[k])}</b>${cur!=o[k]?` ／ <b>手入力値 ${y(cur)} で上書き中</b>（空欄にすると自動計算に戻ります）`:''}`}
+function ovS(el){const ym=$('#ym').value,key=ym+'|'+el.dataset.r+'|'+el.dataset.k,t=el.textContent.replace(/[,，円\s]/g,'');S.ov=S.ov||{};
+if(t===''){if(S.ov[key]!=null){delete S.ov[key];save();rc()}else el.textContent=yen(+el.dataset.o);return}
+if(isNaN(t)){el.textContent=yen(+el.dataset.o);return}
+if(+t!=+el.dataset.o){S.ov[key]=+t;save();rc()}else el.textContent=yen(+t)}
+async function bkup(){const d=window.claude&&await claude.use('downloads');if(!d)return alert('この環境ではファイル保存が使えません。「単価・データ」タブの書き出しをご利用ください');
+const n=new Date(),p=x=>String(x).padStart(2,'0');try{await d.save({filename:'sochihi_backup_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'.json',data:JSON.stringify(S)})}catch(e){if(!e||e.code!='declined')alert('保存できませんでした：'+((e&&e.message)||e))}}
+function rstr(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.res||!o.price)throw 0;if(!confirm('現在のデータを置き換えて復元しますか？'))return;S=o;save();$('#fac').innerHTML='';init()}catch(e){alert('バックアップファイルを読み込めません')}};rd.readAsText(f)}
+function addR(){const id=Date.now();S.res.push({id,no:'',kana:'新規利用者',agn:'',ag:'',start:new Date().toLocaleDateString('sv-SE'),end:'',why:'',type:'0',burden:'一般',byo:0,tok:0,care:0,ins:0,stays:'',g:''});save();rr();edit(id,1)}
+['#fm','#f_stays','#f_g'].forEach(s=>$(s).addEventListener('change',()=>{if(cur)saveR()}));
+let curG=[];const TODAY=()=>new Date().toLocaleDateString('sv-SE'),fire=()=>{if(cur)saveR()};
+function calUI(r){curG=r?(r.gp||[]).map(x=>({...x})):[];renderCal()}
+function renderCal(){const L=pStays($('#f_stays').value),row=(a,b,fa,fb,del,la,lb,x)=>`<div class="g" style="margin-bottom:4px;align-items:end"><div><label>${la}</label><input type="date" value="${a}" onchange="${fa}"></div><div><label>${lb}</label><input type="date" value="${b}" onchange="${fb}"></div><div style="padding-bottom:2px">${x}<button class="b d" style="margin:0 0 0 8px" onclick="${del}">削除</button></div></div>`;
+$('#stl').innerHTML=L.map((s,i)=>row(s.a,s.b,`stSet(${i},'a',this.value)`,`stSet(${i},'b',this.value)`,`stDel(${i})`,'入院日','退院日（入院中は空欄）','')).join('')||'<p class="note">入退院の登録はありません</p>';
+$('#gpl').innerHTML=curG.map((p,i)=>row(p.a||'',p.b||'',`gSet(${i},'a',this.value)`,`gSet(${i},'b',this.value)`,`gDel(${i})`,'出園日','帰園日',`<span class="note">${p.a&&p.b&&p.b>p.a?'外泊 '+(Math.round((Date.parse(p.b)-Date.parse(p.a))/864e5)-1)+'日':''}</span>`)).join('')||'<p class="note">外泊の登録はありません</p>';
+$('#conv').textContent='内部形式（自動変換）　入退院：'+($('#f_stays').value.replace(/\n/g,' ／ ')||'なし')+'　外泊日数：'+($('#f_g').value.replace(/\n/g,' ／ ')||'なし')}
+function stW(L){$('#f_stays').value=L.filter(s=>s.a).map(s=>s.a+'~'+(s.b||'')).join('\n');renderCal();fire()}
+function stSet(i,k,v){const L=pStays($('#f_stays').value);L[i][k]=v;if(L[i].a&&L[i].b&&L[i].b<L[i].a){alert('退院日は入院日以降の日付を選んでください');return renderCal()}stW(L)}
+function stDel(i){const L=pStays($('#f_stays').value);L.splice(i,1);stW(L)}
+function addSt(){const L=pStays($('#f_stays').value);L.push({a:TODAY(),b:''});stW(L)}
+function gW(){const m={};curG.forEach(p=>{if(!p.a||!p.b||p.b<=p.a)return;for(let t=Date.parse(p.a)+864e5,e=Date.parse(p.b);t<e;t+=864e5){const k=new Date(t).toISOString().slice(0,7);m[k]=(m[k]||0)+1}});
+$('#f_g').value=Object.keys(m).sort().map(k=>k+':'+m[k]).join('\n');renderCal();fire()}
+function gSet(i,k,v){curG[i][k]=v;if(curG[i].a&&curG[i].b&&curG[i].b<=curG[i].a){alert('帰園日は出園日より後の日付を選んでください');curG[i][k]='';return renderCal()}gW()}
+function gDel(i){curG.splice(i,1);gW()}
+function addGp(){curG.push({a:TODAY(),b:''});gW()}
+$('#f_stays').previousElementSibling.textContent='入退院期間（カレンダーで選択）';$('#f_g').previousElementSibling.textContent='外泊期間（出園日・帰園日をカレンダーで選択。出園日・帰園日は日数に含めません）';calUI(null);
+function mdOpen(){S.fac=Object.assign({city:'○○市',name:'養護老人ホーム■■'},S.fac||{});['city','addr','name','head'].forEach(k=>$('#md_'+k).value=S.fac[k]||'');$('#md').classList.add('on')}
+function mdClose(){$('#md').classList.remove('on')}
+function mdSave(){['city','addr','name','head'].forEach(k=>S.fac[k]=$('#md_'+k).value.trim());save();mdClose();rpt()}
+function bkTxt(why){$('#bkt').value=JSON.stringify(S);$('#bkw').textContent=why;$('#bkm').classList.add('on')}
+function bkCopy(){const t=$('#bkt');t.select();try{navigator.clipboard.writeText(t.value).then(()=>alert('コピーしました'),()=>document.execCommand('copy'))}catch(e){document.execCommand('copy')}}
+async function bkup(){const n=new Date(),p=x=>String(x).padStart(2,'0'),fn='sochihi_backup_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'.json';let d=null;
+try{d=window.claude?await claude.use('downloads'):null}catch(e){}
+if(!d)return bkTxt('この画面ではファイル保存を利用できません。下の内容をコピーして、メモ帳などに貼り付け「.dat」で保存してください。');
+try{await d.save({filename:fn,data:JSON.stringify(S)})}catch(e){if(e&&e.code=='declined')return;bkTxt('ファイルを保存できませんでした（'+((e&&(e.code||e.message))||e)+'）。下の内容をコピーして、メモ帳などに「.dat」で保存してください。')}}
+init();
+</script></body></html>
