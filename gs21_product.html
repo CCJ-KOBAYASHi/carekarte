@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)file:///C:/Users/h_kobayashi/Downloads/gs21.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS21 | CARE CONNECT JAPAN サービス・機能別 動画ギャラリー</title>
+
+  <!-- Tailwind CSS -->
+  <script type="text/javascript" id="www-widgetapi-script" src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/www-widgetapi.js.ダウンロード" async=""></script><script src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/iframe_api"></script><script src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/saved_resource"></script>
+
+  <!-- Google Fonts: Orbitron (ネオンロゴ・数字用), Montserrat, Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/css2" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            neonPink: '#ff007f',
+            neonCyan: '#00e5ff',
+            neonPurple: '#7000ff',
+            deepBg: '#060714',
+            cardBg: '#0d102b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* レンガ調テクスチャ＆ネオンライティング背景（添付画像再現） */
+    body {
+      background-color: #060714;
+      color: #f8fafc;
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(255, 0, 127, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 80% 18%, rgba(0, 229, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 45%, rgba(112, 0, 255, 0.12) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(6, 7, 20, 0.88) 0%, rgba(10, 13, 36, 0.94) 50%, #050611 100%);
+    }
+
+    /* 微細なレンガ壁パターン */
+    .brick-pattern {
+      background-image:
+        linear-gradient(335deg, rgba(255, 255, 255, 0.025) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.025) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(255, 255, 255, 0.02) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.02) 23px, transparent 23px);
+      background-size: 58px 58px;
+      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+    }
+
+    /* GS21 デュアルトーン・ネオンロゴ（外側ピンク・内側シアン発光） */
+    .gs21-neon-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #00e5ff;
+      text-shadow:
+        0 0 6px #ffffff,
+        0 0 14px #00e5ff,
+        0 0 28px #00e5ff,
+        0 0 46px #ff007f,
+        0 0 75px #ff007f,
+        0 0 105px rgba(255, 0, 127, 0.85);
+      animation: neonPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      0% {
+        text-shadow:
+          0 0 6px #ffffff,
+          0 0 14px #00e5ff,
+          0 0 26px #00e5ff,
+          0 0 44px #ff007f,
+          0 0 70px #ff007f;
+      }
+      100% {
+        text-shadow:
+          0 0 8px #ffffff,
+          0 0 18px #00e5ff,
+          0 0 36px #00e5ff,
+          0 0 58px #ff007f,
+          0 0 92px #ff007f,
+          0 0 120px rgba(0, 229, 255, 0.7);
+      }
+    }
+
+    /* 床面のネオン反射エフェクト */
+    .neon-floor-reflection {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 0, 127, 0.55) 25%,
+        rgba(0, 229, 255, 0.75) 50%,
+        rgba(255, 0, 127, 0.55) 75%,
+        transparent 100%
+      );
+      box-shadow:
+        0 0 25px rgba(0, 229, 255, 0.6),
+        0 0 50px rgba(255, 0, 127, 0.5);
+    }
+
+    .floor-glow-spread {
+      background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(0, 229, 255, 0.22) 0%,
+        rgba(255, 0, 127, 0.16) 45%,
+        transparent 75%
+      );
+    }
+
+    /* カードのグラスモーフィズム＆ネオンホバー */
+    .video-card {
+      background: linear-gradient(145deg, rgba(16, 20, 48, 0.86) 0%, rgba(9, 11, 28, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 255, 0.75);
+      box-shadow:
+        0 12px 30px -8px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(0, 229, 255, 0.35),
+        0 0 32px rgba(255, 0, 127, 0.25);
+    }
+
+    .video-card:nth-child(even):hover {
+      border-color: rgba(255, 0, 127, 0.8);
+      box-shadow:
+        0 12px 30px -8px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(255, 0, 127, 0.38),
+        0 0 32px rgba(0, 229, 255, 0.25);
+    }
+
+    /* サムネイルのホバーズーム */
+    .video-card:hover .thumb-img {
+      transform: scale(1.06);
+    }
+
+    /* フィルターボタンのネオンアクティブ状態 */
+    .filter-btn.active {
+      background: linear-gradient(90deg, rgba(255, 0, 127, 0.28), rgba(0, 229, 255, 0.28));
+      border-color: #00e5ff;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(255, 0, 127, 0.3);
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff007f, #00e5ff);
+      border-radius: 9999px;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans JP", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-3\.5{left:0.875rem}.right-2\.5{right:0.625rem}.top-0{top:0px}.top-1\/2{top:50%}.-left-\[9999px\]{left:-9999px}.-top-\[9999px\]{top:-9999px}.bottom-2\.5{bottom:0.625rem}.left-2\.5{left:0.625rem}.top-2\.5{top:0.625rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.-mt-6{margin-top:-1.5rem}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.ml-3{margin-left:0.75rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mb-2\.5{margin-bottom:0.625rem}.ml-0\.5{margin-left:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-16{height:4rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-\[2px\]{height:2px}.h-full{height:100%}.h-1{height:0.25rem}.h-12{height:3rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-\[1px\]{width:1px}.w-full{width:100%}.w-1{width:0.25rem}.w-12{width:3rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-1\.5{gap:0.375rem}.gap-1{gap:0.25rem}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-400\/30{border-color:rgb(251 191 36 / 0.3)}.border-blue-400\/30{border-color:rgb(96 165 250 / 0.3)}.border-cyan-400\/30{border-color:rgb(34 211 238 / 0.3)}.border-cyan-400\/50{border-color:rgb(34 211 238 / 0.5)}.border-neonCyan\/40{border-color:rgb(0 229 255 / 0.4)}.border-neonPink\/50{border-color:rgb(255 0 127 / 0.5)}.border-pink-400\/30{border-color:rgb(244 114 182 / 0.3)}.border-pink-500\/40{border-color:rgb(236 72 153 / 0.4)}.border-purple-400\/30{border-color:rgb(192 132 252 / 0.3)}.border-red-400\/30{border-color:rgb(248 113 113 / 0.3)}.border-sky-400\/30{border-color:rgb(56 189 248 / 0.3)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-400\/40{border-color:rgb(34 211 238 / 0.4)}.border-cyan-400\/70{border-color:rgb(34 211 238 / 0.7)}.border-pink-400\/40{border-color:rgb(244 114 182 / 0.4)}.border-purple-400\/40{border-color:rgb(192 132 252 / 0.4)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-\[\#04050e\]{--tw-bg-opacity:1;background-color:rgb(4 5 14 / var(--tw-bg-opacity, 1))}.bg-\[\#050612\]\/80{background-color:rgb(5 6 18 / 0.8)}.bg-\[\#060818\]{--tw-bg-opacity:1;background-color:rgb(6 8 24 / var(--tw-bg-opacity, 1))}.bg-\[\#0a0d24\]{--tw-bg-opacity:1;background-color:rgb(10 13 36 / var(--tw-bg-opacity, 1))}.bg-\[\#0b0e26\]\/90{background-color:rgb(11 14 38 / 0.9)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-blue-500\/15{background-color:rgb(59 130 246 / 0.15)}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-neonCyan{--tw-bg-opacity:1;background-color:rgb(0 229 255 / var(--tw-bg-opacity, 1))}.bg-neonCyan\/15{background-color:rgb(0 229 255 / 0.15)}.bg-neonPink\/20{background-color:rgb(255 0 127 / 0.2)}.bg-pink-500\/15{background-color:rgb(236 72 153 / 0.15)}.bg-purple-500\/15{background-color:rgb(168 85 247 / 0.15)}.bg-red-500\/15{background-color:rgb(239 68 68 / 0.15)}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-\[\#080a1c\]{--tw-bg-opacity:1;background-color:rgb(8 10 28 / var(--tw-bg-opacity, 1))}.bg-cyan-950\/50{background-color:rgb(8 51 68 / 0.5)}.bg-black\/65{background-color:rgb(0 0 0 / 0.65)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-purple-500\/20{background-color:rgb(168 85 247 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-\[\#13183d\]{--tw-gradient-from:#13183d var(--tw-gradient-from-position);--tw-gradient-to:rgb(19 24 61 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-neonPink{--tw-gradient-from:#ff007f var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 0 127 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#060714\]{--tw-gradient-from:#060714 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 7 20 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#0e1230\]{--tw-gradient-to:rgb(14 18 48 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0e1230 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#1d1035\]{--tw-gradient-to:#1d1035 var(--tw-gradient-to-position)}.to-neonCyan{--tw-gradient-to:#00e5ff var(--tw-gradient-to-position)}.to-pink-600{--tw-gradient-to:#db2777 var(--tw-gradient-to-position)}.to-black\/30{--tw-gradient-to:rgb(0 0 0 / 0.3) var(--tw-gradient-to-position)}.fill-current{fill:currentColor}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-12{padding-bottom:3rem}.pb-20{padding-bottom:5rem}.pl-10{padding-left:2.5rem}.pr-9{padding-right:2.25rem}.pt-10{padding-top:2.5rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.font-montserrat{font-family:Montserrat, sans-serif}.font-orbitron{font-family:Orbitron, sans-serif}.text-6xl{font-size:3.75rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-300\/90{color:rgb(103 232 249 / 0.9)}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-pink-200{--tw-text-opacity:1;color:rgb(251 207 232 / var(--tw-text-opacity, 1))}.text-pink-300{--tw-text-opacity:1;color:rgb(249 168 212 / var(--tw-text-opacity, 1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/30{color:rgb(255 255 255 / 0.3)}.text-neonPink{--tw-text-opacity:1;color:rgb(255 0 127 / var(--tw-text-opacity, 1))}.text-pink-300\/90{color:rgb(249 168 212 / 0.9)}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.opacity-80{opacity:0.8}.opacity-0{opacity:0}.shadow-\[0_0_15px_rgba\(255\2c 0\2c 127\2c 0\.25\)\]{--tw-shadow:0 0 15px rgba(255,0,127,0.25);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_45px_rgba\(0\2c 229\2c 255\2c 0\.3\)\2c 0_0_75px_rgba\(255\2c 0\2c 127\2c 0\.25\)\]{--tw-shadow:0 0 45px rgba(0,229,255,0.3),0 0 75px rgba(255,0,127,0.25);--tw-shadow-colored:0 0 45px var(--tw-shadow-color), 0 0 75px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_10px_35px_rgba\(0\2c 0\2c 0\2c 0\.65\)\]{--tw-shadow:0 10px 35px rgba(0,0,0,0.65);--tw-shadow-colored:0 10px 35px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(255\2c 0\2c 127\2c 0\.45\)\]{--tw-shadow:0 0 15px rgba(255,0,127,0.45);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(0\2c 229\2c 255\2c 0\.5\)\]{--tw-shadow:0 0 20px rgba(0,229,255,0.5);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-\[0_0_10px_rgba\(0\2c 229\2c 255\2c 0\.6\)\]{--tw-drop-shadow:drop-shadow(0 0 10px rgba(0,229,255,0.6));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_6px_rgba\(0\2c 229\2c 255\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 0 6px rgba(0,229,255,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_8px_rgba\(0\2c 229\2c 255\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 0 8px rgba(0,229,255,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.selection\:bg-neonPink *::selection{--tw-bg-opacity:1;background-color:rgb(255 0 127 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-neonPink::selection{--tw-bg-opacity:1;background-color:rgb(255 0 127 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-cyan-400\/60:hover{border-color:rgb(34 211 238 / 0.6)}.hover\:border-pink-400:hover{--tw-border-opacity:1;border-color:rgb(244 114 182 / var(--tw-border-opacity, 1))}.hover\:border-cyan-400:hover{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.hover\:bg-pink-500\/20:hover{background-color:rgb(236 72 153 / 0.2)}.hover\:bg-cyan-500\/20:hover{background-color:rgb(6 182 212 / 0.2)}.hover\:from-pink-500:hover{--tw-gradient-from:#ec4899 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 72 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-neonPink:hover{--tw-gradient-to:#ff007f var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.focus\:border-neonCyan:focus{--tw-border-opacity:1;border-color:rgb(0 229 255 / var(--tw-border-opacity, 1))}.focus\:shadow-\[0_0_12px_rgba\(0\2c 229\2c 255\2c 0\.35\)\]:focus{--tw-shadow:0 0 12px rgba(0,229,255,0.35);--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.group:hover .group-hover\:bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.group:hover .group-hover\:from-neonPink{--tw-gradient-from:#ff007f var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 0 127 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.group:hover .group-hover\:to-neonCyan{--tw-gradient-to:#00e5ff var(--tw-gradient-to-position)}.group:hover .group-hover\:text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-neonPink{--tw-text-opacity:1;color:rgb(255 0 127 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-60{opacity:0.6}@media (min-width: 640px){.sm\:inline-block{display:inline-block}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pb-16{padding-bottom:4rem}.sm\:pt-14{padding-top:3.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:text-9xl{font-size:8rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:flex{display:flex}.lg\:w-72{width:18rem}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="brick-pattern min-h-screen flex flex-col selection:bg-neonPink selection:text-white" style="">
+
+  <!-- トップ：サービスロゴバッジストリップ（添付画像上部の製品群イメージ） -->
+  <header class="w-full border-b border-white/10 bg-[#050612]/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-orbitron font-black text-xl tracking-wider text-white drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]">
+          GS21
+        </span>
+        <span class="h-4 w-[1px] bg-white/20"></span>
+        <span class="font-montserrat text-xs sm:text-sm font-bold tracking-widest text-cyan-300/90">
+          CARE CONNECT JAPAN
+        </span>
+      </div>
+
+      <!-- 製品タグ（画像上部ロゴモチーフ） -->
+      <div class="hidden lg:flex items-center gap-2 text-[11px] font-bold tracking-wide text-slate-300">
+        <span class="px-2.5 py-1 rounded-full bg-red-500/15 border border-red-400/30 text-red-200">CAREKARTE</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200">ハナスト</span>
+        <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200">ケアコネ</span>
+        <span class="px-2.5 py-1 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-200">ケアモニ</span>
+        <span class="px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-200">ケアポケ</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200">U-SUPP-U</span>
+        <span class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-200">CAREKARTE Agent</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-slate-300">
+        <span class="inline-block w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+        <span>全 <strong id="totalCountBadge" class="text-white font-orbitron text-sm">23</strong> 本の動画</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション（GS21 ネオンサイン＆フロア反射） -->
+  <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-white/5 border border-pink-500/40 text-pink-300 shadow-[0_0_15px_rgba(255,0,127,0.25)] mb-4">
+        <span>✨</span> 介護・福祉ICTソリューション 紹介ムービー
+      </p>
+
+      <!-- メイン GS21 ネオンロゴ -->
+      <h1 class="gs21-neon-logo text-6xl sm:text-8xl md:text-9xl select-none leading-none my-2">
+        GS21
+      </h1>
+
+      <p class="mt-4 font-montserrat text-sm sm:text-base md:text-lg font-bold tracking-[0.22em] text-cyan-200 uppercase drop-shadow-[0_0_10px_rgba(0,229,255,0.6)]">
+        CARE CONNECT JAPAN
+      </p>
+      <h2 class="mt-2 text-lg sm:text-2xl font-bold text-white tracking-wide">
+        サービス・機能別 動画ギャラリー
+      </h2>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
+        各項目カードをクリックすると、その場で紹介動画をプレビュー再生できます。
+      </p>
+    </div>
+
+    <!-- ネオンフロアライン＆床面反射グロー -->
+    <div class="mt-10 relative w-full">
+      <div class="h-[2px] w-full neon-floor-reflection"></div>
+      <div class="h-16 w-full floor-glow-spread pointer-events-none"></div>
+    </div>
+  </section>
+
+  <!-- 検索・カテゴリーフィルターバー -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-6 mb-8 relative z-20">
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#0b0e26]/90 backdrop-blur-xl border border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.65)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      
+      <!-- カテゴリータブ -->
+      <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+        <button data-category="ALL" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+          すべて表示 <span class="ml-1 text-xs opacity-80">(23)</span>
+        </button>
+        <button data-category="モバイル・連携" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+          モバイル・連携 <span class="ml-1 text-xs opacity-80">(6)</span>
+        </button>
+        <button data-category="事業所別" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+          事業所別 <span class="ml-1 text-xs opacity-80">(11)</span>
+        </button>
+        <button data-category="機能・カスタマイズ" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+          機能・カスタマイズ <span class="ml-1 text-xs opacity-80">(6)</span>
+        </button>
+      </div>
+
+      <!-- キーワード検索 -->
+      <div class="relative w-full lg:w-72">
+        <svg class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="項目名で検索（例：特養、請求、ハナスト）" class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#060818] border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-neonCyan focus:shadow-[0_0_12px_rgba(0,229,255,0.35)] transition">
+        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" title="クリア">
+          ✕
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- メイン：動画カードグリッド -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-20 flex-1">
+    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="ケアカルテモバイル の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/Epziqv1ZNt8/mqdefault.jpg';" alt="ケアカルテモバイル" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #01
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="Epziqv1ZNt8" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-cyan-500/15 text-cyan-300 border-cyan-400/40">
+                  モバイル・連携
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                ケアカルテモバイル
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="ハナスト の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(1).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/Og-U00BmFOo/mqdefault.jpg';" alt="ハナスト" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #02
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="Og-U00BmFOo" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-cyan-500/15 text-cyan-300 border-cyan-400/40">
+                  モバイル・連携
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                ハナスト
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="Buddy の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(2).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/uXb50-pRcQQ/mqdefault.jpg';" alt="Buddy" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #03
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="uXb50-pRcQQ" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-cyan-500/15 text-cyan-300 border-cyan-400/40">
+                  モバイル・連携
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                Buddy
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="ケアモニ の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(3).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/zK39y7pP-C0/mqdefault.jpg';" alt="ケアモニ" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #04
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="zK39y7pP-C0" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-cyan-500/15 text-cyan-300 border-cyan-400/40">
+                  モバイル・連携
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                ケアモニ
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="ケアポケ の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(4).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/xU5yQmR7YDk/mqdefault.jpg';" alt="ケアポケ" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #05
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="xU5yQmR7YDk" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-cyan-500/15 text-cyan-300 border-cyan-400/40">
+                  モバイル・連携
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                ケアポケ
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="カスタマイズ の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(5).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/ODiJOaEMcZE/mqdefault.jpg';" alt="カスタマイズ" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #06
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="ODiJOaEMcZE" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-purple-500/20 text-purple-300 border-purple-400/40">
+                  機能・カスタマイズ
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                カスタマイズ
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="連携 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(6).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/2AIxuolYgCM/mqdefault.jpg';" alt="連携" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #07
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="2AIxuolYgCM" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-cyan-500/15 text-cyan-300 border-cyan-400/40">
+                  モバイル・連携
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                連携
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="特養 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(7).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/uuOU3MlYSQ4/mqdefault.jpg';" alt="特養" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #08
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="uuOU3MlYSQ4" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                特養
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="老健 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(8).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/WLuDro1-QEA/mqdefault.jpg';" alt="老健" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #09
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="WLuDro1-QEA" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                老健
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="特定施設 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(9).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/LKHGCS0ZCzQ/mqdefault.jpg';" alt="特定施設" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #10
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="LKHGCS0ZCzQ" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                特定施設
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="通所 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(10).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/3Ux_NzlOIBQ/mqdefault.jpg';" alt="通所" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #11
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="3Ux_NzlOIBQ" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                通所
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="訪問介護 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(11).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/biQne-f0CIE/mqdefault.jpg';" alt="訪問介護" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #12
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="biQne-f0CIE" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                訪問介護
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="訪問リハ の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(12).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/DZVRdeEjWwA/mqdefault.jpg';" alt="訪問リハ" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #13
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="DZVRdeEjWwA" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                訪問リハ
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="訪問看護 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(13).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/RajTyzR3P0M/mqdefault.jpg';" alt="訪問看護" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #14
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="RajTyzR3P0M" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                訪問看護
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="看護多機能/小規模多機能 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(14).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/YrkwhRlhYm4/mqdefault.jpg';" alt="看護多機能/小規模多機能" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #15
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="YrkwhRlhYm4" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                看護多機能/小規模多機能
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="居宅 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(15).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/A2gznvRyb_w/mqdefault.jpg';" alt="居宅" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #16
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="A2gznvRyb_w" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                居宅
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="GH の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(16).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/X8jD7ouNfWE/mqdefault.jpg';" alt="GH" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #17
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="X8jD7ouNfWE" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                GH
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="障害 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(17).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/GhZwCIXDXDI/mqdefault.jpg';" alt="障害" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #18
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="GhZwCIXDXDI" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-pink-500/15 text-pink-300 border-pink-400/40">
+                  事業所別
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                障害
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="請求 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(18).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/5RL079QMTdI/mqdefault.jpg';" alt="請求" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #19
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="5RL079QMTdI" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-purple-500/20 text-purple-300 border-purple-400/40">
+                  機能・カスタマイズ
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                請求
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="栄養ケアマネジメント の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(19).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/8GNa7v_L-O0/mqdefault.jpg';" alt="栄養ケアマネジメント" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #20
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="8GNa7v_L-O0" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-purple-500/20 text-purple-300 border-purple-400/40">
+                  機能・カスタマイズ
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                栄養ケアマネジメント
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="オーダー機能 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(20).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/7oGva5SVxQY/mqdefault.jpg';" alt="オーダー機能" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #21
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="7oGva5SVxQY" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-purple-500/20 text-purple-300 border-purple-400/40">
+                  機能・カスタマイズ
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                オーダー機能
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="リハビリ業務管理 の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(21).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/xzBK6fjmjlA/mqdefault.jpg';" alt="リハビリ業務管理" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #22
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="xzBK6fjmjlA" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-purple-500/20 text-purple-300 border-purple-400/40">
+                  機能・カスタマイズ
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                リハビリ業務管理
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article><article class="video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group" role="button" tabindex="0" aria-label="24時間シート の動画をプレビュー">
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/hqdefault(22).jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/zuiCYcqOt90/mqdefault.jpg';" alt="24時間シート" loading="lazy" class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out">
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #23
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div data-duration-badge="zuiCYcqOt90" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md">
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="duration-value text-cyan-200">YouTube</span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-purple-500/20 text-purple-300 border-purple-400/40">
+                  機能・カスタマイズ
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                24時間シート
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article></div>
+
+    <!-- 検索結果0件時のメッセージ -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 rounded-2xl bg-white/5 border border-white/10">
+      <p class="text-lg font-bold text-slate-200">該当する項目が見つかりませんでした</p>
+      <p class="text-sm text-slate-400 mt-1">検索キーワードやカテゴリーフィルターを変更してお試しください。</p>
+      <button id="resetAllBtn" class="mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-neonPink to-neonCyan text-white font-bold text-sm shadow-lg hover:opacity-90 transition">
+        すべての項目を表示する
+      </button>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="border-t border-white/10 bg-[#04050e] py-8 text-center">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <span class="font-orbitron font-black text-lg text-white drop-shadow-[0_0_6px_rgba(0,229,255,0.8)]">GS21</span>
+      <span class="hidden sm:inline text-white/30">|</span>
+      <span class="font-montserrat text-xs tracking-widest text-slate-400">CARE CONNECT JAPAN</span>
+    </div>
+  </footer>
+
+  <!-- 動画プレビューモーダル -->
+  <div id="videoModal" class="fixed inset-0 z-50 items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md transition-opacity hidden">
+    <div class="relative w-full max-w-4xl rounded-2xl bg-[#0a0d24] border border-cyan-400/50 shadow-[0_0_45px_rgba(0,229,255,0.3),0_0_75px_rgba(255,0,127,0.25)] overflow-hidden">
+      
+      <!-- モーダルヘッダー -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#13183d] via-[#0e1230] to-[#1d1035] border-b border-white/10">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modalNumber" class="font-orbitron text-xs font-bold px-2.5 py-1 rounded-md bg-neonPink/20 border border-neonPink/50 text-pink-300 shrink-0">#21</span>
+          <span id="modalCategory" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-neonCyan/15 border border-neonCyan/40 text-cyan-300 shrink-0">機能・カスタマイズ</span>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-white truncate">オーダー機能</h3>
+        </div>
+        <button id="closeModalBtn" class="ml-3 p-2 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400 text-slate-300 hover:text-white transition cursor-pointer" aria-label="閉じる">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 16:9 YouTube 埋め込みプレイヤー -->
+      <div class="relative w-full aspect-video bg-black">
+        <iframe id="modalIframe" class="w-full h-full" src="./GS21 _ CARE CONNECT JAPAN サービス・機能別 動画ギャラリー_files/saved_resource.html" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+      </div>
+
+      <!-- モーダルフッター（前後ナビゲーション＆YouTube直接リンク） -->
+      <div class="px-4 sm:px-6 py-3.5 bg-[#080a1c] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="prevVideoBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
+            <span>◀</span> 前の動画
+          </button>
+          <button id="nextVideoBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
+            次の動画 <span>▶</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="modalDurationText" class="text-xs font-orbitron text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 px-2.5 py-1 rounded-lg">再生時間: YouTube</span>
+          <a id="youtubeExternalLink" href="https://www.youtube.com/watch?v=7oGva5SVxQY" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gradient-to-r from-neonPink to-pink-600 hover:from-pink-500 hover:to-neonPink text-white text-xs sm:text-sm font-bold shadow-[0_0_15px_rgba(255,0,127,0.45)] transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+            </svg>
+            YouTubeで開く
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 再生時間取得用の非表示YouTubeプレイヤーコンテナ -->
+  <div id="hiddenDurationLoader" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none" aria-hidden="true"><div id="yt-meta-worker-0"></div><div id="yt-meta-worker-1"></div><div id="yt-meta-worker-2"></div><div id="yt-meta-worker-3"></div></div>
+
+  <script>
+    // サービス・機能別.xlsx の全23項目データ
+    const VIDEO_ITEMS = [
+      { id: 1,  title: 'ケアカルテモバイル',       videoId: 'Epziqv1ZNt8', category: 'モバイル・連携' },
+      { id: 2,  title: 'ハナスト',                 videoId: 'Og-U00BmFOo', category: 'モバイル・連携' },
+      { id: 3,  title: 'Buddy',                    videoId: 'uXb50-pRcQQ', category: 'モバイル・連携' },
+      { id: 4,  title: 'ケアモニ',                 videoId: 'zK39y7pP-C0', category: 'モバイル・連携' },
+      { id: 5,  title: 'ケアポケ',                 videoId: 'xU5yQmR7YDk', category: 'モバイル・連携' },
+      { id: 6,  title: 'カスタマイズ',             videoId: 'ODiJOaEMcZE', category: '機能・カスタマイズ' },
+      { id: 7,  title: '連携',                     videoId: '2AIxuolYgCM', category: 'モバイル・連携' },
+      { id: 8,  title: '特養',                     videoId: 'uuOU3MlYSQ4', category: '事業所別' },
+      { id: 9,  title: '老健',                     videoId: 'WLuDro1-QEA', category: '事業所別' },
+      { id: 10, title: '特定施設',                 videoId: 'LKHGCS0ZCzQ', category: '事業所別' },
+      { id: 11, title: '通所',                     videoId: '3Ux_NzlOIBQ', category: '事業所別' },
+      { id: 12, title: '訪問介護',                 videoId: 'biQne-f0CIE', category: '事業所別' },
+      { id: 13, title: '訪問リハ',                 videoId: 'DZVRdeEjWwA', category: '事業所別' },
+      { id: 14, title: '訪問看護',                 videoId: 'RajTyzR3P0M', category: '事業所別' },
+      { id: 15, title: '看護多機能/小規模多機能',  videoId: 'YrkwhRlhYm4', category: '事業所別' },
+      { id: 16, title: '居宅',                     videoId: 'A2gznvRyb_w', category: '事業所別' },
+      { id: 17, title: 'GH',                       videoId: 'X8jD7ouNfWE', category: '事業所別' },
+      { id: 18, title: '障害',                     videoId: 'GhZwCIXDXDI', category: '事業所別' },
+      { id: 19, title: '請求',                     videoId: '5RL079QMTdI', category: '機能・カスタマイズ' },
+      { id: 20, title: '栄養ケアマネジメント',     videoId: '8GNa7v_L-O0', category: '機能・カスタマイズ' },
+      { id: 21, title: 'オーダー機能',             videoId: '7oGva5SVxQY', category: '機能・カスタマイズ' },
+      { id: 22, title: 'リハビリ業務管理',         videoId: 'xzBK6fjmjlA', category: '機能・カスタマイズ' },
+      { id: 23, title: '24時間シート',             videoId: 'zuiCYcqOt90', category: '機能・カスタマイズ' },
+    ];
+
+    // 状態管理
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let currentModalIndex = 0;
+    const durationCache = {}; // { videoId: "02:34" }
+
+    // DOM要素参照
+    const cardsGrid = document.getElementById('cardsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // モーダル関連DOM
+    const videoModal = document.getElementById('videoModal');
+    const modalIframe = document.getElementById('modalIframe');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalNumber = document.getElementById('modalNumber');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalDurationText = document.getElementById('modalDurationText');
+    const youtubeExternalLink = document.getElementById('youtubeExternalLink');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const prevVideoBtn = document.getElementById('prevVideoBtn');
+    const nextVideoBtn = document.getElementById('nextVideoBtn');
+
+    // カテゴリーバッジの配色ヘルパー
+    function getCategoryBadgeClass(category) {
+      switch (category) {
+        case 'モバイル・連携':
+          return 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40';
+        case '事業所別':
+          return 'bg-pink-500/15 text-pink-300 border-pink-400/40';
+        case '機能・カスタマイズ':
+          return 'bg-purple-500/20 text-purple-300 border-purple-400/40';
+        default:
+          return 'bg-white/10 text-slate-200 border-white/20';
+      }
+    }
+
+    // 秒数を MM:SS または HH:MM:SS にフォーマット
+    function formatDuration(seconds) {
+      if (!seconds || isNaN(seconds) || seconds <= 0) return null;
+      const totalSec = Math.round(seconds);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) {
+        return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // カード一覧の描画
+    function renderCards() {
+      const filtered = VIDEO_ITEMS.filter((item) => {
+        const matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          String(item.id).padStart(2, '0').includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      cardsGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        cardsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      cardsGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((item) => {
+        const paddedId = String(item.id).padStart(2, '0');
+        const thumbUrl = `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`;
+        const fallbackThumbUrl = `https://img.youtube.com/vi/${item.videoId}/mqdefault.jpg`;
+        const cachedDuration = durationCache[item.videoId];
+
+        const card = document.createElement('article');
+        card.className = 'video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `${item.title} の動画をプレビュー`);
+
+        card.innerHTML = `
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img
+              src="${thumbUrl}"
+              onerror="this.onerror=null; this.src='${fallbackThumbUrl}';"
+              alt="${item.title}"
+              loading="lazy"
+              class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out"
+            />
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-orbitron text-[11px] font-bold text-cyan-300">
+              #${paddedId}
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div
+              data-duration-badge="${item.videoId}"
+              class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md"
+            >
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="duration-value ${cachedDuration ? '' : 'animate-pulse text-slate-300'}">
+                ${cachedDuration || '--:--'}
+              </span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(item.category)}">
+                  ${item.category}
+                </span>
+                <span class="text-[11px] text-slate-400 group-hover:text-cyan-300 transition-colors font-medium">
+                  プレビュー ▶
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                ${item.title}
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        `;
+
+        // クリック＆Enterキーで動画プレビューモーダルを開く
+        const openHandler = () => {
+          const originalIdx = VIDEO_ITEMS.findIndex((v) => v.id === item.id);
+          openModal(originalIdx);
+        };
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // 再生時間バッジをDOM上でリアルタイム更新
+    function updateDurationBadgeInDOM(videoId, formattedTime) {
+      durationCache[videoId] = formattedTime;
+      const badges = document.querySelectorAll(`[data-duration-badge="${videoId}"] .duration-value`);
+      badges.forEach((el) => {
+        el.textContent = formattedTime;
+        el.classList.remove('animate-pulse', 'text-slate-300');
+        el.classList.add('text-cyan-200');
+      });
+
+      // 現在モーダルで開いている動画ならモーダル側の表示も更新
+      const currentItem = VIDEO_ITEMS[currentModalIndex];
+      if (currentItem && currentItem.videoId === videoId && !videoModal.classList.contains('hidden')) {
+        modalDurationText.textContent = `再生時間: ${formattedTime}`;
+      }
+    }
+
+    // モーダル制御
+    function openModal(index) {
+      currentModalIndex = (index + VIDEO_ITEMS.length) % VIDEO_ITEMS.length;
+      const item = VIDEO_ITEMS[currentModalIndex];
+
+      modalNumber.textContent = `#${String(item.id).padStart(2, '0')}`;
+      modalCategory.textContent = item.category;
+      modalTitle.textContent = item.title;
+      youtubeExternalLink.href = `https://www.youtube.com/watch?v=${item.videoId}`;
+
+      const dur = durationCache[item.videoId];
+      modalDurationText.textContent = dur ? `再生時間: ${dur}` : '再生時間: 取得中...';
+
+      modalIframe.src = `https://www.youtube.com/embed/${item.videoId}?autoplay=1&rel=0`;
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalIframe.src = '';
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeModal();
+    });
+    prevVideoBtn.addEventListener('click', () => openModal(currentModalIndex - 1));
+    nextVideoBtn.addEventListener('click', () => openModal(currentModalIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (videoModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') openModal(currentModalIndex - 1);
+      if (e.key === 'ArrowRight') openModal(currentModalIndex + 1);
+    });
+
+    // カテゴリーフィルターイベント
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderCards();
+      });
+    });
+
+    // 検索入力イベント
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+    });
+
+    resetAllBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      activeCategory = 'ALL';
+      filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.category === 'ALL'));
+      renderCards();
+    });
+
+    // 初期描画
+    renderCards();
+
+    // =========================================================================
+    // YouTube IFrame Player API による全23動画の再生時間自動取得（並列ワーカー）
+    // =========================================================================
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      const container = document.getElementById('hiddenDurationLoader');
+      const queue = [...VIDEO_ITEMS];
+      const CONCURRENCY = 4; // 4並列で高速にメタデータを取得
+
+      function spawnWorker(workerId) {
+        const div = document.createElement('div');
+        div.id = `yt-meta-worker-${workerId}`;
+        container.appendChild(div);
+
+        let currentItem = null;
+        let timeoutId = null;
+
+        const player = new YT.Player(div.id, {
+          height: '10',
+          width: '10',
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            mute: 1,
+            playsinline: 1,
+          },
+          events: {
+            onReady: () => loadNext(),
+            onStateChange: (event) => {
+              // CUED(5) または UNSTARTED(-1) / PLAYING(1) で getDuration() が取得可能になる
+              if (currentItem) {
+                const dur = player.getDuration();
+                if (dur && dur > 0) {
+                  clearTimeout(timeoutId);
+                  const formatted = formatDuration(dur);
+                  if (formatted) {
+                    updateDurationBadgeInDOM(currentItem.videoId, formatted);
+                  }
+                  currentItem = null;
+                  loadNext();
+                }
+              }
+            },
+            onError: () => {
+              clearTimeout(timeoutId);
+              if (currentItem) {
+                updateDurationBadgeInDOM(currentItem.videoId, 'YouTube');
+                currentItem = null;
+              }
+              loadNext();
+            },
+          },
+        });
+
+        function loadNext() {
+          if (queue.length === 0) {
+            try {
+              player.destroy();
+            } catch (_) {}
+            return;
+          }
+
+          currentItem = queue.shift();
+          try {
+            player.cueVideoById(currentItem.videoId);
+          } catch (_) {
+            loadNext();
+            return;
+          }
+
+          // ポーリング＆タイムアウトで確実に取得
+          let checks = 0;
+          const poll = setInterval(() => {
+            checks++;
+            if (!currentItem) {
+              clearInterval(poll);
+              return;
+            }
+            try {
+              const dur = player.getDuration();
+              if (dur && dur > 0) {
+                clearInterval(poll);
+                clearTimeout(timeoutId);
+                const formatted = formatDuration(dur);
+                if (formatted) {
+                  updateDurationBadgeInDOM(currentItem.videoId, formatted);
+                }
+                currentItem = null;
+                loadNext();
+              } else if (checks > 20) {
+                clearInterval(poll);
+              }
+            } catch (_) {}
+          }, 250);
+
+          timeoutId = setTimeout(() => {
+            clearInterval(poll);
+            if (currentItem) {
+              updateDurationBadgeInDOM(currentItem.videoId, '動画');
+              currentItem = null;
+              loadNext();
+            }
+          }, 5500);
+        }
+      }
+
+      for (let i = 0; i < CONCURRENCY; i++) {
+        spawnWorker(i);
+      }
+    };
+  </script>
+
+</body></html>
