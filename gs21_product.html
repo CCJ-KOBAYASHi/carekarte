@@ -262,6 +262,63 @@
       animation: rgbShiftText 0.18s infinite;
     }
 
+    /* =====================================================================
+       ブラウン管テレビ電源オフ（プチュン効果）アニメーション
+       ===================================================================== */
+    @keyframes crtPowerOff {
+      0% {
+        transform: scale(1, 1);
+        filter: brightness(1) contrast(1);
+        opacity: 1;
+      }
+      45% {
+        transform: scale(1.03, 0.006);
+        filter: brightness(4.2) contrast(1.8);
+        box-shadow:
+          0 0 28px 8px #ffffff,
+          0 0 60px 18px #00e5ff,
+          0 0 90px 25px #ff007f;
+        opacity: 1;
+      }
+      85% {
+        transform: scale(0.008, 0.006);
+        filter: brightness(5);
+        box-shadow:
+          0 0 36px 14px #ffffff,
+          0 0 75px 24px #00e5ff;
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0, 0);
+        filter: brightness(6);
+        box-shadow: 0 0 0 0 transparent;
+        opacity: 0;
+      }
+    }
+
+    @keyframes crtBackdropFadeOut {
+      0% {
+        opacity: 1;
+      }
+      65% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .crt-closing-box {
+      transform-origin: center center;
+      animation: crtPowerOff 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      pointer-events: none;
+    }
+
+    .crt-closing-backdrop {
+      animation: crtBackdropFadeOut 0.4s ease-out forwards;
+      pointer-events: none;
+    }
+
     /* クイック検索キーワードチップ */
     .quick-chip {
       transition: all 0.2s ease;
@@ -424,7 +481,7 @@
     <!-- 中央サイバーHUD表示 -->
     <div class="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
       <div class="px-6 py-4 rounded-xl bg-black/75 border border-cyan-400/70 shadow-[0_0_35px_rgba(0,229,255,0.6),0_0_60px_rgba(255,0,127,0.45)] backdrop-blur-md">
-        <div class="font-mono text-[11px] tracking-[0.28em] text-cyan-300 uppercase mb-1">
+        <div id="glitchHudSubLabel" class="font-mono text-[11px] tracking-[0.28em] text-cyan-300 uppercase mb-1">
           GS21 // NEURAL STREAM INITIALIZING
         </div>
         <div id="glitchTargetTitle" class="glitch-hud-text text-xl sm:text-3xl font-black text-white tracking-wider">
@@ -439,7 +496,7 @@
 
   <!-- 動画プレビューモーダル -->
   <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-6">
-    <div class="relative w-full max-w-4xl rounded-2xl bg-[#0a0d24] border border-cyan-400/50 shadow-[0_0_50px_rgba(0,229,255,0.3),0_0_80px_rgba(255,0,127,0.25)] overflow-hidden flex flex-col">
+    <div id="modalBox" class="relative w-full max-w-4xl rounded-2xl bg-[#0a0d24] border border-cyan-400/50 shadow-[0_0_50px_rgba(0,229,255,0.3),0_0_80px_rgba(255,0,127,0.25)] overflow-hidden flex flex-col">
       
       <!-- モーダルヘッダー -->
       <div class="px-4 sm:px-6 py-3.5 bg-[#07091a] border-b border-white/10 flex items-center justify-between gap-3">
@@ -723,6 +780,7 @@
     let currentModalIndex = 0;
     const durationCache = {};
     let isGlitchPlaying = false;
+    let isModalClosing = false;
 
     // 視聴回数（localStorage永続化）
     const VIEW_COUNT_STORAGE_KEY = 'gs21_video_view_counts_v1';
@@ -774,11 +832,13 @@
     // グリッチ演出関連DOM
     const cyberGlitchOverlay = document.getElementById('cyberGlitchOverlay');
     const glitchCanvas = document.getElementById('glitchCanvas');
+    const glitchHudSubLabel = document.getElementById('glitchHudSubLabel');
     const glitchTargetTitle = document.getElementById('glitchTargetTitle');
     const glitchProgressBar = document.getElementById('glitchProgressBar');
 
     // モーダル関連DOM
     const videoModal = document.getElementById('videoModal');
+    const modalBox = document.getElementById('modalBox');
     const modalIframe = document.getElementById('modalIframe');
     const modalTitle = document.getElementById('modalTitle');
     const modalNumber = document.getElementById('modalNumber');
@@ -868,12 +928,15 @@
     }
 
     // =========================================================================
-    // 未来感あふれるデジタルノイズ / グリッチ演出（クリック時に約0.55秒再生）
+    // 未来感あふれるデジタルノイズ / グリッチ演出（クリック時・前後切替時に約0.54秒再生）
     // =========================================================================
-    function playCyberGlitchTransition(itemTitle, onComplete) {
+    function playCyberGlitchTransition(itemTitle, onComplete, hudSubLabel = 'GS21 // NEURAL STREAM INITIALIZING') {
       if (isGlitchPlaying) return;
       isGlitchPlaying = true;
 
+      if (glitchHudSubLabel) {
+        glitchHudSubLabel.textContent = hudSubLabel;
+      }
       glitchTargetTitle.textContent = itemTitle;
       glitchProgressBar.style.width = '0%';
       cyberGlitchOverlay.classList.remove('hidden', 'glitch-overlay-active');
@@ -1108,6 +1171,10 @@
 
     // モーダル制御（一番最初のシンプルな埋め込み再生＆短縮URL設定）
     function openModal(index) {
+      isModalClosing = false;
+      videoModal.classList.remove('crt-closing-backdrop');
+      modalBox.classList.remove('crt-closing-box');
+
       currentModalIndex = (index + VIDEO_ITEMS.length) % VIDEO_ITEMS.length;
       const item = VIDEO_ITEMS[currentModalIndex];
       const updatedViews = incrementViewCount(item.videoId);
@@ -1131,25 +1198,55 @@
       document.body.style.overflow = 'hidden';
     }
 
+    // 前の動画・次の動画へサイバーノイズ／グリッチ演出付きで切り替え
+    function switchModalVideoWithGlitch(step) {
+      if (isGlitchPlaying || isModalClosing) return;
+      const targetIndex = (currentModalIndex + step + VIDEO_ITEMS.length) % VIDEO_ITEMS.length;
+      const targetItem = VIDEO_ITEMS[targetIndex];
+      const hudLabel = step > 0
+        ? `NEXT CHANNEL // #${String(targetItem.id).padStart(2, '0')}`
+        : `PREV CHANNEL // #${String(targetItem.id).padStart(2, '0')}`;
+
+      playCyberGlitchTransition(targetItem.title, () => {
+        openModal(targetIndex);
+      }, hudLabel);
+    }
+
+    // ブラウン管テレビの電源オフ演出（プチュン効果）でプレビューを閉じる
     function closeModal() {
+      if (isModalClosing || videoModal.classList.contains('hidden')) return;
+      isModalClosing = true;
+
+      // 音声・映像を即停止しつつCRT収束アニメーションを実行
       modalIframe.src = '';
-      videoModal.classList.add('hidden');
-      videoModal.classList.remove('flex');
-      document.body.style.overflow = '';
+      modalBox.classList.remove('crt-closing-box');
+      videoModal.classList.remove('crt-closing-backdrop');
+      void modalBox.offsetWidth;
+
+      modalBox.classList.add('crt-closing-box');
+      videoModal.classList.add('crt-closing-backdrop');
+
+      setTimeout(() => {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex', 'crt-closing-backdrop');
+        modalBox.classList.remove('crt-closing-box');
+        document.body.style.overflow = '';
+        isModalClosing = false;
+      }, 410);
     }
 
     closeModalBtn.addEventListener('click', closeModal);
     videoModal.addEventListener('click', (e) => {
       if (e.target === videoModal) closeModal();
     });
-    prevVideoBtn.addEventListener('click', () => openModal(currentModalIndex - 1));
-    nextVideoBtn.addEventListener('click', () => openModal(currentModalIndex + 1));
+    prevVideoBtn.addEventListener('click', () => switchModalVideoWithGlitch(-1));
+    nextVideoBtn.addEventListener('click', () => switchModalVideoWithGlitch(1));
 
     document.addEventListener('keydown', (e) => {
       if (videoModal.classList.contains('hidden')) return;
       if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowLeft') openModal(currentModalIndex - 1);
-      if (e.key === 'ArrowRight') openModal(currentModalIndex + 1);
+      if (e.key === 'ArrowLeft') switchModalVideoWithGlitch(-1);
+      if (e.key === 'ArrowRight') switchModalVideoWithGlitch(1);
     });
 
     // カテゴリーフィルターイベント
