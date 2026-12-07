@@ -370,13 +370,15 @@
           <span class="text-neonPink">#</span> 関連ワード検索:
         </span>
         <button type="button" data-quick-word="デイサービス" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">デイサービス</button>
+        <button type="button" data-quick-word="障害者総合支援法" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">障害者総合支援法</button>
         <button type="button" data-quick-word="生活介護" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">生活介護</button>
-        <button type="button" data-quick-word="音声入力" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">音声入力</button>
-        <button type="button" data-quick-word="見守り" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">見守り</button>
+        <button type="button" data-quick-word="就労継続支援" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">就労継続支援</button>
+        <button type="button" data-quick-word="見守りセンサー" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">見守りセンサー</button>
         <button type="button" data-quick-word="ケアマネ" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">ケアマネ</button>
-        <button type="button" data-quick-word="リハビリ" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">リハビリ</button>
-        <button type="button" data-quick-word="国保連" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">国保連・請求</button>
-        <button type="button" data-quick-word="ユニットケア" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">ユニットケア</button>
+        <button type="button" data-quick-word="国保連" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">国保連</button>
+        <button type="button" data-quick-word="PT" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">PT / OT / ST</button>
+        <button type="button" data-quick-word="24Hシート" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">24Hシート</button>
+        <button type="button" data-quick-word="音声入力" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">音声入力</button>
       </div>
     </div>
   </section>
@@ -515,7 +517,7 @@
   <div id="hiddenDurationLoader" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none" aria-hidden="true"></div>
 
   <script>
-    // サービス・機能別.xlsx の全23項目データ（一番最初の短縮URL形式 ＋ 類義語・関連業務ワード辞書）
+    // サービス・機能別.xlsx の全23項目データ（正確なYouTubeリンク ＋ 介護保険法・障害者総合支援法等の網羅的キーワード辞書）
     const VIDEO_ITEMS = [
       {
         id: 1,
@@ -523,7 +525,7 @@
         videoId: 'Epziqv1ZNt8',
         url: 'https://youtu.be/Epziqv1ZNt8',
         category: 'モバイル・連携',
-        keywords: ['iPad', 'iPhone', 'スマホ', 'タブレット', '携帯', 'モバイル', '記録', 'バイタル', '介護記録', '現場入力', 'クラウド']
+        keywords: ['CAREKARTE', 'ケアカルテ', 'モバイル', 'iPad', 'iPhone', 'スマホ', 'スマートフォン', 'タブレット', '現場記録', 'バイタル', '介護記録', '入力', '音声入力', 'オフライン', '写真', 'カメラ', 'ワンタッチ', 'ベッドサイド', '巡視', '記録アプリ']
       },
       {
         id: 2,
@@ -531,7 +533,7 @@
         videoId: 'Og-U00BmFOo',
         url: 'https://youtu.be/Og-U00BmFOo',
         category: 'モバイル・連携',
-        keywords: ['音声入力', '音声認識', '話す', 'しゃべる', 'インカム', 'ハンズフリー', 'AI音声', '記録時短', '介護記録']
+        keywords: ['HANASUTO', '音声入力', 'インカム', 'ハンズフリー', 'トランシーバー', '発話', '音声認識', 'AI音声', '申し送り', '同時記録', '会話', 'スタッフ間通話', 'イヤフォン', 'マイク', '記録自動化']
       },
       {
         id: 3,
@@ -539,7 +541,7 @@
         videoId: 'uXb50-pRcQQ',
         url: 'https://youtu.be/uXb50-pRcQQ',
         category: 'モバイル・連携',
-        keywords: ['バディ', 'ナースコール', '連携', '見守り', 'センサー', '通知', 'インカム', '呼び出し', '夜間対応']
+        keywords: ['バディ', '見守り', '見守りセンサー', 'バイタルセンサー', '睡眠', '離床', '離床センサー', 'ベッドセンサー', '心拍', '呼吸', '体動', '転倒予防', '夜勤', '訪室', 'ナースコール', '通知', 'アラート', 'ライフレンズ', '眠りSCAN']
       },
       {
         id: 4,
@@ -547,7 +549,7 @@
         videoId: 'zK39y7pP-C0',
         url: 'https://youtu.be/zK39y7pP-C0',
         category: 'モバイル・連携',
-        keywords: ['見守り', 'センサー', 'バイタル', '睡眠', '離床', 'ベッドセンサー', '夜間巡視', '転倒防止', '事故防止']
+        keywords: ['カメラ', '見守りカメラ', '遠隔', 'モニタリング', '映像', '訪室削減', '夜間見守り', 'センサー連動', 'プライバシー', 'シルエット', '通知', '徘徊検知', '転倒検知']
       },
       {
         id: 5,
@@ -555,7 +557,7 @@
         videoId: 'xU5yQmR7YDk',
         url: 'https://youtu.be/xU5yQmR7YDk',
         category: 'モバイル・連携',
-        keywords: ['ポケット', '連絡帳', '家族連携', '共有', '写真', 'アプリ', 'ご家族', 'お知らせ', '連絡']
+        keywords: ['家族連絡', '連絡帳', '家族アプリ', '写真共有', 'コミュニケーション', 'お知らせ', 'お便り', '家族連携', '面会', '請求書WEB', 'WEB明細', 'ポータル', '保護者連絡']
       },
       {
         id: 6,
@@ -563,7 +565,7 @@
         videoId: 'ODiJOaEMcZE',
         url: 'https://youtu.be/ODiJOaEMcZE',
         category: '機能・カスタマイズ',
-        keywords: ['帳票', '項目設定', '独自帳票', '画面設定', 'テンプレート', '柔軟', '運用合わせ', '記録様式']
+        keywords: ['帳票作成', '自由設計', '画面設定', 'レイアウト', 'オリジナル帳票', '独自項目', 'Excel出力', 'エクセル', '書式設定', '入力項目追加', '統計', '集計', 'テンプレート', '柔軟設定']
       },
       {
         id: 7,
@@ -571,7 +573,7 @@
         videoId: '2AIxuolYgCM',
         url: 'https://youtu.be/2AIxuolYgCM',
         category: 'モバイル・連携',
-        keywords: ['API', '外部連携', '見守り機器', 'ナースコール', 'バイタル機器', '会計ソフト', '勤怠', 'データ連携', 'ICT']
+        keywords: ['API', '外部連携', 'システム連携', 'ナースコール連携', '見守り連携', 'センサー連携', '会計ソフト連携', '給食ソフト', '調剤薬局', '電子カルテ', 'LIFE', '科学的介護情報システム', 'CSV連携', 'データ連携', 'インカム連携']
       },
       {
         id: 8,
@@ -579,7 +581,7 @@
         videoId: 'uuOU3MlYSQ4',
         url: 'https://youtu.be/uuOU3MlYSQ4',
         category: '事業所別',
-        keywords: ['特別養護老人ホーム', '介護老人福祉施設', '入所', 'ユニットケア', '従来型', '施設介護', '排泄', '食事', '入浴', 'ケース記録']
+        keywords: ['特別養護老人ホーム', '介護老人福祉施設', '地域密着型特別養護老人ホーム', '地域密着型特養', 'ユニット型', '従来型', '多床室', '入所', '入居', '看取り', '看取り介護', '施設サービス', 'ショートステイ併設', '短期入所生活介護', '特養ホーム']
       },
       {
         id: 9,
@@ -587,7 +589,7 @@
         videoId: 'WLuDro1-QEA',
         url: 'https://youtu.be/WLuDro1-QEA',
         category: '事業所別',
-        keywords: ['介護老人保健施設', 'リハビリ', '在宅復帰', '医師', '看護', '施設サービス', '入所', '短期入所']
+        keywords: ['介護老人保健施設', '老人保健施設', '在宅復帰', '在宅強化型', '超強化型', 'リハビリ', 'リハビリテーション', 'ショートステイ', '短期入所療養介護', '医師', '薬剤管理', '入所', '退所支援', '施設サービス', '介護医療院']
       },
       {
         id: 10,
@@ -595,7 +597,7 @@
         videoId: 'LKHGCS0ZCzQ',
         url: 'https://youtu.be/LKHGCS0ZCzQ',
         category: '事業所別',
-        keywords: ['特定施設入居者生活介護', '有料老人ホーム', '介護付き有料老人ホーム', 'サ高住', 'サービス付き高齢者向け住宅', 'ケアハウス', '施設']
+        keywords: ['特定施設入居者生活介護', '有料老人ホーム', '介護付き有料老人ホーム', '住宅型有料老人ホーム', 'サービス付き高齢者向け住宅', 'サ高住', 'ケアハウス', '軽費老人ホーム', '地域密着型特定施設', '外部サービス利用型', '高齢者住宅', '入居者管理', '一時金', '家賃管理']
       },
       {
         id: 11,
@@ -603,7 +605,7 @@
         videoId: '3Ux_NzlOIBQ',
         url: 'https://youtu.be/3Ux_NzlOIBQ',
         category: '事業所別',
-        keywords: ['デイサービス', '通所介護', 'デイ', '生活介護', '通所リハ', 'デイケア', '送迎', '連絡帳', '機能訓練', 'レクリエーション', '地域密着型通所介護']
+        keywords: ['デイサービス', '通所介護', '地域密着型通所介護', '認知症対応型通所介護', '認知デイ', 'デイ', '通所リハ', '通所リハビリテーション', 'デイケア', '送迎', '送迎表', '車両管理', '入浴', 'レクリエーション', '機能訓練', '個別機能訓練', '生活介護', 'お泊まりデイ', '連絡帳']
       },
       {
         id: 12,
@@ -611,7 +613,7 @@
         videoId: 'biQne-f0CIE',
         url: 'https://youtu.be/biQne-f0CIE',
         category: '事業所別',
-        keywords: ['ヘルパー', 'ホームヘルパー', '在宅', '身体介護', '生活援助', 'サービス提供責任者', 'サ責', 'シフト', '実績登録', '訪問']
+        keywords: ['ホームヘルプ', 'ホームヘルパー', 'ヘルパー', '身体介護', '生活援助', '通院等乗降介助', '定期巡回', '随時対応型訪問介護看護', '夜間対応型訪問介護', 'シフト管理', 'ルート作成', '訪問スケジュール', '実績登録', 'サービス提供責任者', 'サ責', '直行直帰', 'モバイル実績']
       },
       {
         id: 13,
@@ -619,7 +621,7 @@
         videoId: 'DZVRdeEjWwA',
         url: 'https://youtu.be/DZVRdeEjWwA',
         category: '事業所別',
-        keywords: ['訪問リハビリテーション', 'リハビリ', 'PT', 'OT', 'ST', '理学療法士', '作業療法士', '言語聴覚士', '在宅リハ', '計画書']
+        keywords: ['訪問リハビリテーション', '理学療法士', '作業療法士', '言語聴覚士', 'PT', 'OT', 'ST', 'リハビリ計画書', '在宅リハビリ', '機能訓練', '評価表', '目標設定', '医師指示', '事業所評価', 'VISIT', 'LIFE']
       },
       {
         id: 14,
@@ -627,7 +629,7 @@
         videoId: 'RajTyzR3P0M',
         url: 'https://youtu.be/RajTyzR3P0M',
         category: '事業所別',
-        keywords: ['訪看', '看護師', '医療保険', '介護保険', '精神科訪問看護', '看護記録', '指示書', '報告書', '計画書', 'バイタル', '在宅医療']
+        keywords: ['訪看', '訪問看護ステーション', '看護師', '准看護師', '保健師', '医療保険', '介護保険', '精神科訪問看護', '訪問看護指示書', '特別訪問看護指示書', '訪問看護計画書', '訪問看護報告書', 'オンコール', '24時間対応', '緊急時訪問', 'ターミナルケア', '看取り', '褥瘡', 'レセプト', 'オンライン請求']
       },
       {
         id: 15,
@@ -635,7 +637,7 @@
         videoId: 'YrkwhRlhYm4',
         url: 'https://youtu.be/YrkwhRlhYm4',
         category: '事業所別',
-        keywords: ['看多機', '小多機', '看護小規模多機能型居宅介護', '小規模多機能型居宅介護', '通い', '泊まり', '訪問', '複合型', '地域密着']
+        keywords: ['看多機', '小多機', '看護小規模多機能型居宅介護', '小規模多機能型居宅介護', '複合型サービス', '通い', '泊まり', '訪問', '包括報酬', '登録定員', '柔軟サービス', '在宅限界', 'ケアマネ一体型', '地域密着型サービス']
       },
       {
         id: 16,
@@ -643,7 +645,7 @@
         videoId: 'A2gznvRyb_w',
         url: 'https://youtu.be/A2gznvRyb_w',
         category: '事業所別',
-        keywords: ['居宅介護支援', 'ケアマネ', 'ケアマネジャー', '介護支援専門員', 'ケアプラン', '給付管理', 'サービス担当者会議', 'モニタリング', 'アセスメント', '利用票', '提供票']
+        keywords: ['居宅介護支援', '居宅介護支援事業所', 'ケアマネ', 'ケアマネージャー', '介護支援専門員', 'ケアプラン', '居宅サービス計画', 'アセスメント', 'モニタリング', 'サービス担当者会議', '給付管理', '利用票', '提供票', '第1表', '第2表', '第3表', '要介護認定', '要支援', '介護予防支援', '地域包括支援センター', 'ケアプランデータ連携']
       },
       {
         id: 17,
@@ -651,7 +653,7 @@
         videoId: 'X8jD7ouNfWE',
         url: 'https://youtu.be/X8jD7ouNfWE',
         category: '事業所別',
-        keywords: ['グループホーム', '認知症対応型共同生活介護', '認知症', '共同生活援助', 'ユニット', '地域密着型']
+        keywords: ['グループホーム', '認知症対応型共同生活介護', '認知症グループホーム', 'ユニット', '共同生活', '認知症ケア', '地域密着型', '看取り', '1ユニット', '2ユニット', '家庭的環境', '入居', '障害者グループホーム']
       },
       {
         id: 18,
@@ -659,7 +661,19 @@
         videoId: 'GhZwCIXDXDI',
         url: 'https://youtu.be/GhZwCIXDXDI',
         category: '事業所別',
-        keywords: ['障がい', '障害福祉', '障害福祉サービス', '生活介護', '就労継続支援', 'A型', 'B型', '放課後等デイサービス', '放デイ', '児童発達支援', '相談支援', '計画相談', '共同生活援助', 'グループホーム']
+        keywords: [
+          '障害者総合支援法', '障害福祉', '障害福祉サービス',
+          '居宅介護', '重度訪問介護', '同行援護', '行動援護', '重度障害者等包括支援',
+          '短期入所', 'ショートステイ', '療養介護', '生活介護', '施設入所支援',
+          '自立訓練', '機能訓練', '生活訓練', '宿泊型自立訓練',
+          '就労移行支援', '就労継続支援', '就労継続支援A型', '就労継続支援B型', 'A型', 'B型',
+          '就労定着支援', '自立生活援助', '共同生活援助', 'グループホーム',
+          '地域相談支援', '地域移行支援', '地域定着支援', '計画相談支援', '相談支援', '特定相談支援', '一般相談支援',
+          'サービス等利用計画', '個別支援計画', '障害支援区分', '受給者証', '上限額管理', '利用者負担上限額管理',
+          '地域生活支援事業', '移動支援', '地域活動支援センター', '福祉ホーム', '補装具', '日常生活用具',
+          '児童発達支援', '放課後等デイサービス', '放デイ', '保育所等訪問支援', '居宅訪問型児童発達支援',
+          '障害児入所支援', '障害児相談支援', '障害児通所支援', '障がい'
+        ]
       },
       {
         id: 19,
@@ -667,7 +681,7 @@
         videoId: '5RL079QMTdI',
         url: 'https://youtu.be/5RL079QMTdI',
         category: '機能・カスタマイズ',
-        keywords: ['国保連', '伝送', '介護給付費', '請求業務', '利用者請求', '口座振替', '返戻', '過誤', '実績確定', '医療保険請求', '障がい請求']
+        keywords: ['国保連', '国保連請求', '介護給付費', '介護報酬', 'レセプト', '伝送', '請求書', '領収書', '口座振替', '全銀協', 'ファクタリング', '返戻', '過誤', '加算', '処遇改善加算', '自費請求', '未収金管理', '入金管理', '介護保険請求', '障害福祉請求', '医療保険請求']
       },
       {
         id: 20,
@@ -675,7 +689,7 @@
         videoId: '8GNa7v_L-O0',
         url: 'https://youtu.be/8GNa7v_L-O0',
         category: '機能・カスタマイズ',
-        keywords: ['管理栄養士', '栄養士', '栄養ケア計画', '栄養スクリーニング', 'アセスメント', '経口維持', '経口移行', '食事', '給食', '体重管理', 'BMI', '褥瘡']
+        keywords: ['管理栄養士', '栄養士', '栄養ケア計画', '栄養スクリーニング', '栄養アセスメント', '経口維持', '経口移行', '低栄養', '褥瘡マネジメント', 'ミールラウンド', '食事摂取量', '体重管理', 'BMI', '水分管理', 'LIFE栄養', '給食管理']
       },
       {
         id: 21,
@@ -683,23 +697,23 @@
         videoId: '7oGva5SVxQY',
         url: 'https://youtu.be/7oGva5SVxQY',
         category: '機能・カスタマイズ',
-        keywords: ['指示', '申し送り', 'タスク管理', '処置', '医療指示', '看護指示', 'ケア指示', '業務連絡', '実施チェック', '漏れ防止']
+        keywords: ['指示出し', '指示受け', '医師指示', '看護指示', '処置指示', '服薬指示', '食事変更', '形態変更', '申し送り', 'タスク管理', 'ToDo', '連絡事項', '掲示板', '未確認アラート', '業務連絡', 'ケア変更']
       },
       {
         id: 22,
-        title: '24時間シート',
-        videoId: 'Q62tI57K6i4',
-        url: 'https://youtu.be/Q62tI57K6i4',
+        title: 'リハビリ業務管理',
+        videoId: 'xzBK6fjmjlA',
+        url: 'https://youtu.be/xzBK6fjmjlA',
         category: '機能・カスタマイズ',
-        keywords: ['ユニットケア', '個別ケア', '生活リズム', '一日の流れ', '暮らしの継続', '個別ケア計画', '特養', '老健']
+        keywords: ['リハビリ', 'リハビリテーション', 'PT', 'OT', 'ST', '理学療法士', '作業療法士', '言語聴覚士', 'リハビリテーション実施計画書', '個別機能訓練計画書', 'LIFE', '科学的介護', 'Barthel Index', 'バーセルインデックス', 'FIM', 'ADL評価', '訓練記録', '実施時間管理', '目標評価', 'カンファレンス']
       },
       {
         id: 23,
-        title: 'リハビリテーション',
-        videoId: '7v_a5kQBq6Q',
-        url: 'https://youtu.be/7v_a5kQBq6Q',
+        title: '24時間シート',
+        videoId: 'zuiCYcqOt90',
+        url: 'https://youtu.be/zuiCYcqOt90',
         category: '機能・カスタマイズ',
-        keywords: ['リハビリ', '個別機能訓練', '機能訓練計画書', 'LIFE', '科学的介護', '理学療法士', '作業療法士', '言語聴覚士', 'PT', 'OT', 'ST', 'ADL', '評価']
+        keywords: ['24Hシート', 'ユニットケア', '個別ケア', '生活リズム', '1日の流れ', '時間帯別ケア', '起床', '就寝', '排泄パターン', '食事時間', '入浴計画', 'ケア計画', '暮らしの継続', '特養ユニット', 'タイムスケジュール', 'アセスメントシート']
       },
     ];
 
