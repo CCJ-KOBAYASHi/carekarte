@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>GS21 | CARE CONNECT JAPAN サービス・機能別 動画ギャラリー</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Orbitron (ネオンロゴ・数字用), JetBrains Mono, Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            neonPink: '#ff007f',
+            neonCyan: '#00e5ff',
+            neonPurple: '#7000ff',
+            deepBg: '#060714',
+            cardBg: '#0d102b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* レンガ調テクスチャ＆ネオンライティング背景（添付画像再現） */
+    body {
+      background-color: #060714;
+      color: #f8fafc;
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(255, 0, 127, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 80% 18%, rgba(0, 229, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 45%, rgba(112, 0, 255, 0.12) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(6, 7, 20, 0.88) 0%, rgba(10, 13, 36, 0.94) 50%, #050611 100%);
+    }
+
+    /* 微細なレンガ壁パターン */
+    .brick-pattern {
+      background-image:
+        linear-gradient(335deg, rgba(255, 255, 255, 0.025) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.025) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(255, 255, 255, 0.02) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.02) 23px, transparent 23px);
+      background-size: 58px 58px;
+      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+    }
+
+    /* GS21 デュアルトーン・ネオンロゴ（外側ピンク・内側シアン発光） */
+    .gs21-neon-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #00e5ff;
+      text-shadow:
+        0 0 6px #ffffff,
+        0 0 14px #00e5ff,
+        0 0 28px #00e5ff,
+        0 0 46px #ff007f,
+        0 0 75px #ff007f,
+        0 0 105px rgba(255, 0, 127, 0.85);
+      animation: neonPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      0% {
+        text-shadow:
+          0 0 6px #ffffff,
+          0 0 14px #00e5ff,
+          0 0 26px #00e5ff,
+          0 0 44px #ff007f,
+          0 0 70px #ff007f;
+      }
+      100% {
+        text-shadow:
+          0 0 8px #ffffff,
+          0 0 18px #00e5ff,
+          0 0 36px #00e5ff,
+          0 0 58px #ff007f,
+          0 0 92px #ff007f,
+          0 0 120px rgba(0, 229, 255, 0.7);
+      }
+    }
+
+    /* 床面のネオン反射エフェクト */
+    .neon-floor-reflection {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 0, 127, 0.55) 25%,
+        rgba(0, 229, 255, 0.75) 50%,
+        rgba(255, 0, 127, 0.55) 75%,
+        transparent 100%
+      );
+      box-shadow:
+        0 0 25px rgba(0, 229, 255, 0.6),
+        0 0 50px rgba(255, 0, 127, 0.5);
+    }
+
+    .floor-glow-spread {
+      background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(0, 229, 255, 0.22) 0%,
+        rgba(255, 0, 127, 0.16) 45%,
+        transparent 75%
+      );
+    }
+
+    /* カードのグラスモーフィズム＆ネオンホバー */
+    .video-card {
+      background: linear-gradient(145deg, rgba(16, 20, 48, 0.86) 0%, rgba(9, 11, 28, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 255, 0.75);
+      box-shadow:
+        0 12px 30px -8px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(0, 229, 255, 0.35),
+        0 0 32px rgba(255, 0, 127, 0.25);
+    }
+
+    .video-card:nth-child(even):hover {
+      border-color: rgba(255, 0, 127, 0.8);
+      box-shadow:
+        0 12px 30px -8px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(255, 0, 127, 0.38),
+        0 0 32px rgba(0, 229, 255, 0.25);
+    }
+
+    /* サムネイルのホバーズーム */
+    .video-card:hover .thumb-img {
+      transform: scale(1.06);
+    }
+
+    /* フィルターボタンのネオンアクティブ状態 */
+    .filter-btn.active {
+      background: linear-gradient(90deg, rgba(255, 0, 127, 0.28), rgba(0, 229, 255, 0.28));
+      border-color: #00e5ff;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(255, 0, 127, 0.3);
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff007f, #00e5ff);
+      border-radius: 9999px;
+    }
+
+    /* =====================================================================
+       サイバー・デジタルノイズ / グリッチトランジション演出
+       ===================================================================== */
+    @keyframes cyberGlitchFlash {
+      0% {
+        opacity: 0;
+        filter: contrast(1.8) saturate(2);
+      }
+      15% {
+        opacity: 1;
+        transform: skewX(-4deg) scale(1.02);
+      }
+      35% {
+        opacity: 0.95;
+        transform: skewX(5deg) translateX(-6px);
+      }
+      55% {
+        opacity: 1;
+        transform: skewX(-2deg) translateX(6px);
+      }
+      80% {
+        opacity: 0.9;
+        transform: skewX(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes scanlineSweep {
+      0% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(100vh);
+      }
+    }
+
+    @keyframes rgbShiftText {
+      0%, 100% {
+        text-shadow: -3px 0 #ff007f, 3px 0 #00e5ff;
+        transform: translate(0, 0);
+      }
+      25% {
+        text-shadow: 5px -2px #ff007f, -5px 2px #00e5ff;
+        transform: translate(-4px, 1px);
+      }
+      50% {
+        text-shadow: -6px 2px #ff007f, 6px -2px #00e5ff;
+        transform: translate(4px, -2px);
+      }
+      75% {
+        text-shadow: 3px 1px #ff007f, -3px -1px #00e5ff;
+        transform: translate(-2px, 0);
+      }
+    }
+
+    .glitch-overlay-active {
+      animation: cyberGlitchFlash 0.56s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .glitch-scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 229, 255, 0.14) 0px,
+        rgba(0, 229, 255, 0.14) 1px,
+        transparent 1px,
+        transparent 3px,
+        rgba(255, 0, 127, 0.12) 3px,
+        rgba(255, 0, 127, 0.12) 4px
+      );
+    }
+
+    .glitch-beam {
+      animation: scanlineSweep 0.45s linear infinite;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 229, 255, 0.45) 50%,
+        rgba(255, 0, 127, 0.65) 52%,
+        transparent 100%
+      );
+    }
+
+    .glitch-hud-text {
+      animation: rgbShiftText 0.18s infinite;
+    }
+
+    /* クイック検索キーワードチップ */
+    .quick-chip {
+      transition: all 0.2s ease;
+    }
+    .quick-chip:hover {
+      border-color: #00e5ff;
+      color: #ffffff;
+      background: rgba(0, 229, 255, 0.18);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="brick-pattern min-h-screen flex flex-col selection:bg-neonPink selection:text-white">
+
+  <!-- トップ：ヘッダー（サービスアイコン群を削除しクリーンに整理） -->
+  <header class="w-full border-b border-white/10 bg-[#050612]/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-orbitron font-black text-xl tracking-wider text-white drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]">
+          GS21
+        </span>
+        <span class="h-4 w-[1px] bg-white/20"></span>
+        <span class="font-montserrat text-xs sm:text-sm font-bold tracking-widest text-cyan-300/90">
+          CARE CONNECT JAPAN
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-slate-300">
+        <span class="inline-block w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+        <span>表示中 <strong id="visibleCountBadge" class="text-cyan-300 font-orbitron text-sm">23</strong> / <strong id="totalCountBadge" class="text-white font-orbitron text-sm">23</strong> 本</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ローカルファイル(file://) / Referer非送信環境向け案内バナー -->
+  <div id="localFileNotice" class="hidden bg-gradient-to-r from-[#220a1c] via-[#131738] to-[#08222c] border-b border-neonPink/50 shadow-[0_4px_20px_rgba(255,0,127,0.2)] relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start sm:items-center gap-2.5 text-slate-200">
+        <span class="px-2 py-0.5 rounded bg-neonPink/25 border border-neonPink/60 text-pink-200 font-mono text-[11px] font-bold shrink-0">
+          INFO / エラー153対策
+        </span>
+        <p class="leading-relaxed">
+          現在ローカルファイル（<code class="text-cyan-300 font-mono">file://</code>）またはサンドボックス環境で開かれています。YouTubeのセキュリティ仕様（HTTP Referer必須）によりページ内埋め込み再生が制限されるため、カード選択時は<strong class="text-white">サムネイル＋YouTube再生画面</strong>へ自動切替します。（Webサーバー <code class="text-cyan-300 font-mono">http://</code> / <code class="text-cyan-300 font-mono">https://</code> 上ではページ内で直接再生されます）
+        </p>
+      </div>
+      <button id="dismissNoticeBtn" class="text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded border border-white/15 hover:border-white/30 shrink-0 self-end sm:self-center cursor-pointer">
+        閉じる
+      </button>
+    </div>
+  </div>
+
+  <!-- ヒーローセクション（GS21 ネオンサイン＆フロア反射） -->
+  <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-white/5 border border-pink-500/40 text-pink-300 shadow-[0_0_15px_rgba(255,0,127,0.25)] mb-4">
+        <span>✨</span> 介護・福祉ICTソリューション 紹介ムービー
+      </p>
+
+      <!-- メイン GS21 ネオンロゴ -->
+      <h1 class="gs21-neon-logo text-6xl sm:text-8xl md:text-9xl select-none leading-none my-2">
+        GS21
+      </h1>
+
+      <p class="mt-4 font-montserrat text-sm sm:text-base md:text-lg font-bold tracking-[0.22em] text-cyan-200 uppercase drop-shadow-[0_0_10px_rgba(0,229,255,0.6)]">
+        CARE CONNECT JAPAN
+      </p>
+      <h2 class="mt-2 text-lg sm:text-2xl font-bold text-white tracking-wide">
+        サービス・機能別 動画ギャラリー
+      </h2>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
+        各項目カードをクリックすると、その場で紹介動画をプレビュー再生できます。
+      </p>
+    </div>
+
+    <!-- ネオンフロアライン＆床面反射グロー -->
+    <div class="mt-10 relative w-full">
+      <div class="h-[2px] w-full neon-floor-reflection"></div>
+      <div class="h-16 w-full floor-glow-spread pointer-events-none"></div>
+    </div>
+  </section>
+
+  <!-- 検索・カテゴリーフィルターバー -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-6 mb-8 relative z-20">
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#0b0e26]/90 backdrop-blur-xl border border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.65)] flex flex-col gap-4">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        
+        <!-- カテゴリータブ -->
+        <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+          <button data-category="ALL" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+            すべて表示 <span class="ml-1 text-xs opacity-80">(23)</span>
+          </button>
+          <button data-category="モバイル・連携" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+            モバイル・連携 <span class="ml-1 text-xs opacity-80">(6)</span>
+          </button>
+          <button data-category="事業所別" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+            事業所別 <span class="ml-1 text-xs opacity-80">(11)</span>
+          </button>
+          <button data-category="機能・カスタマイズ" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/60 transition cursor-pointer">
+            機能・カスタマイズ <span class="ml-1 text-xs opacity-80">(6)</span>
+          </button>
+        </div>
+
+        <!-- 類義語・関連ワード対応 キーワード検索 -->
+        <div class="relative w-full lg:w-96">
+          <svg class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="キーワード・関連語で検索（例：デイサービス、音声入力、国保連）"
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#060818] border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-neonCyan focus:shadow-[0_0_12px_rgba(0,229,255,0.35)] transition"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer" title="クリア">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- よく検索される関連ワードチップ -->
+      <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-400 font-bold flex items-center gap-1 mr-1">
+          <span class="text-neonPink">#</span> 関連ワード検索:
+        </span>
+        <button type="button" data-quick-word="デイサービス" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">デイサービス</button>
+        <button type="button" data-quick-word="生活介護" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">生活介護</button>
+        <button type="button" data-quick-word="音声入力" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">音声入力</button>
+        <button type="button" data-quick-word="見守り" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">見守り</button>
+        <button type="button" data-quick-word="ケアマネ" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">ケアマネ</button>
+        <button type="button" data-quick-word="リハビリ" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">リハビリ</button>
+        <button type="button" data-quick-word="国保連" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">国保連・請求</button>
+        <button type="button" data-quick-word="ユニットケア" class="quick-chip px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 text-slate-300 cursor-pointer">ユニットケア</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- メイン：動画カードグリッド -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-20 flex-1">
+    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- JavaScriptにより全23項目カードを自動生成 -->
+    </div>
+
+    <!-- 検索結果0件時のメッセージ -->
+    <div id="emptyState" class="hidden py-16 text-center rounded-2xl bg-[#0b0e26]/70 border border-white/10">
+      <p class="text-lg font-bold text-slate-200 mb-2">該当する動画項目が見つかりませんでした</p>
+      <p class="text-sm text-slate-400 mb-5">別のキーワード（例：デイサービス、訪問、記録、請求 など）をお試しください。</p>
+      <button id="resetAllBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-neonPink to-cyan-500 text-white text-sm font-bold shadow-[0_0_15px_rgba(0,229,255,0.4)] cursor-pointer">
+        検索条件をリセット
+      </button>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="border-t border-white/10 bg-[#04050f]/90 py-6 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-orbitron font-bold text-white">
+        <span class="text-cyan-400">GS21</span>
+        <span class="text-slate-600">|</span>
+        <span class="font-montserrat text-slate-300">CARE CONNECT JAPAN</span>
+      </div>
+      <p>© CARE CONNECT JAPAN Inc. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       未来感デジタルノイズ / グリッチ演出オーバーレイ
+       ===================================================================== -->
+  <div id="cyberGlitchOverlay" class="hidden fixed inset-0 z-[60] pointer-events-none overflow-hidden bg-[#040612]/90">
+    <!-- Canvasノイズ＆グリッチブロック描画領域 -->
+    <canvas id="glitchCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- スキャンライン＆ビーム -->
+    <div class="absolute inset-0 glitch-scanlines"></div>
+    <div class="absolute left-0 right-0 h-24 glitch-beam"></div>
+
+    <!-- 中央サイバーHUD表示 -->
+    <div class="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
+      <div class="px-6 py-4 rounded-xl bg-black/75 border border-cyan-400/70 shadow-[0_0_35px_rgba(0,229,255,0.6),0_0_60px_rgba(255,0,127,0.45)] backdrop-blur-md">
+        <div class="font-mono text-[11px] tracking-[0.28em] text-cyan-300 uppercase mb-1">
+          GS21 // NEURAL STREAM INITIALIZING
+        </div>
+        <div id="glitchTargetTitle" class="glitch-hud-text text-xl sm:text-3xl font-black text-white tracking-wider">
+          LOADING...
+        </div>
+        <div class="mt-3 w-56 sm:w-72 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
+          <div id="glitchProgressBar" class="h-full w-0 bg-gradient-to-r from-neonPink via-purple-400 to-neonCyan transition-all duration-500 ease-out"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 動画プレビューモーダル -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-6">
+    <div class="relative w-full max-w-4xl rounded-2xl bg-[#0a0d24] border border-cyan-400/50 shadow-[0_0_50px_rgba(0,229,255,0.3),0_0_80px_rgba(255,0,127,0.25)] overflow-hidden flex flex-col">
+      
+      <!-- モーダルヘッダー -->
+      <div class="px-4 sm:px-6 py-3.5 bg-[#07091a] border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalNumber" class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 font-mono text-xs font-bold text-cyan-300 shrink-0">
+            #01
+          </span>
+          <span id="modalCategory" class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-xs font-bold text-pink-200 shrink-0">
+            カテゴリー
+          </span>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-white truncate">
+            項目タイトル
+          </h3>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span id="modalViewCount" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/15 font-mono text-xs text-cyan-300">
+            <svg class="w-3.5 h-3.5 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span id="modalViewCountValue">視聴回数 0回</span>
+          </span>
+          <button id="closeModalBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-neonPink/80 text-white flex items-center justify-center transition cursor-pointer shrink-0" aria-label="閉じる">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- モーダルフッター（前後ナビゲーション＆YouTube直接リンク） -->
+      <div class="px-4 sm:px-6 py-3.5 bg-[#080a1c] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="prevVideoBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
+            <span>◀</span> 前の動画
+          </button>
+          <button id="nextVideoBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
+            次の動画 <span>▶</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="modalDurationText" class="text-xs font-orbitron text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 px-2.5 py-1 rounded-lg">
+            --:--
+          </span>
+          <a
+            id="youtubeExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-neonPink to-pink-600 hover:from-pink-500 hover:to-neonPink text-white text-xs sm:text-sm font-bold shadow-[0_0_15px_rgba(255,0,127,0.45)] transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            YouTubeで直接開く
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 再生時間取得用の非表示YouTubeプレイヤーコンテナ -->
+  <div id="hiddenDurationLoader" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none" aria-hidden="true"></div>
+
+  <script>
+    // サービス・機能別.xlsx の全23項目データ ＋ 類義語・関連業務ワード辞書
+    const VIDEO_ITEMS = [
+      {
+        id: 1,
+        title: 'ケアカルテモバイル',
+        videoId: 'Epziqv1ZNt8',
+        category: 'モバイル・連携',
+        keywords: ['iPad', 'iPhone', 'スマホ', 'タブレット', '携帯', 'モバイル', '記録', 'バイタル', '介護記録', '現場入力', 'クラウド']
+      },
+      {
+        id: 2,
+        title: 'ハナスト',
+        videoId: 'Og-U00BmFOo',
+        category: 'モバイル・連携',
+        keywords: ['音声入力', '音声認識', '話す', 'しゃべる', 'インカム', 'ハンズフリー', 'AI音声', '記録時短', '介護記録']
+      },
+      {
+        id: 3,
+        title: 'Buddy',
+        videoId: 'uXb50-pRcQQ',
+        category: 'モバイル・連携',
+        keywords: ['バディ', 'ナースコール', '連携', '見守り', 'センサー', '通知', 'インカム', '呼び出し', '夜間対応']
+      },
+      {
+        id: 4,
+        title: 'ケアモニ',
+        videoId: 'zK39y7pP-C0',
+        category: 'モバイル・連携',
+        keywords: ['見守り', 'センサー', 'バイタル', '睡眠', '離床', 'ベッドセンサー', '夜間巡視', '転倒防止', '事故防止']
+      },
+      {
+        id: 5,
+        title: 'ケアポケ',
+        videoId: 'xU5yQmR7YDk',
+        category: 'モバイル・連携',
+        keywords: ['ポケット', '連絡帳', '家族連携', '共有', '写真', 'アプリ', 'ご家族', 'お知らせ', '連絡']
+      },
+      {
+        id: 6,
+        title: 'カスタマイズ',
+        videoId: 'ODiJOaEMcZE',
+        category: '機能・カスタマイズ',
+        keywords: ['帳票', '項目設定', '独自帳票', '画面設定', 'テンプレート', '柔軟', '運用合わせ', '記録様式']
+      },
+      {
+        id: 7,
+        title: '連携',
+        videoId: '2AIxuolYgCM',
+        category: 'モバイル・連携',
+        keywords: ['API', '外部連携', '見守り機器', 'ナースコール', 'バイタル機器', '会計ソフト', '勤怠', 'データ連携', 'ICT']
+      },
+      {
+        id: 8,
+        title: '特養',
+        videoId: 'uuOU3MlYSQ4',
+        category: '事業所別',
+        keywords: ['特別養護老人ホーム', '介護老人福祉施設', '入所', 'ユニットケア', '従来型', '施設介護', '排泄', '食事', '入浴', 'ケース記録']
+      },
+      {
+        id: 9,
+        title: '老健',
+        videoId: 'WLuDro1-QEA',
+        category: '事業所別',
+        keywords: ['介護老人保健施設', 'リハビリ', '在宅復帰', '医師', '看護', '施設サービス', '入所', '短期入所']
+      },
+      {
+        id: 10,
+        title: '特定施設',
+        videoId: 'LKHGCS0ZCzQ',
+        category: '事業所別',
+        keywords: ['特定施設入居者生活介護', '有料老人ホーム', '介護付き有料老人ホーム', 'サ高住', 'サービス付き高齢者向け住宅', 'ケアハウス', '施設']
+      },
+      {
+        id: 11,
+        title: '通所',
+        videoId: '3Ux_NzlOIBQ',
+        category: '事業所別',
+        keywords: ['デイサービス', '通所介護', 'デイ', '生活介護', '通所リハ', 'デイケア', '送迎', '連絡帳', '機能訓練', 'レクリエーション', '地域密着型通所介護']
+      },
+      {
+        id: 12,
+        title: '訪問介護',
+        videoId: 'biQne-f0CIE',
+        category: '事業所別',
+        keywords: ['ヘルパー', 'ホームヘルパー', '在宅', '身体介護', '生活援助', 'サービス提供責任者', 'サ責', 'シフト', '実績登録', '訪問']
+      },
+      {
+        id: 13,
+        title: '訪問リハ',
+        videoId: 'DZVRdeEjWwA',
+        category: '事業所別',
+        keywords: ['訪問リハビリテーション', 'リハビリ', 'PT', 'OT', 'ST', '理学療法士', '作業療法士', '言語聴覚士', '在宅リハ', '計画書']
+      },
+      {
+        id: 14,
+        title: '訪問看護',
+        videoId: 'RajTyzR3P0M',
+        category: '事業所別',
+        keywords: ['訪看', '看護師', '医療保険', '介護保険', '精神科訪問看護', '看護記録', '指示書', '報告書', '計画書', 'バイタル', '在宅医療']
+      },
+      {
+        id: 15,
+        title: '看護多機能/小規模多機能',
+        videoId: 'YrkwhRlhYm4',
+        category: '事業所別',
+        keywords: ['看多機', '小多機', '看護小規模多機能型居宅介護', '小規模多機能型居宅介護', '通い', '泊まり', '訪問', '複合型', '地域密着']
+      },
+      {
+        id: 16,
+        title: '居宅',
+        videoId: 'A2gznvRyb_w',
+        category: '事業所別',
+        keywords: ['居宅介護支援', 'ケアマネ', 'ケアマネジャー', '介護支援専門員', 'ケアプラン', '給付管理', 'サービス担当者会議', 'モニタリング', 'アセスメント', '利用票', '提供票']
+      },
+      {
+        id: 17,
+        title: 'GH',
+        videoId: 'X8jD7ouNfWE',
+        category: '事業所別',
+        keywords: ['グループホーム', '認知症対応型共同生活介護', '認知症', '共同生活援助', 'ユニット', '地域密着型']
+      },
+      {
+        id: 18,
+        title: '障害',
+        videoId: 'GhZwCIXDXDI',
+        category: '事業所別',
+        keywords: ['障がい', '障害福祉', '障害福祉サービス', '生活介護', '就労継続支援', 'A型', 'B型', '放課後等デイサービス', '放デイ', '児童発達支援', '相談支援', '計画相談', '共同生活援助', 'グループホーム']
+      },
+      {
+        id: 19,
+        title: '請求',
+        videoId: '5RL079QMTdI',
+        category: '機能・カスタマイズ',
+        keywords: ['国保連', '伝送', '介護給付費', '請求業務', '利用者請求', '口座振替', '返戻', '過誤', '実績確定', '医療保険請求', '障がい請求']
+      },
+      {
+        id: 20,
+        title: '栄養ケアマネジメント',
+        videoId: '8GNa7v_L-O0',
+        category: '機能・カスタマイズ',
+        keywords: ['管理栄養士', '栄養士', '栄養ケア計画', '栄養スクリーニング', 'アセスメント', '経口維持', '経口移行', '食事', '給食', '体重管理', 'BMI', '褥瘡']
+      },
+      {
+        id: 21,
+        title: 'オーダー機能',
+        videoId: '7oGva5SVxQY',
+        category: '機能・カスタマイズ',
+        keywords: ['指示', '申し送り', 'タスク管理', '処置', '医療指示', '看護指示', 'ケア指示', '業務連絡', '実施チェック', '漏れ防止']
+      },
+      {
+        id: 22,
+        title: 'リハビリ業務管理',
+        videoId: 'xzBK6fjmjlA',
+        category: '機能・カスタマイズ',
+        keywords: ['リハビリテーション', '個別機能訓練', '機能訓練', 'PT', 'OT', 'ST', '理学療法士', '作業療法士', '言語聴覚士', 'LIFE', '科学的介護', '計画書', '評価']
+      },
+      {
+        id: 23,
+        title: '24時間シート',
+        videoId: 'zuiCYcqOt90',
+        category: '機能・カスタマイズ',
+        keywords: ['ユニットケア', '24Hシート', '個別ケア', '生活リズム', '暮らしの継続', 'ケア計画', 'タイムスケジュール', '特養']
+      },
+    ];
+
+    // 状態管理
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let currentModalIndex = 0;
+    let isGlitchPlaying = false;
+    const durationCache = {}; // { videoId: "02:34" }
+
+    // 視聴回数（localStorage永続化）
+    const VIEW_COUNTS_STORAGE_KEY = 'gs21_video_view_counts_v1';
+    let viewCounts = {};
+    try {
+      const savedCounts = localStorage.getItem(VIEW_COUNTS_STORAGE_KEY);
+      if (savedCounts) {
+        viewCounts = JSON.parse(savedCounts) || {};
+      }
+    } catch (_) {
+      viewCounts = {};
+    }
+
+    function getViewCount(videoId) {
+      return Number(viewCounts[videoId] || 0);
+    }
+
+    function incrementViewCount(videoId) {
+      const nextCount = getViewCount(videoId) + 1;
+      viewCounts[videoId] = nextCount;
+      try {
+        localStorage.setItem(VIEW_COUNTS_STORAGE_KEY, JSON.stringify(viewCounts));
+      } catch (_) {}
+      updateViewCountBadgeInDOM(videoId, nextCount);
+      return nextCount;
+    }
+
+    function updateViewCountBadgeInDOM(videoId, count) {
+      const badges = document.querySelectorAll(`[data-view-count-badge="${videoId}"]`);
+      badges.forEach((badge) => {
+        const valEl = badge.querySelector('.view-count-value');
+        if (valEl) {
+          valEl.textContent = `${count.toLocaleString()}回`;
+        }
+        badge.classList.remove('text-slate-400', 'border-white/10', 'bg-white/5');
+        badge.classList.add('text-cyan-200', 'border-cyan-400/40', 'bg-cyan-500/15', 'shadow-[0_0_10px_rgba(0,229,255,0.25)]');
+      });
+      if (modalViewCountValue && VIDEO_ITEMS[currentModalIndex]?.videoId === videoId) {
+        modalViewCountValue.textContent = `視聴回数 ${count.toLocaleString()}回`;
+      }
+    }
+
+    // Referer送信可能環境かどうかの判定（file:// や sandboxed origin==='null' ではYouTube埋め込みがエラー153になる）
+    const isEmbedEnvironmentSupported =
+      window.location.protocol.startsWith('http') &&
+      window.origin !== 'null' &&
+      window.location.origin !== 'null';
+
+    // DOM要素参照
+    const cardsGrid = document.getElementById('cardsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const quickChips = document.querySelectorAll('.quick-chip');
+    const visibleCountBadge = document.getElementById('visibleCountBadge');
+    const localFileNotice = document.getElementById('localFileNotice');
+    const dismissNoticeBtn = document.getElementById('dismissNoticeBtn');
+
+    // グリッチ演出関連DOM
+    const cyberGlitchOverlay = document.getElementById('cyberGlitchOverlay');
+    const glitchCanvas = document.getElementById('glitchCanvas');
+    const glitchTargetTitle = document.getElementById('glitchTargetTitle');
+    const glitchProgressBar = document.getElementById('glitchProgressBar');
+
+    if (!isEmbedEnvironmentSupported && localFileNotice) {
+      localFileNotice.classList.remove('hidden');
+    }
+    if (dismissNoticeBtn && localFileNotice) {
+      dismissNoticeBtn.addEventListener('click', () => {
+        localFileNotice.classList.add('hidden');
+      });
+    }
+
+    // モーダル関連DOM
+    const videoModal = document.getElementById('videoModal');
+    const modalIframe = document.getElementById('modalIframe');
+    const modalFallbackOverlay = document.getElementById('modalFallbackOverlay');
+    const modalFallbackThumb = document.getElementById('modalFallbackThumb');
+    const modalFallbackTitle = document.getElementById('modalFallbackTitle');
+    const modalFallbackPlayBtn = document.getElementById('modalFallbackPlayBtn');
+    const tryEmbedAnywayBtn = document.getElementById('tryEmbedAnywayBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalNumber = document.getElementById('modalNumber');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalViewCountValue = document.getElementById('modalViewCountValue');
+    const modalDurationText = document.getElementById('modalDurationText');
+    const youtubeExternalLink = document.getElementById('youtubeExternalLink');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const prevVideoBtn = document.getElementById('prevVideoBtn');
+    const nextVideoBtn = document.getElementById('nextVideoBtn');
+
+    // カテゴリーバッジの配色ヘルパー
+    function getCategoryBadgeClass(category) {
+      switch (category) {
+        case 'モバイル・連携':
+          return 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40';
+        case '事業所別':
+          return 'bg-pink-500/15 text-pink-300 border-pink-400/40';
+        case '機能・カスタマイズ':
+          return 'bg-purple-500/20 text-purple-300 border-purple-400/40';
+        default:
+          return 'bg-white/10 text-slate-200 border-white/20';
+      }
+    }
+
+    // 秒数を MM:SS または HH:MM:SS にフォーマット
+    function formatDuration(seconds) {
+      if (!seconds || isNaN(seconds) || seconds <= 0) return null;
+      const totalSec = Math.round(seconds);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) {
+        return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // 検索文字列正規化（全角英数→半角、小文字化）
+    function normalizeText(str) {
+      return String(str || '')
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xfee0))
+        .toLowerCase()
+        .trim();
+    }
+
+    // 検索ヒット判定＆一致した関連キーワードの取得（スペース区切りAND検索対応）
+    function evaluateSearchMatch(item, rawQuery) {
+      const normalizedQuery = normalizeText(rawQuery);
+      if (!normalizedQuery) {
+        return { matched: true, matchedKeywords: [] };
+      }
+
+      // スペース（全角・半角）区切りで複数ワードAND検索
+      const tokens = normalizedQuery.split(/[\s　]+/).filter(Boolean);
+      const titleNorm = normalizeText(item.title);
+      const categoryNorm = normalizeText(item.category);
+      const idNorm = String(item.id).padStart(2, '0');
+      const normalizedKeywords = (item.keywords || []).map((kw) => ({
+        original: kw,
+        norm: normalizeText(kw),
+      }));
+
+      const matchedKeywordsSet = new Set();
+
+      const allTokensMatched = tokens.every((token) => {
+        let tokenHit = false;
+        if (titleNorm.includes(token) || categoryNorm.includes(token) || idNorm.includes(token)) {
+          tokenHit = true;
+        }
+        normalizedKeywords.forEach((kwObj) => {
+          if (kwObj.norm.includes(token) || token.includes(kwObj.norm)) {
+            tokenHit = true;
+            // タイトルそのものと重複しない関連ワードをバッジ表示用に収集
+            if (!titleNorm.includes(kwObj.norm)) {
+              matchedKeywordsSet.add(kwObj.original);
+            }
+          }
+        });
+        return tokenHit;
+      });
+
+      return {
+        matched: allTokensMatched,
+        matchedKeywords: Array.from(matchedKeywordsSet).slice(0, 3),
+      };
+    }
+
+    // =========================================================================
+    // 未来感あふれるデジタルノイズ / グリッチ演出（クリック時に約0.55秒再生）
+    // =========================================================================
+    function playCyberGlitchTransition(itemTitle, onComplete) {
+      if (isGlitchPlaying) return;
+      isGlitchPlaying = true;
+
+      glitchTargetTitle.textContent = itemTitle;
+      glitchProgressBar.style.width = '0%';
+      cyberGlitchOverlay.classList.remove('hidden', 'glitch-overlay-active');
+      void cyberGlitchOverlay.offsetWidth; // リフロー強制でアニメーション再発火
+      cyberGlitchOverlay.classList.add('glitch-overlay-active');
+
+      // プログレスバー伸長
+      requestAnimationFrame(() => {
+        glitchProgressBar.style.width = '100%';
+      });
+
+      // Canvas でサイバーノイズ・RGB色収差グリッチバーを描画
+      const ctx = glitchCanvas.getContext('2d');
+      const w = (glitchCanvas.width = window.innerWidth);
+      const h = (glitchCanvas.height = window.innerHeight);
+      const colors = ['rgba(0, 229, 255, 0.55)', 'rgba(255, 0, 127, 0.55)', 'rgba(255, 255, 255, 0.35)', 'rgba(112, 0, 255, 0.45)'];
+
+      let animFrameId = null;
+      const startTime = performance.now();
+      const DURATION = 540; // 約0.54秒
+
+      function renderGlitchFrame(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, w, h);
+
+        // 水平グリッチスライスバー
+        const sliceCount = 18;
+        for (let i = 0; i < sliceCount; i++) {
+          const sliceY = Math.random() * h;
+          const sliceH = Math.random() * 14 + 2;
+          const sliceW = Math.random() * (w * 0.65) + w * 0.15;
+          const sliceX = Math.random() * (w - sliceW);
+          ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+          ctx.fillRect(sliceX, sliceY, sliceW, sliceH);
+        }
+
+        // 微細なデジタルピクセル砂嵐ノイズ
+        for (let j = 0; j < 75; j++) {
+          const px = Math.random() * w;
+          const py = Math.random() * h;
+          const pw = Math.random() * 24 + 4;
+          const ph = Math.random() * 3 + 1;
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(0, 229, 255, 0.4)' : 'rgba(255, 0, 127, 0.4)';
+          ctx.fillRect(px, py, pw, ph);
+        }
+
+        if (elapsed < DURATION) {
+          animFrameId = requestAnimationFrame(renderGlitchFrame);
+        } else {
+          cancelAnimationFrame(animFrameId);
+          ctx.clearRect(0, 0, w, h);
+          cyberGlitchOverlay.classList.add('hidden');
+          cyberGlitchOverlay.classList.remove('glitch-overlay-active');
+          isGlitchPlaying = false;
+          if (typeof onComplete === 'function') {
+            onComplete();
+          }
+        }
+      }
+
+      animFrameId = requestAnimationFrame(renderGlitchFrame);
+    }
+
+    // カード一覧の描画
+    function renderCards() {
+      const results = [];
+      VIDEO_ITEMS.forEach((item) => {
+        const matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
+        if (!matchesCat) return;
+        const evalRes = evaluateSearchMatch(item, searchQuery);
+        if (evalRes.matched) {
+          results.push({ item, matchedKeywords: evalRes.matchedKeywords });
+        }
+      });
+
+      if (visibleCountBadge) {
+        visibleCountBadge.textContent = String(results.length);
+      }
+
+      cardsGrid.innerHTML = '';
+
+      if (results.length === 0) {
+        cardsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      cardsGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      results.forEach(({ item, matchedKeywords }) => {
+        const paddedId = String(item.id).padStart(2, '0');
+        const thumbUrl = `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`;
+        const fallbackThumbUrl = `https://img.youtube.com/vi/${item.videoId}/mqdefault.jpg`;
+        const cachedDuration = durationCache[item.videoId];
+        const currentViews = getViewCount(item.videoId);
+        const viewBadgeStyle = currentViews > 0
+          ? 'text-cyan-200 border-cyan-400/40 bg-cyan-500/15 shadow-[0_0_10px_rgba(0,229,255,0.25)]'
+          : 'text-slate-400 border-white/10 bg-white/5';
+
+        // 検索で関連ワードにヒットした場合、どの関連ワードでヒットしたかタグを表示
+        const matchedKeywordsHtml = matchedKeywords.length > 0
+          ? `<div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${matchedKeywords.map((kw) => `
+                <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-[10px] font-bold text-cyan-200">
+                  #${kw}
+                </span>
+              `).join('')}
+            </div>`
+          : '';
+
+        const card = document.createElement('article');
+        card.className = 'video-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `${item.title} の動画を再生`);
+
+        card.innerHTML = `
+          <!-- サムネイルエリア -->
+          <div class="relative aspect-video w-full bg-[#04050e] overflow-hidden border-b border-white/10">
+            <img
+              src="${thumbUrl}"
+              onerror="this.onerror=null; this.src='${fallbackThumbUrl}';"
+              alt="${item.title}"
+              loading="lazy"
+              class="thumb-img w-full h-full object-cover transition-transform duration-500 ease-out"
+            />
+            <!-- グラデーションオーバーレイ -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060714] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+            <!-- 左上 No.バッジ -->
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[11px] font-bold text-cyan-300">
+              #${paddedId}
+            </span>
+
+            <!-- 中央 再生ボタンアイコン -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-black/65 backdrop-blur-sm border border-cyan-400/70 flex items-center justify-center text-white shadow-[0_0_20px_rgba(0,229,255,0.5)] group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-neonPink group-hover:to-neonCyan group-hover:border-white transition-all duration-300">
+                <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 右下 再生時間バッジ -->
+            <div
+              data-duration-badge="${item.videoId}"
+              class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/20 font-orbitron text-[11px] font-bold tracking-wider text-white flex items-center gap-1 shadow-md"
+            >
+              <svg class="w-3 h-3 text-neonPink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="duration-value ${cachedDuration ? '' : (isEmbedEnvironmentSupported ? 'animate-pulse text-slate-300' : 'text-cyan-200 font-sans text-[10px]')}">
+                ${cachedDuration || (isEmbedEnvironmentSupported ? '--:--' : 'YouTube')}
+              </span>
+            </div>
+          </div>
+
+          <!-- カード情報エリア（右上に視聴回数を表示） -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(item.category)}">
+                  ${item.category}
+                </span>
+                <span
+                  data-view-count-badge="${item.videoId}"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-mono font-bold transition-colors ${viewBadgeStyle}"
+                  title="このページでの視聴回数"
+                >
+                  <svg class="w-3 h-3 text-neonPink shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span class="text-[10px] font-sans font-normal opacity-85">視聴回数</span>
+                  <span class="view-count-value">${currentViews.toLocaleString()}回</span>
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                ${item.title}
+              </h3>
+              ${matchedKeywordsHtml}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-montserrat tracking-wider text-[10px] uppercase text-slate-500">GS21 MOVIE</span>
+              <span class="inline-flex items-center gap-1 text-pink-300/90 group-hover:text-neonPink font-bold transition-colors">
+                動画を再生
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        `;
+
+        // クリック＆Enterキーで未来感ノイズ演出を再生してから動画プレビューモーダルへ遷移
+        const openHandler = () => {
+          const originalIdx = VIDEO_ITEMS.findIndex((v) => v.id === item.id);
+          playCyberGlitchTransition(item.title, () => {
+            openModal(originalIdx);
+          });
+        };
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // 再生時間バッジをDOM上でリアルタイム更新
+    function updateDurationBadgeInDOM(videoId, formattedTime) {
+      durationCache[videoId] = formattedTime;
+      const badges = document.querySelectorAll(`[data-duration-badge="${videoId}"] .duration-value`);
+      badges.forEach((el) => {
+        el.textContent = formattedTime;
+        el.classList.remove('animate-pulse', 'text-slate-300');
+        el.classList.add('text-cyan-200');
+      });
+
+      // 現在モーダルで開いている動画ならモーダル側の表示も更新
+      const currentItem = VIDEO_ITEMS[currentModalIndex];
+      if (currentItem && currentItem.videoId === videoId && !videoModal.classList.contains('hidden')) {
+        modalDurationText.textContent = `再生時間: ${formattedTime}`;
+      }
+    }
+
+    // 埋め込みiframeを実際に読み込むヘルパー
+    function loadEmbedIframe(videoId) {
+      modalFallbackOverlay.classList.add('hidden');
+      modalIframe.classList.remove('hidden');
+      modalIframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      modalIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    }
+
+    // モーダル制御
+    function openModal(index) {
+      currentModalIndex = (index + VIDEO_ITEMS.length) % VIDEO_ITEMS.length;
+      const item = VIDEO_ITEMS[currentModalIndex];
+      const watchUrl = `https://youtu.be/${item.videoId}`;
+      const updatedViews = incrementViewCount(item.videoId);
+
+      modalNumber.textContent = `#${String(item.id).padStart(2, '0')}`;
+      modalCategory.textContent = item.category;
+      modalTitle.textContent = item.title;
+      if (modalViewCountValue) {
+        modalViewCountValue.textContent = `視聴回数 ${updatedViews.toLocaleString()}回`;
+      }
+      youtubeExternalLink.href = watchUrl;
+
+      const dur = durationCache[item.videoId];
+      modalDurationText.textContent = dur
+        ? `再生時間: ${dur}`
+        : (isEmbedEnvironmentSupported ? '再生時間: 取得中...' : 'YouTube 動画');
+
+      if (isEmbedEnvironmentSupported) {
+        loadEmbedIframe(item.videoId);
+      } else {
+        // file:// や origin==='null' ではエラー153を回避するためフォールバックUIを優先表示
+        modalIframe.src = '';
+        modalIframe.classList.add('hidden');
+        modalFallbackThumb.src = `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`;
+        modalFallbackTitle.textContent = item.title;
+        modalFallbackPlayBtn.href = watchUrl;
+        modalFallbackOverlay.classList.remove('hidden');
+      }
+
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // ユーザーが明示的に「埋め込みプレーヤーで試行する」を押した場合
+    tryEmbedAnywayBtn.addEventListener('click', () => {
+      const item = VIDEO_ITEMS[currentModalIndex];
+      if (item) {
+        loadEmbedIframe(item.videoId);
+      }
+    });
+
+    function closeModal() {
+      modalIframe.src = '';
+      modalFallbackOverlay.classList.add('hidden');
+      modalIframe.classList.remove('hidden');
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeModal();
+    });
+    prevVideoBtn.addEventListener('click', () => openModal(currentModalIndex - 1));
+    nextVideoBtn.addEventListener('click', () => openModal(currentModalIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (videoModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') openModal(currentModalIndex - 1);
+      if (e.key === 'ArrowRight') openModal(currentModalIndex + 1);
+    });
+
+    // カテゴリーフィルターイベント
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderCards();
+      });
+    });
+
+    // クイック検索チップクリックイベント
+    quickChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const word = chip.dataset.quickWord || '';
+        searchQuery = word;
+        searchInput.value = word;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderCards();
+      });
+    });
+
+    // 検索入力イベント
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+    });
+
+    resetAllBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      activeCategory = 'ALL';
+      filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.category === 'ALL'));
+      renderCards();
+    });
+
+    // 初期描画
+    renderCards();
+
+    // =========================================================================
+    // YouTube IFrame Player API による全23動画の再生時間自動取得（HTTP/HTTPS環境のみ）
+    // =========================================================================
+    if (isEmbedEnvironmentSupported) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+      window.onYouTubeIframeAPIReady = function () {
+        const container = document.getElementById('hiddenDurationLoader');
+        const queue = [...VIDEO_ITEMS];
+        const CONCURRENCY = 4; // 4並列で高速にメタデータを取得
+
+        function spawnWorker(workerId) {
+          const div = document.createElement('div');
+          div.id = `yt-meta-worker-${workerId}`;
+          container.appendChild(div);
+
+          let currentItem = null;
+          let timeoutId = null;
+
+          const player = new YT.Player(div.id, {
+            height: '10',
+            width: '10',
+            host: 'https://www.youtube.com',
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              mute: 1,
+              playsinline: 1,
+              origin: window.location.origin,
+            },
+            events: {
+              onReady: (e) => {
+                try {
+                  const iframeEl = e.target.getIframe();
+                  if (iframeEl) {
+                    iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                  }
+                } catch (_) {}
+                loadNext();
+              },
+              onStateChange: () => {
+                if (currentItem) {
+                  const dur = player.getDuration();
+                  if (dur && dur > 0) {
+                    clearTimeout(timeoutId);
+                    const formatted = formatDuration(dur);
+                    if (formatted) {
+                      updateDurationBadgeInDOM(currentItem.videoId, formatted);
+                    }
+                    currentItem = null;
+                    loadNext();
+                  }
+                }
+              },
+              onError: () => {
+                clearTimeout(timeoutId);
+                if (currentItem) {
+                  updateDurationBadgeInDOM(currentItem.videoId, 'YouTube');
+                  currentItem = null;
+                }
+                loadNext();
+              },
+            },
+          });
+
+          function loadNext() {
+            if (queue.length === 0) {
+              try {
+                player.destroy();
+              } catch (_) {}
+              return;
+            }
+
+            currentItem = queue.shift();
+            try {
+              player.cueVideoById(currentItem.videoId);
+            } catch (_) {
+              loadNext();
+              return;
+            }
+
+            // ポーリング＆4秒タイムアウトで --:-- のまま固まるのを防止
+            let checks = 0;
+            const poll = setInterval(() => {
+              checks++;
+              if (!currentItem) {
+                clearInterval(poll);
+                return;
+              }
+              try {
+                const dur = player.getDuration();
+                if (dur && dur > 0) {
+                  clearInterval(poll);
+                  clearTimeout(timeoutId);
+                  const formatted = formatDuration(dur);
+                  if (formatted) {
+                    updateDurationBadgeInDOM(currentItem.videoId, formatted);
+                  }
+                  currentItem = null;
+                  loadNext();
+                } else if (checks > 16) {
+                  clearInterval(poll);
+                }
+              } catch (_) {}
+            }, 250);
+
+            timeoutId = setTimeout(() => {
+              clearInterval(poll);
+              if (currentItem) {
+                updateDurationBadgeInDOM(currentItem.videoId, 'YouTube');
+                currentItem = null;
+                loadNext();
+              }
+            }, 4000);
+          }
+        }
+
+        for (let i = 0; i < CONCURRENCY; i++) {
+          spawnWorker(i);
+        }
+      };
+    }
+  </script>
+</body>
+</html>
