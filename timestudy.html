@@ -56,6 +56,14 @@
   /* --- tracking screen --- */
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
   .topbar .clock{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+  .topbar .left{display:flex;align-items:center;gap:12px;}
+  .sw-wrap{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
+  .sw-wrap .sw-label{font-size:11px;color:var(--muted);font-weight:700;}
+  .sw-wrap input{display:none;}
+  .sw-track{width:38px;height:22px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);position:relative;transition:background .2s;}
+  .sw-track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#9aa1b0;transition:transform .2s, background .2s;}
+  .sw-wrap input:checked + .sw-track{background:var(--accent);border-color:transparent;}
+  .sw-wrap input:checked + .sw-track::after{transform:translateX(16px);background:#fff;}
   .topbar .hourlabel{font-size:12px;color:var(--muted);text-align:right;line-height:1.5;}
   .segstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:14px;}
   .seg{height:8px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;}
@@ -152,7 +160,7 @@
   <!-- ============ SETUP ============ -->
   <div id="screen-setup" class="visible">
     <h1>タイムスタディ計測</h1>
-    <p class="sub">10分刻みで実施業務を記録し、厚労省様式のExcel（別添４ TS調査票）にそのまま出力できる計測ツールです。開始を押すとその瞬間から記録が始まります。<br>なお、計測データはデータはキャッシュに一時保存されるためネットには公開されませんのでご安心ください。</p>
+    <p class="sub">10分刻みで実施業務を記録し、厚労省様式のExcel（別添４ TS調査票）にそのまま出力できる計測ツールです。開始を押すとその瞬間から記録が始まります。</p>
 
     <div class="card">
       <label>施設名</label>
@@ -188,7 +196,10 @@
   <!-- ============ TRACK ============ -->
   <div id="screen-track">
     <div class="topbar">
-      <div class="clock" id="clock">00:00:00</div>
+      <div class="left">
+        <div class="clock" id="clock">00:00:00</div>
+        <label class="sw-wrap"><input type="checkbox" id="single-mode"><span class="sw-track"></span><span class="sw-label">単一計測</span></label>
+      </div>
       <div class="hourlabel" id="hourlabel">開始前</div>
     </div>
     <div class="segstrip" id="segstrip"></div>
@@ -330,7 +341,7 @@ function freshState(){
   return {
     header:{facility:'',unit:'',staff:'',date:'',schedStart:'',schedEnd:'',actualStart:'',actualEnd:''},
     startTime:null, pausedAccum:0, pauseStart:null, isPaused:false,
-    activeItems:{}, lastMinuteIndex:-1, matrix:m, finished:false
+    activeItems:{}, singleMode:false, lastMinuteIndex:-1, matrix:m, finished:false
   };
 }
 
@@ -406,6 +417,24 @@ function enterTrackScreen(){
   buildSegStrip();
   $('btn-pause').onclick = togglePause;
   $('btn-export').onclick = exportExcel;
+  const sm = $('single-mode');
+  sm.checked = !!state.singleMode;
+  sm.onchange = ()=>{
+    state.singleMode = sm.checked;
+    if(state.singleMode){
+      const nos = Object.keys(state.activeItems).map(Number);
+      if(nos.length>1){
+        const latest = nos.sort((a,b)=>state.activeItems[b]-state.activeItems[a])[0];
+        const since = state.activeItems[latest];
+        state.activeItems = {}; state.activeItems[latest] = since;
+        renderCurrentCard(); highlightActive();
+      }
+      showToast('単一計測モード：ON');
+    } else {
+      showToast('単一計測モード：OFF');
+    }
+    saveState();
+  };
   updatePauseLabel();
   renderAll();
   if(window._tickHandle) clearInterval(window._tickHandle);
@@ -457,8 +486,14 @@ function selectItem(no){
     delete state.activeItems[no];
     showToast('停止： NO.'+no+' '+it.name);
   } else {
-    state.activeItems[no] = Date.now();
-    showToast('記録中に追加： NO.'+no+' '+it.name);
+    if(state.singleMode){
+      Object.keys(state.activeItems).forEach(k=>{ delete state.activeItems[k]; });
+      state.activeItems[no] = Date.now();
+      showToast('記録中： NO.'+no+' '+it.name);
+    } else {
+      state.activeItems[no] = Date.now();
+      showToast('記録中に追加： NO.'+no+' '+it.name);
+    }
   }
   saveState();
   renderCurrentCard();
