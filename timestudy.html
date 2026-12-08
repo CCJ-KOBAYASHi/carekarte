@@ -56,7 +56,9 @@
   /* --- tracking screen --- */
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
   .topbar .clock{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
-  .topbar .left{display:flex;align-items:center;gap:12px;}
+  .topbar .left{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;}
+  .voice-status{font-size:10.5px;color:var(--muted);margin:-4px 0 10px;line-height:1.5;}
+  .voice-status b{color:var(--accent);}
   .sw-wrap{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
   .sw-wrap .sw-label{font-size:11px;color:var(--muted);font-weight:700;}
   .sw-wrap input{display:none;}
@@ -199,9 +201,11 @@
       <div class="left">
         <div class="clock" id="clock">00:00:00</div>
         <label class="sw-wrap"><input type="checkbox" id="single-mode"><span class="sw-track"></span><span class="sw-label">単一計測</span></label>
+        <label class="sw-wrap"><input type="checkbox" id="voice-mode"><span class="sw-track"></span><span class="sw-label">音声入力</span></label>
       </div>
       <div class="hourlabel" id="hourlabel">開始前</div>
     </div>
+    <div class="voice-status" id="voice-status" style="display:none;"></div>
     <div class="segstrip" id="segstrip"></div>
 
     <div class="current-card idle" id="current-card">
@@ -435,6 +439,7 @@ function enterTrackScreen(){
     }
     saveState();
   };
+  $('voice-mode').onchange = ()=>{ $('voice-mode').checked ? startVoice() : stopVoice(); };
   updatePauseLabel();
   renderAll();
   if(window._tickHandle) clearInterval(window._tickHandle);
@@ -477,6 +482,126 @@ function buildSegStrip(){
     s.innerHTML = '<div></div>';
     strip.appendChild(s);
   }
+}
+
+/* ================= VOICE INPUT ================= */
+const VOICE_ALIASES = {
+  1:['移乗','体位','いじょう','たいい','移動介助'],
+  2:['排泄','はいせつ','トイレ','おむつ'],
+  3:['入浴介助','入浴','整容','更衣','着替え','せいよう','こうい'],
+  4:['コミュニケーション','会話','傾聴'],
+  5:['日常生活','自立支援','じりつ'],
+  6:['行動上','問題行動','行動対応'],
+  7:['食事支援','食事介助','食事','しょくじ'],
+  8:['機能訓練','リハビリ','医療的','処置','きのうくんれん'],
+  9:['その他の直接','その他直接','直接介護その他'],
+  10:['巡回','じゅんかい'],
+  11:['記録','きろく','連絡調整','文書'],
+  12:['アセスメント','情報収集','介護計画'],
+  13:['見守り','みまもり','センサー'],
+  14:['ロボット','ict','機器の準備'],
+  15:['指導','教育','しどう'],
+  16:['配膳','下膳','おやつ','はいぜん','げぜん'],
+  17:['入浴準備','入浴業務','浴室準備'],
+  18:['リネン','ベッドメイク','シーツ'],
+  19:['清掃','掃除','片付け','そうじ'],
+  20:['消毒','感染','しょうどく'],
+  21:['その他の間接','その他間接','間接その他'],
+  22:['休憩','きゅうけい','待機','仮眠','たいき','かみん'],
+  23:['その他','そのた'],
+  24:['余裕','よゆう']
+};
+let voiceRec = null, voiceOn = false;
+
+function voiceNormalize(s){ return String(s).replace(/[\s、。，,.．　]/g,'').toLowerCase(); }
+function voiceFindItem(t){
+  let m = t.match(/(\d{1,2})番/) || t.match(/(?:no|ナンバー|番号)(\d{1,2})/);
+  if(m){ const n = parseInt(m[1],10); if(n>=1 && n<=24) return n; }
+  let best = null, len = 0;
+  Object.keys(VOICE_ALIASES).forEach(no=>{
+    VOICE_ALIASES[no].forEach(a=>{
+      if(t.includes(a) && a.length>len){ best = Number(no); len = a.length; }
+    });
+  });
+  return best;
+}
+function voiceFindIntent(t){
+  if(/開始|かいし|スタート/.test(t)) return 'start';
+  if(/終了|しゅうりょう|終わり|おわり|ストップ/.test(t)) return 'stop';
+  return null;
+}
+function startItem(no){
+  if(!state || state.finished) return false;
+  const it = ITEMS.find(i=>i.no===no);
+  if(state.activeItems[no]){ showToast('すでに計測中： NO.'+no+' '+it.name); return true; }
+  if(state.singleMode){ Object.keys(state.activeItems).forEach(k=>{ delete state.activeItems[k]; }); }
+  state.activeItems[no] = Date.now();
+  showToast('🎤 開始： NO.'+no+' '+it.name);
+  saveState(); renderCurrentCard(); highlightActive();
+  return true;
+}
+function stopItem(no){
+  if(!state || state.finished) return false;
+  const it = ITEMS.find(i=>i.no===no);
+  if(!state.activeItems[no]){ showToast('計測中ではありません： NO.'+no+' '+it.name); return true; }
+  delete state.activeItems[no];
+  showToast('🎤 終了： NO.'+no+' '+it.name);
+  saveState(); renderCurrentCard(); highlightActive();
+  return true;
+}
+function handleVoiceText(raw){
+  const t = voiceNormalize(raw);
+  const intent = voiceFindIntent(t);
+  const no = voiceFindItem(t);
+  if(!intent || !no) return false;
+  return intent==='start' ? startItem(no) : stopItem(no);
+}
+function setVoiceStatus(heard){
+  const el = $('voice-status');
+  if(!voiceOn){ el.style.display='none'; return; }
+  el.style.display='block';
+  el.innerHTML = '🎤 <b>聞き取り中</b>　例：「排泄 開始」「記録 終了」「3番 開始」' + (heard ? '<br>認識：' + escHtml(heard) : '');
+}
+function startVoice(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    showToast('このブラウザは音声入力に対応していません');
+    $('voice-mode').checked = false; return;
+  }
+  voiceOn = true;
+  voiceRec = new SR();
+  voiceRec.lang = 'ja-JP';
+  voiceRec.continuous = true;
+  voiceRec.interimResults = false;
+  voiceRec.maxAlternatives = 3;
+  voiceRec.onresult = e=>{
+    for(let i=e.resultIndex; i<e.results.length; i++){
+      if(!e.results[i].isFinal) continue;
+      let handled = false;
+      for(let j=0; j<e.results[i].length && !handled; j++){
+        handled = handleVoiceText(e.results[i][j].transcript);
+      }
+      setVoiceStatus(e.results[i][0].transcript + (handled ? '' : '（コマンドとして認識できませんでした）'));
+    }
+  };
+  voiceRec.onerror = e=>{
+    if(e.error==='not-allowed' || e.error==='service-not-allowed'){
+      voiceOn = false; $('voice-mode').checked = false;
+      setVoiceStatus();
+      showToast('マイクの使用が許可されていません');
+    }
+  };
+  voiceRec.onend = ()=>{
+    if(voiceOn){ setTimeout(()=>{ try{ voiceRec.start(); }catch(e){} }, 300); }
+  };
+  try{ voiceRec.start(); setVoiceStatus(); showToast('音声入力：ON'); }
+  catch(e){ voiceOn=false; $('voice-mode').checked=false; showToast('音声入力を開始できませんでした'); }
+}
+function stopVoice(){
+  voiceOn = false;
+  try{ if(voiceRec) voiceRec.stop(); }catch(e){}
+  setVoiceStatus();
+  showToast('音声入力：OFF');
 }
 
 function selectItem(no){
