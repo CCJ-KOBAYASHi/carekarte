@@ -103,6 +103,11 @@ input[type=text]{background:#08072299;border:2px solid var(--blue);box-shadow:in
 #cd{text-shadow:0 0 10px #fff,0 0 28px var(--blue),0 0 50px var(--acc)}
 .win.w{background:#2b8cff44;color:var(--ok);box-shadow:0 0 14px var(--blue)}.win.l{background:#ff2bb533;color:#ff9ade}
 #toast{background:#0c0b2ef2;border-color:var(--acc);box-shadow:0 0 12px var(--acc)}
+#r-table tr.m td{font-size:15px;font-weight:800;color:#8fecff;padding-top:14px;border-bottom:2px solid var(--blue)}
+#r-table tr.s td{font-size:12px}#r-table tr.s td:first-child{padding-left:16px}
+.meter{height:12px;border-radius:6px;background:#06051a;border:1px solid var(--line);overflow:hidden;margin:6px 0 3px}
+.meter i{display:block;height:100%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -176,7 +181,7 @@ input[type=text]{background:#08072299;border:2px solid var(--blue);box-shadow:in
 <!-- 結果 -->
 <section class="screen" id="s-result"><div class="wrap">
   <div id="r-win" class="win d" style="display:none"></div>
-  <div class="card scroll" id="r-allw"><h3>順位</h3><table id="r-all"></table></div>
+  <div class="card scroll" id="r-allw"><h3>総合順位（スコア順）</h3><table id="r-all"></table></div>
   <div class="stamp" id="r-rank">A</div>
   <div class="big" id="r-score">0</div>
   <p class="sub" style="text-align:center">スコア</p>
@@ -368,14 +373,14 @@ function showFrame(id,d){
   if(!String(d).startsWith('data:image/jpeg'))return;frames.set(id,d);
   const i=document.querySelector('#w-grid [data-id="'+(+id)+'"] img');if(i)i.src=d;
 }
-function ranking(){return players().slice().sort((a,b)=>(b.res?b.res.score:-1)-(a.res?a.res.score:-1)||b.n-a.n)}
+function ranking(){return players().slice().sort((a,b)=>(b.res?b.res.score:-1)-(a.res?a.res.score:-1)||(a.res&&b.res?a.res.time-b.res.time:0)||b.n-a.n||a.id-b.id)}
 function renderWatch(){
   const g=$('#w-grid'),old=new Map([...g.children].map(e=>[+e.dataset.id,e]));
-  // ゴールした人は着順、作業中は進んでいる順
-  const list=players().slice().sort((a,b)=>(a.res?a.order:99)-(b.res?b.order:99)||b.n-a.n||a.id-b.id);
+  // ゴールした人は総合スコア順、作業中は進んでいる順で後ろに並べる
+  const list=ranking();
   list.forEach((p,i)=>{let e=old.get(p.id);old.delete(p.id);
     if(!e){e=document.createElement('div');e.className='tile';e.dataset.id=p.id;e.innerHTML='<header><span></span><b></b></header><img alt=""><em></em>';const f=frames.get(p.id);if(f)e.querySelector('img').src=f}
-    e.querySelector('span').textContent=(i+1)+'位 '+p.name;e.querySelector('b').textContent=p.n+'/'+TOTAL;
+    e.querySelector('span').textContent=(p.res?(i+1)+'位 ':'')+p.name;e.querySelector('b').textContent=p.n+'/'+TOTAL;
     e.querySelector('em').textContent=p.res?'ゴール '+tfmt(p.res.time)+'\n'+fmt(p.res.score)+'点':p.gone?'切断':'';
     if(g.children[i]!==e)g.insertBefore(e,g.children[i]||null)});
   old.forEach(e=>e.remove());layout();
@@ -410,7 +415,7 @@ function resize(){
 addEventListener('resize',resize);
 
 function startGame(ids){
-  G={flap:[0,0,0],ids:ids||null,dr:0,n:0,t0:0,running:false,stats:[],bentEnv:0,bentDoc:0,crooked:0,retries:0,online:!!ids,done:false,cd:performance.now()};
+  G={laps:[],flap:[0,0,0],ids:ids||null,dr:0,n:0,t0:0,running:false,stats:[],bentEnv:0,bentDoc:0,crooked:0,retries:0,online:!!ids,done:false,cd:performance.now()};
   toasts=[];$('#cd').textContent='';P.clear();
   show('s-game');newDoc();phase='cd';
   $('#h-opp').style.display=G.online?'':'none';updateHud();beep(440,.1);
@@ -700,7 +705,7 @@ function finishDoc(){
   const q=.16*D.q1+.16*D.q2+.12*D.envQ+.16*D.insQ+.08*D.flipQ+.14*D.glueQ+.10*D.closeQ+.08*D.sendQ;
   const f=(qT(D.t1)+qT(D.t2))/2; // きれいさ：折り目のまっすぐさ
   const care=(D.envQ+D.insQ+D.flipQ+D.sendQ)/4*Math.pow(.88,G.dr); // 丁寧さ：扱いと折り直し
-  G.stats.push({f,care,c:D.closeQ});G.n++;G.dr=0;
+  G.stats.push({f,care,c:D.closeQ});G.laps.push(performance.now());G.n++;G.dr=0;
   addToast(Math.round(q*100)+'%',OUTB.x+60,OUTB.y-30,q>.85?'#33c08a':q>.6?'#f2b632':'#ff6b4f');
   updateHud();send({t:'prog',n:G.n});
   if(G.n>=TOTAL)finishGame();else newDoc();
@@ -714,7 +719,9 @@ function finishGame(){
   const t=(performance.now()-G.t0)/1000,n=G.stats.length;
   const fold=G.stats.reduce((a,b)=>a+b.f,0)/n,care=G.stats.reduce((a,b)=>a+b.care,0)/n,flap=G.stats.reduce((a,b)=>a+b.c,0)/n;
   const ts=Math.round(clamp(4000-(t-300)*5,0,4000)),cs=Math.round(1800*Math.pow(fold,1.6)+1200*flap),ks=Math.round(3000*Math.pow(care,1.6));
-  G.res={flap:G.flap,time:t,fold,care,ts,cs,ks,score:ts+cs+ks,rank:rankOf(ts+cs+ks),bentEnv:G.bentEnv,bentDoc:G.bentDoc,crooked:G.crooked,retries:G.retries,name:ME.name};
+  const d=G.laps.map((v,i)=>v-(i?G.laps[i-1]:G.t0)),av=d.reduce((a,b)=>a+b,0)/(d.length||1),
+    cvar=Math.sqrt(d.reduce((a,b)=>a+(b-av)**2,0)/(d.length||1))/(av||1),tempo=Math.round(clamp(1-(cvar-.1)/.5,0,1)*100);
+  G.res={tempo,avg:t/n,flap:G.flap,time:t,fold,care,ts,cs,ks,score:ts+cs+ks,rank:rankOf(ts+cs+ks),bentEnv:G.bentEnv,bentDoc:G.bentDoc,crooked:G.crooked,retries:G.retries,name:ME.name};
   if(G.online)send({t:'fin',res:G.res});
   beep(523,.15,'triangle');setTimeout(()=>beep(659,.15,'triangle'),150);setTimeout(()=>beep(784,.25,'triangle'),300);
   const g=G;setTimeout(()=>{if(G===g&&on('#s-game')){show('s-result');renderResult()}},700);
@@ -733,7 +740,12 @@ function renderResult(){
       return '<tr><td>'+(x?(i+1)+'. ':'')+esc(p.name)+'</td>'+(x?[x.score,x.ts,x.cs,x.ks].map(v=>'<td>'+fmt(+v)+'</td>').join(''):'<td colspan="4">'+(p.gone?'切断':p.n+'/'+TOTAL)+'</td>')+'</tr>'}).join('');
   }
   const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
-  $('#r-table').innerHTML=row('タイム',tfmt(r.time))+row('速さ',fmt(r.ts)+' / 4000')+row('きれいさ',fmt(r.cs)+' / 3000')+row('丁寧さ',fmt(r.ks)+' / 3000')+row('3つ折りの精度',Math.round(r.fold*100)+'%')+row('フタ：ピタッ / 少し / 大きくズレ',r.flap.join(' / '))+row('扱いの丁寧さ',Math.round(r.care*100)+'%')+row('折れた封筒 / 書類',r.bentEnv+' / '+r.bentDoc)+row('曲がった折り / やり直し',r.crooked+' / '+r.retries);
+  const main=(a,b)=>'<tr class="m"><td>'+a+'</td><td>'+b+'</td></tr>',sub=(a,b)=>'<tr class="s"><td>'+a+'</td><td>'+b+'</td></tr>';
+  $('#r-table').innerHTML=
+    main('速さ',fmt(r.ts)+' / 4000')+sub('タイム',tfmt(r.time))+sub('1件当たりの平均時間',r.avg.toFixed(1)+'秒')
+    +'<tr class="s"><td colspan="2" style="padding-left:16px;text-align:left;color:var(--mut)">テンポ（一定のリズムで作業できたか）　'+r.tempo+'%<div class="meter" role="meter" aria-label="テンポの安定度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+r.tempo+'"><i style="width:'+r.tempo+'%"></i></div><div class="ends"><span>でたらめ</span><span>安定</span></div></td></tr>'
+    +main('きれいさ',fmt(r.cs)+' / 3000')+sub('3つ折りの精度',Math.round(r.fold*100)+'%')+sub('曲がった折り',r.crooked)+sub('フタ：ピタッ / 少し / 大きくズレ',r.flap.join(' / '))
+    +main('丁寧さ',fmt(r.ks)+' / 3000')+sub('扱いの丁寧さ',Math.round(r.care*100)+'%')+sub('折れた封筒 / 書類',r.bentEnv+' / '+r.bentDoc)+sub('折りのやり直し',r.retries);
   const guest=online&&Net.role!=='host';
   $('#r-again-s').textContent=online?(guest?'ホストが開始します':'全員で再スタート'):'50枚をもう一度';
   $('#r-again').disabled=online&&(guest||!Net.open);
