@@ -108,6 +108,9 @@ input[type=text]{background:#08072299;border:2px solid var(--blue);box-shadow:in
 .meter{height:12px;border-radius:6px;background:#06051a;border:1px solid var(--line);overflow:hidden;margin:6px 0 3px}
 .meter i{display:block;height:100%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.btn:disabled{opacity:.4;cursor:default}
+.tile.fin{border:2px solid #c04bff;background:#2a0b4ae6;box-shadow:0 0 6px #e3a6ff,0 0 16px 4px #a020ffcc,inset 0 0 26px #a020ff88}
+#name-need{color:#ff9ade;font-size:13px;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -117,13 +120,13 @@ input[type=text]{background:#08072299;border:2px solid var(--blue);box-shadow:in
 <section class="screen on" id="s-menu"><div class="wrap">
   <h1><i>封</i><span>請求書封入<br>チャレンジ</span></h1>
   <p class="sub">A4の請求書を3つ折りにして封筒へ。50通を速く、そしてきれいに。速さ・きれいさ・丁寧さでランクが決まる事務作業レース。</p>
-  <div><label class="f">法人名（請求書の右上に入ります／対戦時の表示名）</label><input type="text" id="name" maxlength="16" value="社会福祉法人 さくら会"></div>
+  <div><label class="f">プレイヤー名（必須・請求書の右上と対戦時の表示名になります）</label><input type="text" id="name" maxlength="16" placeholder="例：社会福祉法人 さくら会" required><p id="name-need">プレイヤー名を入力すると始められます</p></div>
   <button class="btn pri" id="b-solo">ひとりで練習<small>50枚をタイムアタック</small></button>
   <button class="btn" id="b-host">対戦：ルームを作る<small>2〜8人で同時対戦。司会は観戦だけもできます</small></button>
   <button class="btn" id="b-join">対戦：参加する<small>コードなしですぐ参加できます</small></button>
   <div class="card"><details open><summary>あそびかた</summary><ol>
-    <li><b>折る①</b> 紙の<b>上の左右の角</b>を2本指で押さえ、同じ速さで<b>下へ</b>スワイプ。</li>
-    <li><b>折る②</b> 紙の<b>下の左右の角</b>を2本指で押さえ、同じ速さで<b>上へ</b>スワイプ。</li>
+    <li><b>折る①</b> 2本指なら上の左右の角を押さえて<b>下へ</b>。1本指・マウスは上辺の<b>中心</b>を押さえ、<b>折り目の中心</b>を通るようにドラッグ。紙の中心からずれて押すと減点、折り目の中心からずれて通っても減点です。</li>
+    <li><b>折る②</b> 下も同じように<b>上へ</b>。</li>
     <li><b>封筒</b> 左上の封筒の山を<b>下へ</b>スワイプして取り出す。</li>
     <li><b>封入</b> 書類を<b>左へ</b>スワイプして封筒に入れる。</li>
     <li><b>裏返す</b> 封筒を<b>上へ</b>スワイプして裏返す。</li>
@@ -380,7 +383,7 @@ function renderWatch(){
   const list=ranking();
   list.forEach((p,i)=>{let e=old.get(p.id);old.delete(p.id);
     if(!e){e=document.createElement('div');e.className='tile';e.dataset.id=p.id;e.innerHTML='<header><span></span><b></b></header><img alt=""><em></em>';const f=frames.get(p.id);if(f)e.querySelector('img').src=f}
-    e.querySelector('span').textContent=(p.res?(i+1)+'位 ':'')+p.name;e.querySelector('b').textContent=p.n+'/'+TOTAL;
+    e.querySelector('span').textContent=(p.res?(i+1)+'位 ':'')+p.name;e.querySelector('b').textContent=p.n+'/'+TOTAL;e.classList.toggle('fin',!!p.res);
     e.querySelector('em').textContent=p.res?'ゴール '+tfmt(p.res.time)+'\n'+fmt(p.res.score)+'点':p.gone?'切断':'';
     if(g.children[i]!==e)g.insertBefore(e,g.children[i]||null)});
   old.forEach(e=>e.remove());layout();
@@ -427,11 +430,11 @@ function newDoc(){
 }
 function newFold(k){return{kind:k,dL:0,dR:0,hL:null,hR:null,mouse:null,sum:0,lastP:0,tilt:0,att:1,dirty:false,settle:null}}
 function hint(){
-  const m={f1:['STEP 1/8','上の左右の角を2本指で押さえ、同じ速さで下へスワイプ ↓'],f2:['STEP 2/8','下の左右の角を2本指で押さえ、同じ速さで上へスワイプ ↑'],
+  const m={f1:['STEP 1/8','2本指で上の左右の角、または1本指で上辺の中心から折り目の中心へ ↓'],f2:['STEP 2/8','2本指で下の左右の角、または1本指で下辺の中心から折り目の中心へ ↑'],
     env:['STEP 3/8','左上の封筒の山を下へまっすぐスワイプ ↓'],ins:['STEP 4/8','書類を左へまっすぐスワイプして封筒へ ←'],
     flip:['STEP 5/8','封筒を上へまっすぐスワイプして裏返す ↑'],glue:['STEP 6/8','フタ（台形）の先の点線を全部なぞって糊付け'],
     close:['STEP 7/8','フタの先を左へスワイプして入り口を畳む ←'],send:['STEP 8/8','封筒を右上の完了箱へスワイプ ↗']}[phase];
-  if(!m)return;$('#h-step').textContent=m[0];$('#h-txt').textContent=m[1]+((mouseSeen&&(phase==='f1'||phase==='f2'))?'（マウス：横にずらさず縦にドラッグ）':'');
+  if(!m)return;$('#h-step').textContent=m[0];$('#h-txt').textContent=m[1];
 }
 function updateHud(){
   $('#h-n').textContent=(G.n||0)+'/'+TOTAL;$('#r-me').style.width=((G.n||0)/TOTAL*100)+'%';
@@ -562,17 +565,28 @@ function updateFold(dt){
   const L=2*TH,sg=F.kind===1?1:-1;
   if(F.settle){const s=F.settle;s.t+=dt/.2;const e=ease(Math.min(1,s.t));F.dL=lerp(s.l,L,e);F.dR=lerp(s.r,L,e);if(s.t>=1)finishFold();return}
   const pL=F.hL!=null?P.get(F.hL):null,pR=F.hR!=null?P.get(F.hR):null;
-  if(F.mouse!=null){const m=P.get(F.mouse);if(m){const d=clamp(sg*(m.y-m.sy),0,L),w=clamp((m.x-m.sx)/60,-1,1)*.12;F.dL=clamp(d*(1+w),0,L);F.dR=clamp(d*(1-w),0,L)}}
+  if(F.mouse!=null){const m=P.get(F.mouse);if(m){
+    const cx=PX+PW/2,dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-8),d=clamp(sg*(m.y-m.sy),0,L);
+    // a＝押した位置と紙の中心のずれ、b＝折れ線を通過した位置と折れ線の中心のずれ
+    if(d<L/2)F.bx=null;else if(F.bx==null)F.bx=m.x-cx;
+    const a=dz(m.sx-cx),b=dz(F.bx==null?m.x-cx:F.bx);
+    const tilt=clamp((Math.abs(a)>=Math.abs(b)?-Math.sign(a):Math.sign(b))*(Math.abs(a)+Math.abs(b))*.15,-22,22);
+    F.tilt=d>6?tilt:0;F.dL=clamp(d+F.tilt/2,0,L);F.dR=clamp(d-F.tilt/2,0,L);
+    F.lastP=Math.max(F.lastP,d/L);F.sum=F.tilt*F.lastP;if(d/L>.1)F.dirty=true;
+    if(d>=.95*L)F.settle={t:0,l:F.dL,r:F.dR};
+  }}
   else{
     if(pL)F.dL=clamp(sg*(pL.y-pL.sy),0,L);else F.dL=Math.max(0,F.dL-700*dt);
     if(pR)F.dR=clamp(sg*(pR.y-pR.sy),0,L);else F.dR=Math.max(0,F.dR-700*dt);
   }
+  if(F.mouse==null){
   const pa=(F.dL+F.dR)/(2*L);
-  if(pa>F.lastP){F.sum+=(F.dL-F.dR)*.7*(pa-F.lastP);F.lastP=pa;if(pa>.1)F.dirty=true}
+  if(pa>F.lastP){F.sum+=(F.dL-F.dR)*.18*(pa-F.lastP);F.lastP=pa;if(pa>.1)F.dirty=true}
   F.tilt=clamp(F.lastP>.03?F.sum/F.lastP:0,-22,22);
+  }
   const free=F.hL==null&&F.hR==null&&F.mouse==null;
   if(free&&F.dL<1&&F.dR<1&&F.dirty){F.att++;G.retries++;G.dr++;F.sum=0;F.lastP=0;F.dirty=false;F.tilt=0;addToast('やり直し',200,PY+TH,'#f2b632');beep(180,.12,'square')}
-  if(F.dL>=.95*L&&F.dR>=.95*L)F.settle={t:0,l:F.dL,r:F.dR};
+  if(F.mouse==null&&F.dL>=.9*L&&F.dR>=.9*L)F.settle={t:0,l:F.dL,r:F.dR};
 }
 function finishFold(){
   const q=qT(F.tilt)*Math.pow(.88,F.att-1);
@@ -670,7 +684,7 @@ function updateGlue(dt){
 }
 function finishGlue(cov){
   const g=E.glue,q=1;D.glueQ=q;
-  g.id=null;P.forEach(p=>{p.dead=true});
+  g.id=null;P.forEach(p=>{p.dead=true});E.lift=performance.now();
   addToast('のりOK!',WCX+60,WCY-70,'#33c08a');beep(700,.08,'triangle');buzz(15);
   phase='close';hint();
 }
@@ -787,8 +801,12 @@ function foldDown(p){
   if(F.settle)return;const k=F.kind;
   const top=k===1?PY-45:PY+PH-95,bot=k===1?PY+95:PY+PH+45;
   if(p.y<top||p.y>bot||p.x<PX-55||p.x>PX+PW+55)return;
-  if(p.type==='mouse'){if(F.mouse==null&&F.hL==null&&F.hR==null)F.mouse=p.id;return}
-  if(F.mouse!=null)return;
+  if(F.mouse!=null){ // 2本目の指が置かれたら2本指モードへ
+    const m=P.get(F.mouse),left=q=>q.x<PX+PW/2;
+    if(m&&p.type!=='mouse'&&m.type!=='mouse'&&Math.max(F.dL,F.dR)<50&&left(m)!==left(p)){
+      F.hL=left(p)?p.id:m.id;F.hR=left(p)?m.id:p.id;F.mouse=null;F.sum=F.lastP=F.tilt=0;F.dirty=false}
+    return}
+  if(F.hL==null&&F.hR==null){F.mouse=p.id;return}
   if(p.x<PX+PW/2){if(F.hL==null)F.hL=p.id}else if(F.hR==null)F.hR=p.id;
 }
 function envDown(p){
@@ -834,6 +852,27 @@ function handles(yl,yr,t,dir){
   ring(xl,yl,lOn,t);ring(xr,yr,rOn,t);
   if(!lOn||!rOn){if(F.dL<5&&F.dR<5||true){for(let j=0;j<3;j++){const ph=((t*70+j*28)%84),a=1-ph/84;
     [xl,xr].forEach(x=>arrow(x,yl+dir*(34+ph),0,dir,a*.9))}}}
+}
+function drawGlueBottle(x,y,tilt){ // (x,y)＝塗り口の先端
+  c.save();c.translate(x,y);c.rotate(tilt);c.scale(.65,.65);c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=10*K;c.shadowOffsetX=6*K;
+  const body=()=>{c.beginPath();c.moveTo(-11,-30);c.lineTo(-13,-44);c.lineTo(-27,-132);c.quadraticCurveTo(-27,-142,-16,-142);c.lineTo(16,-142);c.quadraticCurveTo(27,-142,27,-132);c.lineTo(13,-44);c.lineTo(11,-30);c.closePath()};
+  body();c.fillStyle='rgba(255,226,170,.92)';c.fill();c.shadowColor='transparent';
+  c.save();body();c.clip();c.fillStyle='rgba(224,142,30,.75)';c.fillRect(-30,-112,60,90);c.fillStyle='rgba(255,255,255,.55)';c.fillRect(-15,-138,5,104);c.restore();
+  body();c.strokeStyle='#b97a2a';c.lineWidth=1.5;c.stroke();
+  c.fillStyle='#d9362b';c.fillRect(-18,-108,36,44);c.fillStyle='#fff';c.font='900 14px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('のり',0,-86);
+  c.fillStyle='#f4efe6';c.fillRect(-13,-30,26,11);
+  c.fillStyle='#e5322d';c.beginPath();c.moveTo(-11,-19);c.lineTo(11,-19);c.quadraticCurveTo(12,0,0,0);c.quadraticCurveTo(-12,0,-11,-19);c.fill();
+  c.restore();
+}
+function drawGlueAnim(t){
+  const top={x:WCX+GP[0].x,y:WCY+GP[0].y},g=E.glue;
+  if(phase==='glue'){
+    if(g.id!=null&&g.prev){const x=WCX+g.prev[0],y=WCY+g.prev[1];
+      c.save();c.fillStyle='rgba(255,190,60,.85)';c.beginPath();c.ellipse(x,y+2,9,5,0,0,7);c.fill();c.restore();
+      drawGlueBottle(x,y,-.3+Math.sin(t*14)*.05);E.tip={x,y}}
+    else drawGlueBottle(top.x,top.y-16+Math.sin(t*4)*6,-.3);
+  }else if(E.lift){const k=(performance.now()-E.lift)/450,q=E.tip||top; // 塗り終わったら持ち上げる
+    if(k<1){c.save();c.globalAlpha=1-k;drawGlueBottle(q.x,q.y-90*k,-.3-.3*k);c.restore()}}
 }
 function drawOutbox(){
   c.save();c.setLineDash([6,4]);c.strokeStyle='#35d6ff';c.lineWidth=2;c.strokeRect(OUTB.x,OUTB.y,OUTB.w,OUTB.h);c.setLineDash([]);
@@ -887,6 +926,7 @@ function drawWork(t){
       c.beginPath();c.moveTo(x+22,y-34);c.lineTo(x+34,y-50);c.lineTo(x+46,y-34);c.stroke();c.restore()}
   }else if(phase==='glue'||phase==='close'){
     c.save();c.translate(WCX,WCY);drawBackFace(E.envDmg,E.flapO,E.flapY,phase==='glue');c.restore();
+    drawGlueAnim(t);
     if(phase==='close'&&!E.cl)chev(3,(ph,a)=>arrow(WCX+HX+FLAPL+18-ph*.7,WCY,-1,0,a));
   }else if(phase==='send'){
     drawSealed(WCX+E.sx,WCY+E.sy,1);
@@ -942,6 +982,8 @@ function loop(now){
   render(t,dt);
 }
 requestAnimationFrame(loop);
+const needName=()=>{const v=!!$('#name').value.trim();['#b-solo','#b-host','#b-join'].forEach(i=>$(i).disabled=!v);$('#name-need').hidden=v};
+$('#name').addEventListener('input',needName);needName();
 window.__dbg={get phase(){return phase},get G(){return G}};
 })();
 </script>
