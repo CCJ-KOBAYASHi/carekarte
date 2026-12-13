@@ -1,0 +1,3286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS AI精密判定マシン | GS21 CARE CONNECT JAPAN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+JP:wght@400;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --neon-pink: #ff007f;
+      --neon-pink-soft: #ff2a9d;
+      --neon-cyan: #00f0ff;
+      --neon-blue: #2979ff;
+      --dark-bg: #050711;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--dark-bg);
+      color: #ffffff;
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* レンガ壁背景 ＋ デュアルネオン照明 */
+    .brick-environment {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #060916;
+      background-image:
+        radial-gradient(circle at 22% 38%, rgba(0, 240, 255, 0.25) 0%, transparent 48%),
+        radial-gradient(circle at 78% 38%, rgba(255, 0, 127, 0.27) 0%, transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(41, 121, 255, 0.16) 0%, transparent 60%),
+        linear-gradient(335deg, rgba(0, 0, 0, 0.56) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0, 0, 0, 0.56) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(0, 0, 0, 0.56) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0, 0, 0, 0.56) 23px, transparent 23px);
+      background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        58px 30px,
+        58px 30px,
+        58px 30px,
+        58px 30px;
+      background-position:
+        0 0,
+        0 0,
+        0 0,
+        0px 2px,
+        4px 17px,
+        29px 17px,
+        34px 2px;
+    }
+
+    .brick-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, transparent 35%, rgba(2, 4, 12, 0.85) 100%),
+        linear-gradient(to bottom, rgba(3, 5, 14, 0.72) 0%, transparent 18%, transparent 76%, rgba(2, 4, 12, 0.92) 100%);
+    }
+
+    /* 床面の濡れたネオン反射 */
+    .wet-floor {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 18vh;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.45) 0px, rgba(255, 0, 127, 0.45) 2px, rgba(8, 12, 28, 0.86) 12px, rgba(4, 6, 16, 0.97) 100%),
+        radial-gradient(ellipse at 32% 0%, rgba(0, 240, 255, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 68% 0%, rgba(255, 0, 127, 0.35) 0%, transparent 55%);
+      border-top: 1px solid rgba(0, 240, 255, 0.5);
+      box-shadow: 0 -4px 25px rgba(0, 240, 255, 0.3), 0 -2px 35px rgba(255, 0, 127, 0.3);
+    }
+
+    /* GS21風の二重ネオン文字（外側マゼンタピンク・内側シアン） */
+    .neon-gs-logo {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 0.95;
+      color: #e4fcff;
+      -webkit-text-stroke: 2.5px var(--neon-pink);
+      text-shadow:
+        0 0 6px #ffffff,
+        0 0 14px var(--neon-cyan),
+        0 0 28px var(--neon-cyan),
+        0 0 44px var(--neon-pink),
+        0 0 70px var(--neon-pink);
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
+      user-select: none;
+    }
+
+    .neon-gs-score-sm {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #e6fcff;
+      -webkit-text-stroke: 1.2px var(--neon-pink);
+      text-shadow:
+        0 0 4px #ffffff,
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-pink);
+    }
+
+    .neon-subtitle {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      text-shadow:
+        0 0 8px rgba(0, 240, 255, 0.9),
+        0 0 20px rgba(0, 240, 255, 0.7),
+        0 0 34px rgba(255, 0, 127, 0.75);
+    }
+
+    /* ガラスモーフィズム＋ネオン枠 */
+    .neon-panel {
+      background: rgba(8, 13, 30, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(0, 240, 255, 0.48);
+      box-shadow:
+        0 0 22px rgba(0, 240, 255, 0.18),
+        inset 0 0 18px rgba(255, 0, 127, 0.12);
+    }
+
+    .neon-input {
+      background: rgba(4, 8, 20, 0.88);
+      border: 1.5px solid rgba(0, 240, 255, 0.42);
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .neon-input:focus {
+      outline: none;
+      border-color: var(--neon-pink-soft);
+      box-shadow:
+        0 0 14px rgba(255, 0, 127, 0.55),
+        0 0 24px rgba(0, 240, 255, 0.35);
+    }
+
+    /* 採点するボタン */
+    .btn-judge {
+      background: linear-gradient(135deg, #00c6ff 0%, #2979ff 45%, #ff007f 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 0 18px rgba(0, 240, 255, 0.65),
+        0 0 32px rgba(255, 0, 127, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-judge:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.12);
+      box-shadow:
+        0 0 24px rgba(0, 240, 255, 0.9),
+        0 0 46px rgba(255, 0, 127, 0.85);
+    }
+
+    .btn-judge:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    /* 左上ランキングボタン */
+    .btn-ranking-top {
+      background: linear-gradient(135deg, rgba(6, 14, 34, 0.92) 0%, rgba(28, 10, 38, 0.92) 100%);
+      border: 1.5px solid rgba(0, 240, 255, 0.65);
+      box-shadow:
+        0 0 14px rgba(0, 240, 255, 0.4),
+        inset 0 0 10px rgba(255, 0, 127, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-ranking-top:hover {
+      border-color: #ff2a9d;
+      box-shadow:
+        0 0 18px rgba(255, 0, 127, 0.7),
+        0 0 26px rgba(0, 240, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* 金・銀・銅の王冠スタイル */
+    .crown-gold {
+      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.95));
+    }
+    .crown-silver {
+      filter: grayscale(1) brightness(1.45) contrast(1.15) drop-shadow(0 0 8px rgba(226, 232, 240, 0.95));
+    }
+    .crown-bronze {
+      filter: sepia(0.85) saturate(2.2) hue-rotate(-18deg) brightness(0.92) drop-shadow(0 0 8px rgba(205, 127, 50, 0.95));
+    }
+
+    /* フェードアウト制御 */
+    .fade-section {
+      transition: opacity 0.55s ease, transform 0.55s ease, max-height 0.6s ease, margin 0.6s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-section.is-hidden {
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      max-height: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      overflow: hidden;
+    }
+
+    /* 女性サイボーグの小刻みな振動アニメーション */
+    @keyframes cyborg-tremble {
+      0%   { transform: translate(0px, 0px) rotate(0deg); }
+      10%  { transform: translate(-3.5px, -2px) rotate(-0.7deg); }
+      20%  { transform: translate(3.5px, 1.5px) rotate(0.7deg); }
+      30%  { transform: translate(-4px, 2px) rotate(-0.9deg); }
+      40%  { transform: translate(4px, -2px) rotate(0.8deg); }
+      50%  { transform: translate(-3px, -1.5px) rotate(-0.6deg); }
+      60%  { transform: translate(3.5px, 2px) rotate(0.9deg); }
+      70%  { transform: translate(-4px, -1px) rotate(-0.7deg); }
+      80%  { transform: translate(4px, 1px) rotate(0.6deg); }
+      90%  { transform: translate(-2.5px, 2px) rotate(-0.5deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    .cyborg-vibrating {
+      animation: cyborg-tremble 0.09s infinite linear;
+      filter:
+        drop-shadow(0 0 24px rgba(0, 240, 255, 0.95))
+        drop-shadow(0 0 38px rgba(255, 0, 127, 0.9));
+    }
+
+    /* GS21以上のオーバーヒート発光状態 */
+    @keyframes overheat-flash {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 26px rgba(0, 240, 255, 1))
+          drop-shadow(0 0 46px rgba(255, 0, 127, 0.95));
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 38px rgba(255, 255, 255, 0.95))
+          drop-shadow(0 0 56px rgba(0, 240, 255, 1));
+      }
+    }
+
+    .cyborg-overheat {
+      animation: overheat-flash 0.45s infinite ease-in-out;
+    }
+
+    @keyframes aura-pulse {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 14px rgba(0, 240, 255, 0.55))
+          drop-shadow(0 0 24px rgba(255, 0, 127, 0.45));
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 24px rgba(0, 240, 255, 0.85))
+          drop-shadow(0 0 38px rgba(255, 0, 127, 0.75));
+      }
+    }
+
+    .cyborg-idle {
+      animation: aura-pulse 3.2s infinite ease-in-out;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .eye-letter {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #00f0ff, #ffffff, #ff007f, transparent);
+      box-shadow: 0 0 16px #00f0ff, 0 0 26px #ff007f;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes scan-sweep {
+      0%   { top: 10%; opacity: 0.95; }
+      50%  { top: 88%; opacity: 1; }
+      100% { top: 10%; opacity: 0.95; }
+    }
+
+    .scan-beam.active {
+      animation: scan-sweep 0.7s infinite ease-in-out;
+    }
+
+    @keyframes result-reveal {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .result-appear {
+      animation: result-reveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes screen-lightning-flash {
+      0%   { opacity: 0.75; }
+      15%  { opacity: 0.12; }
+      30%  { opacity: 0.65; }
+      55%  { opacity: 0.15; }
+      100% { opacity: 0; }
+    }
+
+    .lightning-flash-active {
+      animation: screen-lightning-flash 0.65s ease-out forwards;
+    }
+
+    @keyframes beam-screen-shake {
+      0%   { transform: translate(0, 0); }
+      10%  { transform: translate(-5px, 4px); }
+      20%  { transform: translate(6px, -4px); }
+      30%  { transform: translate(-5px, -3px); }
+      40%  { transform: translate(5px, 4px); }
+      50%  { transform: translate(-4px, 3px); }
+      60%  { transform: translate(4px, -3px); }
+      70%  { transform: translate(-3px, 2px); }
+      80%  { transform: translate(3px, -2px); }
+      90%  { transform: translate(-2px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .screen-beam-shake {
+      animation: beam-screen-shake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .top-badge {
+      background: rgba(7, 12, 26, 0.75);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+
+    .ranking-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .ranking-scroll::-webkit-scrollbar-track {
+      background: rgba(6, 12, 28, 0.6);
+      border-radius: 999px;
+    }
+    .ranking-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f0ff, #ff007f);
+      border-radius: 999px;
+    }
+
+    /* タイトル「GS」クリック可能設定トリガー */
+    .gs-settings-trigger {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 30;
+      pointer-events: auto;
+    }
+
+    .gs-settings-trigger:hover {
+      transform: scale(1.04);
+      filter:
+        brightness(1.15)
+        drop-shadow(0 0 22px rgba(0, 240, 255, 0.98))
+        drop-shadow(0 0 38px rgba(255, 0, 127, 0.95));
+    }
+
+    .gs-settings-trigger:active {
+      transform: scale(0.98);
+    }
+
+    .gs-settings-trigger:hover {
+      transform: scale(1.04);
+      filter:
+        drop-shadow(0 0 18px rgba(0, 240, 255, 0.95))
+        drop-shadow(0 0 32px rgba(255, 0, 127, 0.9));
+    }
+
+    /* 左下：履歴リセットボタン */
+    .btn-reset-history-bottom {
+      background: rgba(15, 8, 26, 0.9);
+      border: 1.5px solid rgba(255, 42, 157, 0.55);
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset-history-bottom:hover {
+      border-color: #ff2a9d;
+      background: rgba(45, 10, 38, 0.95);
+      box-shadow: 0 0 20px rgba(255, 0, 127, 0.65);
+      transform: translateY(-1px);
+    }
+
+    /* プレミアムユーザー降臨ステージ演出 */
+    @keyframes divine-godrays-spin {
+      0%   { transform: rotate(0deg) scale(1.05); }
+      50%  { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1.05); }
+    }
+
+    .divine-rays-rotate {
+      animation: divine-godrays-spin 26s linear infinite;
+    }
+
+    @keyframes magma-rumble-shake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-4px, 3px); }
+      30% { transform: translate(4px, -3px); }
+      45% { transform: translate(-3px, -2px); }
+      60% { transform: translate(3px, 3px); }
+      75% { transform: translate(-4px, -1px); }
+      90% { transform: translate(3px, 2px); }
+    }
+
+    .magma-rumble-active {
+      animation: magma-rumble-shake 0.14s infinite linear;
+    }
+
+    @keyframes lion-ascend {
+      0% {
+        opacity: 0;
+        transform: translateY(44px) scale(0.86);
+        filter: brightness(2.4) drop-shadow(0 0 48px rgba(255, 115, 0, 1));
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1.08) drop-shadow(0 0 32px rgba(251, 191, 36, 0.95));
+      }
+    }
+
+    .lion-divine-appear {
+      animation: lion-ascend 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes emblem-float {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .premium-emblem-float {
+      animation: emblem-float 3s ease-in-out infinite;
+    }
+
+    @keyframes typewriter-cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.05em;
+      background-color: #fde047;
+      box-shadow: 0 0 10px #f59e0b;
+      vertical-align: -0.15em;
+      margin-left: 4px;
+      animation: typewriter-cursor-blink 0.65s infinite;
+    }
+
+    /* ライオン咆哮カットイン演出 */
+    @keyframes roar-shake {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      10% { transform: translate(-7px, 5px) scale(1.03); }
+      20% { transform: translate(8px, -6px) scale(1.04); }
+      30% { transform: translate(-8px, -4px) scale(1.05); }
+      40% { transform: translate(7px, 6px) scale(1.04); }
+      50% { transform: translate(-6px, 4px) scale(1.05); }
+      60% { transform: translate(6px, -5px) scale(1.03); }
+      70% { transform: translate(-5px, -3px) scale(1.04); }
+      80% { transform: translate(5px, 4px) scale(1.02); }
+      90% { transform: translate(-3px, 2px) scale(1.01); }
+    }
+
+    .lion-roar-shaking {
+      animation: roar-shake 0.12s infinite linear;
+    }
+
+    @keyframes roar-wave-pulse {
+      0% {
+        transform: scale(0.35);
+        opacity: 0.95;
+      }
+      100% {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    .roar-shockwave-ring {
+      animation: roar-wave-pulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes lion-roar-closeup {
+      0% {
+        transform: scale(0.72) rotate(3deg);
+        opacity: 0;
+      }
+      18% {
+        transform: scale(1.06) rotate(-2deg);
+        opacity: 1;
+      }
+      55% {
+        transform: scale(1.16) rotate(-4deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.24) rotate(-5deg);
+        opacity: 1;
+      }
+    }
+
+    .lion-roar-zoom-anim {
+      animation: lion-roar-closeup 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes jaw-roar-open {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(-16deg); }
+      75% { transform: rotate(-19deg); }
+      100% { transform: rotate(-12deg); }
+    }
+
+    .lion-jaw-anim {
+      transform-origin: 185px 190px;
+      animation: jaw-roar-open 1.85s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+  <!-- 背景レイヤー -->
+  <div class="brick-environment"></div>
+  <div class="brick-vignette"></div>
+  <div class="wet-floor"></div>
+
+  <!-- 雷スパーク時の画面フラッシュ -->
+  <div id="lightningScreenFlash" class="fixed inset-0 pointer-events-none z-40 bg-gradient-to-br from-cyan-300/60 via-white/70 to-pink-400/60 opacity-0"></div>
+
+  <!-- 紙吹雪・レーザー・雷・煙エフェクト用フルスクリーンCanvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 左上：ランキング表示ボタン -->
+  <button
+    id="openRankingBtn"
+    type="button"
+    class="btn-ranking-top fixed top-3 left-3 z-40 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold text-cyan-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+  >
+    <span class="text-base leading-none">👑</span>
+    <span>ランキング表示</span>
+    <span id="rankingCountBadge" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-pink-500/30 border border-pink-400/70 text-pink-200">0</span>
+  </button>
+
+  <!-- 左下：履歴リセットボタン -->
+  <button
+    id="openClearConfirmBtn"
+    type="button"
+    class="btn-reset-history-bottom fixed bottom-3 left-3 z-40 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold text-pink-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+  >
+    <span class="text-sm leading-none">🗑️</span>
+    <span>履歴リセット</span>
+  </button>
+
+  <!-- 右上：効果音 ON / OFF トグルボタン -->
+  <button
+    id="muteToggleBtn"
+    type="button"
+    aria-label="効果音のオン・オフ切り替え"
+    class="fixed top-3 right-3 z-40 px-3.5 py-2 rounded-full bg-slate-950/90 border border-cyan-400/60 text-cyan-200 hover:border-pink-400 hover:text-white text-xs sm:text-sm font-extrabold shadow-[0_0_14px_rgba(0,240,255,0.4)] transition-all cursor-pointer flex items-center gap-1.5"
+  >
+    <span id="soundToggleText">🔊 効果音 ON</span>
+  </button>
+
+  <!-- トースト通知 -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-950/95 border border-cyan-400 text-cyan-100 text-xs sm:text-sm font-bold shadow-[0_0_24px_rgba(0,240,255,0.65)] transition-all"
+  ></div>
+
+  <!-- 履歴リセット確認ダイアログ（カスタムモーダル） -->
+  <div
+    id="clearConfirmModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clearConfirmTitle"
+  >
+    <div class="neon-panel w-full max-w-md rounded-3xl p-6 border-pink-500/75 shadow-[0_0_38px_rgba(255,0,127,0.4)] text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-500/20 border border-pink-400 flex items-center justify-center text-2xl shadow-[0_0_16px_rgba(255,0,127,0.5)]">
+        🗑️
+      </div>
+      <h3 id="clearConfirmTitle" class="text-lg font-black text-white tracking-wide">
+        履歴データの完全消去
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+        判定履歴・ランキングデータをすべて削除しますか？<br />
+        <span class="text-pink-300 font-bold">この操作は取り消せません。</span>
+      </p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button
+          id="cancelClearBtn"
+          type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-200 bg-slate-900 border border-slate-600 hover:border-cyan-400 hover:text-white transition-colors cursor-pointer"
+        >
+          キャンセル
+        </button>
+        <button
+          id="confirmClearBtn"
+          type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black text-white bg-gradient-to-r from-pink-600 to-rose-600 border border-pink-300/70 shadow-[0_0_18px_rgba(255,0,127,0.65)] hover:brightness-110 transition-all cursor-pointer"
+        >
+          OK（削除する）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 設定モードモーダル（プレミアムユーザー管理） -->
+  <div
+    id="settingsModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/88 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsModalTitle"
+  >
+    <div class="neon-panel w-full max-w-2xl max-h-[88vh] rounded-3xl p-5 sm:p-6 flex flex-col border-amber-400/70 shadow-[0_0_45px_rgba(251,191,36,0.3)]">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-amber-400/30">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl">🦁</span>
+          <div>
+            <h2 id="settingsModalTitle" class="text-base sm:text-xl font-black tracking-wider text-amber-300 drop-shadow-[0_0_10px_rgba(251,191,36,0.75)]">
+              GS21 設定モード：プレミアムユーザー管理
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-300">
+              登録された法人名・キーワードが入力法人名に<span class="text-amber-300 font-bold">部分一致</span>すると特別降臨演出＋GS15〜40判定になります
+            </p>
+          </div>
+        </div>
+        <button
+          id="closeSettingsBtn"
+          type="button"
+          aria-label="設定を閉じる"
+          class="p-2 rounded-xl bg-slate-900/90 border border-amber-400/50 text-amber-200 hover:border-pink-400 hover:text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 追加フォーム -->
+      <div class="mt-4 flex flex-col sm:flex-row gap-2">
+        <input
+          id="premiumUserInput"
+          type="text"
+          placeholder="プレミアム認定する法人名・キーワードを入力（例：ケアコネクト）"
+          class="neon-input flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm placeholder-slate-400 border-amber-400/50 focus:border-amber-300"
+        />
+        <button
+          id="addPremiumUserBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 border border-white/80 shadow-[0_0_18px_rgba(251,191,36,0.65)] hover:brightness-110 transition-all cursor-pointer shrink-0"
+        >
+          ＋ リストに追加
+        </button>
+      </div>
+
+      <!-- 登録済みプレミアムユーザー一覧 -->
+      <div class="mt-4 flex items-center justify-between text-xs text-amber-200/90 font-bold px-1">
+        <span>登録済みプレミアムユーザー一覧</span>
+        <span id="premiumCountLabel">0 件</span>
+      </div>
+      <div id="premiumUserListContainer" class="ranking-scroll flex-1 overflow-y-auto mt-2 space-y-2 pr-1 min-h-[140px]"></div>
+
+      <div class="mt-4 pt-3 border-t border-slate-700/70 flex justify-end">
+        <button
+          id="doneSettingsBtn"
+          type="button"
+          class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-cyan-200 border border-cyan-400/60 bg-slate-900 hover:bg-cyan-950/70 transition-colors cursor-pointer"
+        >
+          設定を完了して閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- プレミアムユーザー特別降臨オーバーレイ演出 -->
+  <div
+    id="premiumAdventOverlay"
+    class="hidden fixed inset-0 z-50 flex flex-col items-center justify-between p-4 sm:p-8 bg-black overflow-hidden select-none"
+  >
+    <!-- マグマ大噴火＆溶岩パーティクル用Canvas -->
+    <canvas id="premiumMagmaCanvas" class="absolute inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- 神々しい雲海＆マグマ後光（ゴッドレイ）背景 -->
+    <div id="premiumDivineBg" class="absolute inset-0 opacity-0 transition-opacity duration-1000 pointer-events-none">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,244,200,0.92)_0%,rgba(251,146,60,0.62)_30%,rgba(153,27,27,0.72)_62%,rgba(10,3,2,0.98)_100%)]"></div>
+      <!-- 回転する後光サンバースト -->
+      <div
+        class="divine-rays-rotate absolute -inset-[40%] opacity-50"
+        style="background: repeating-conic-gradient(from 0deg, rgba(255,220,150,0.45) 0deg 8deg, transparent 8deg 20deg);"
+      ></div>
+      <!-- 透かし「PREMIUM USER」 -->
+      <div class="absolute top-6 inset-x-0 text-center pointer-events-none">
+        <span style="font-family: 'Orbitron', sans-serif;" class="text-4xl sm:text-6xl md:text-7xl font-black tracking-[0.2em] text-white/25">
+          PREMIUM USER
+        </span>
+      </div>
+    </div>
+
+    <!-- 上部ステータス -->
+    <div class="relative z-10 mt-2">
+      <span class="px-4 py-1 rounded-full bg-amber-950/90 border border-amber-300 text-amber-200 text-xs sm:text-sm font-black tracking-widest shadow-[0_0_24px_rgba(249,115,22,0.9)]">
+        🔥 MAGMA ERUPTION // MECHA-LION ADVENT 🔥
+      </span>
+    </div>
+
+    <!-- 中央：精悍なメカニカル・ゴールデンライオン ＋ 「プレミアムユーザー」金メダルエンブレム -->
+    <div id="premiumHeroStage" class="relative z-10 flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-8 my-auto max-w-5xl w-full opacity-0">
+      <!-- 左側：黄金の八角形メダル「プレミアムユーザー」 -->
+      <div class="premium-emblem-float shrink-0 order-2 md:order-1">
+        <svg viewBox="0 0 220 220" class="w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 drop-shadow-[0_0_26px_rgba(251,191,36,0.95)]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b0" />
+              <stop offset="30%" stop-color="#f59e0b" />
+              <stop offset="65%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+            <radialGradient id="darkMedalCore" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#333338" />
+              <stop offset="65%" stop-color="#141418" />
+              <stop offset="100%" stop-color="#050507" />
+            </radialGradient>
+            <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#d97706" />
+            </linearGradient>
+          </defs>
+          <polygon points="68,10 152,10 210,68 210,152 152,210 68,210 10,152 10,68" fill="url(#goldRimGrad)" stroke="#fef9c3" stroke-width="3" />
+          <circle cx="110" cy="110" r="82" fill="url(#darkMedalCore)" stroke="#fde047" stroke-width="2.5" />
+          <circle cx="110" cy="110" r="72" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" />
+          <path d="M 92 68 C 86 68, 82 63, 84 57 C 86 51, 93 49, 98 53 C 102 46, 113 45, 118 52 C 124 51, 130 56, 128 63 C 127 67, 123 68, 118 68 Z" fill="url(#goldRimGrad)" stroke="#fffbeb" stroke-width="1.2" />
+          <text x="110" y="106" text-anchor="middle" fill="url(#goldTextGrad)" font-size="22" font-weight="900" font-family="'Noto Sans JP', sans-serif" letter-spacing="1">プレミアム</text>
+          <text x="110" y="136" text-anchor="middle" fill="url(#goldTextGrad)" font-size="24" font-weight="900" font-family="'Noto Sans JP', sans-serif" letter-spacing="1">ユーザー</text>
+        </svg>
+      </div>
+
+      <!-- 中央：精悍でリアルなメカニカル・ゴールデンライオン（鋭利メタル装甲＆シアンコア） -->
+      <div class="relative shrink-0 order-1 md:order-2">
+        <svg viewBox="0 0 380 370" class="w-64 h-64 sm:w-80 sm:h-80 md:w-[340px] md:h-[340px] overflow-visible" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mechaHaloGrad" cx="50%" cy="45%" r="52%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="38%" stop-color="#fbbf24" stop-opacity="0.88" />
+              <stop offset="72%" stop-color="#ea580c" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#9a3412" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="mechaGoldPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="28%" stop-color="#f59e0b" />
+              <stop offset="68%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#451a03" />
+            </linearGradient>
+            <linearGradient id="mechaSteelDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="50%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+            <linearGradient id="mechaFaceChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fffbeb" />
+              <stop offset="45%" stop-color="#fde68a" />
+              <stop offset="85%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+            <filter id="mechaGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 後光＆サイバーターゲットリング -->
+          <circle cx="190" cy="172" r="158" fill="url(#mechaHaloGrad)" />
+          <circle cx="190" cy="172" r="134" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="18 6 4 6" opacity="0.85" />
+          <circle cx="190" cy="172" r="120" fill="none" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3 9" opacity="0.8" />
+
+          <!-- 背後のメカニカル・ブレードウイング -->
+          <g stroke="#fef08a" stroke-width="1.6" stroke-linejoin="round">
+            <polygon points="105,130 34,92 64,148 105,165" fill="url(#mechaGoldPlate)" />
+            <polygon points="96,170 22,158 58,204 102,202" fill="url(#mechaSteelDark)" />
+            <polygon points="275,130 346,92 316,148 275,165" fill="url(#mechaGoldPlate)" />
+            <polygon points="284,170 358,158 322,204 278,202" fill="url(#mechaSteelDark)" />
+          </g>
+
+          <!-- メカニック・ショルダーアーマー＆胸部リアクター -->
+          <path d="M 82 325 L 98 242 L 146 226 L 234 226 L 282 242 L 298 325 Z" fill="url(#mechaSteelDark)" stroke="#f59e0b" stroke-width="2.4" />
+          <!-- 左肩・右肩の黄金重装甲 -->
+          <polygon points="74,262 118,224 146,246 112,292" fill="url(#mechaGoldPlate)" stroke="#fef9c3" stroke-width="1.8" />
+          <polygon points="306,262 262,224 234,246 268,292" fill="url(#mechaGoldPlate)" stroke="#fef9c3" stroke-width="1.8" />
+          <!-- 胸部の六角形アークリアクター -->
+          <polygon points="190,244 218,260 218,292 190,308 162,292 162,260" fill="#090d16" stroke="#fde047" stroke-width="2.5" />
+          <polygon points="190,254 208,265 208,287 190,298 172,287 172,265" fill="#00f0ff" opacity="0.88" filter="url(#mechaGlow)" />
+          <circle cx="190" cy="276" r="6" fill="#ffffff" />
+
+          <!-- 鋭利なブレード状の黄金メカニックたてがみ（外周スパイク） -->
+          <g stroke="#fef9c3" stroke-width="1.8" stroke-linejoin="round">
+            <!-- 上部・側面の鋭利ブレードたてがみ -->
+            <polygon points="190,52 166,94 214,94" fill="url(#mechaGoldPlate)" />
+            <polygon points="136,64 132,114 166,96" fill="url(#mechaGoldPlate)" />
+            <polygon points="244,64 248,114 214,96" fill="url(#mechaGoldPlate)" />
+
+            <polygon points="94,96 112,148 136,118" fill="url(#mechaGoldPlate)" />
+            <polygon points="286,96 268,148 244,118" fill="url(#mechaGoldPlate)" />
+
+            <polygon points="78,152 108,192 118,154" fill="url(#mechaSteelDark)" />
+            <polygon points="302,152 272,192 262,154" fill="url(#mechaSteelDark)" />
+
+            <polygon points="92,202 132,232 122,192" fill="url(#mechaGoldPlate)" />
+            <polygon points="288,202 248,232 258,192" fill="url(#mechaGoldPlate)" />
+
+            <polygon points="134,234 168,256 154,224" fill="url(#mechaGoldPlate)" />
+            <polygon points="246,234 212,256 226,224" fill="url(#mechaGoldPlate)" />
+          </g>
+
+          <!-- メカニック・ライオンの頭部メイン装甲（エッジの効いた多面体造形） -->
+          <polygon points="146,104 234,104 252,144 240,192 214,222 166,222 140,192 128,144"
+                   fill="url(#mechaFaceChrome)" stroke="#fffbeb" stroke-width="2.2" stroke-linejoin="round" />
+
+          <!-- メカ耳（鋭角センサーイヤー） -->
+          <polygon points="130,114 114,82 148,96" fill="url(#mechaSteelDark)" stroke="#00f0ff" stroke-width="1.8" />
+          <polygon points="250,114 266,82 232,96" fill="url(#mechaSteelDark)" stroke="#00f0ff" stroke-width="1.8" />
+
+          <!-- 額の黄金クラウン・バイザークレスト -->
+          <polygon points="190,62 174,102 190,116 206,102" fill="url(#mechaGoldPlate)" stroke="#ffffff" stroke-width="2" />
+          <polygon points="154,84 164,108 178,104" fill="url(#mechaGoldPlate)" stroke="#fef08a" stroke-width="1.5" />
+          <polygon points="226,84 216,108 202,104" fill="url(#mechaGoldPlate)" stroke="#fef08a" stroke-width="1.5" />
+          <!-- 額のシアン光学クリスタル -->
+          <polygon points="190,92 196,102 190,112 184,102" fill="#00f0ff" filter="url(#mechaGlow)" />
+
+          <!-- 精悍な眉間・頬のメカニカル装甲スリット -->
+          <polyline points="144,126 172,138 190,132 208,138 236,126" fill="none" stroke="#451a03" stroke-width="3.2" stroke-linejoin="round" />
+          <polyline points="134,162 154,174 158,198" fill="none" stroke="#78350f" stroke-width="2.2" />
+          <polyline points="246,162 226,174 222,198" fill="none" stroke="#78350f" stroke-width="2.2" />
+          <!-- 頬のサイバー発光ライン -->
+          <line x1="138" y1="154" x2="152" y2="164" stroke="#00f0ff" stroke-width="2" filter="url(#mechaGlow)" />
+          <line x1="242" y1="154" x2="228" y2="164" stroke="#00f0ff" stroke-width="2" filter="url(#mechaGlow)" />
+
+          <!-- 鋭く光るサイバー光学アイ（左目・右目） -->
+          <polygon points="148,142 176,148 168,158 148,152" fill="#090d16" stroke="#f59e0b" stroke-width="1.6" />
+          <polygon points="152,145 172,149 166,155 152,151" fill="#00f0ff" filter="url(#mechaGlow)" />
+          <circle cx="163" cy="150" r="2" fill="#ffffff" />
+
+          <polygon points="232,142 204,148 212,158 232,152" fill="#090d16" stroke="#f59e0b" stroke-width="1.6" />
+          <polygon points="228,145 208,149 214,155 228,151" fill="#00f0ff" filter="url(#mechaGlow)" />
+          <circle cx="217" cy="150" r="2" fill="#ffffff" />
+
+          <!-- 鼻筋・メタルマズル・牙付きメカニカルジョー（顎） -->
+          <polygon points="180,140 200,140 196,174 184,174" fill="url(#mechaGoldPlate)" stroke="#92400e" stroke-width="1.4" />
+          <polygon points="178,174 202,174 190,186" fill="#1e293b" stroke="#00f0ff" stroke-width="1.2" />
+
+          <!-- 鋭利な左右のメタル牙 -->
+          <polygon points="168,194 175,194 171,210" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+          <polygon points="212,194 205,194 209,210" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+
+          <!-- 顎ガードプレート -->
+          <polygon points="166,204 214,204 204,226 176,226" fill="url(#mechaSteelDark)" stroke="#f59e0b" stroke-width="2" />
+          <line x1="178" y1="214" x2="202" y2="214" stroke="#00f0ff" stroke-width="2" filter="url(#mechaGlow)" />
+
+          <!-- 足元の溶岩マグマ噴煙エフェクト -->
+          <path d="M 35 335 C 50 302, 92 296, 118 314 C 145 292, 175 298, 190 312 C 205 298, 235 292, 262 314 C 288 296, 330 302, 345 335 Z"
+                fill="#ffedd5" opacity="0.92" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 下部：RPG風タイプライターメッセージウィンドウ -->
+    <div class="relative z-10 w-full max-w-2xl mb-3 sm:mb-6">
+      <div class="rounded-2xl bg-slate-950/92 border-2 border-amber-300 px-5 py-4 sm:px-7 sm:py-5 shadow-[0_0_32px_rgba(251,191,36,0.75),inset_0_0_16px_rgba(251,191,36,0.2)]">
+        <div class="text-[11px] font-black tracking-widest text-amber-300 mb-1">
+          ▼ SYSTEM ANNOUNCEMENT
+        </div>
+        <div class="text-lg sm:text-2xl md:text-3xl font-black text-white tracking-wider min-h-[2.2rem] sm:min-h-[2.6rem] flex items-center">
+          <span id="premiumTypewriterText" class="drop-shadow-[0_0_10px_rgba(253,224,71,0.85)]"></span>
+          <span class="typewriter-cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ランキング表示モーダル（TOP10のみ表示・11位以下非表示） -->
+  <div
+    id="rankingModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rankingModalTitle"
+  >
+    <div class="neon-panel w-full max-w-4xl max-h-[88vh] rounded-3xl p-4 sm:p-6 flex flex-col relative border-cyan-400/70 shadow-[0_0_40px_rgba(0,240,255,0.3)]">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-cyan-500/30">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl crown-gold">👑</span>
+          <div>
+            <h2 id="rankingModalTitle" class="text-base sm:text-xl font-black tracking-wider text-white drop-shadow-[0_0_10px_rgba(0,240,255,0.8)]">
+              GS AI精密判定 ランキング TOP10
+            </h2>
+            <p class="text-[11px] sm:text-xs text-cyan-300">
+              上位10法人のみ表示（1位〜3位：金銀銅👑 ／ 4位〜10位：🏅メダル）
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="closeRankingBtn"
+          type="button"
+          aria-label="閉じる"
+          class="p-2 rounded-xl bg-slate-900/90 border border-cyan-400/50 text-cyan-200 hover:border-pink-400 hover:text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="rankingListContainer" class="ranking-scroll flex-1 overflow-y-auto mt-3 space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- 上部ネオンサービスアイコンバー -->
+  <header id="topServiceBar" class="fade-section w-full px-36 sm:px-44 pt-3 pb-1 z-10">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3 opacity-90">
+      <span class="top-badge px-2.5 py-1 rounded-full text-[11px] font-bold text-cyan-300 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_#ff007f]"></span>CAREKARTE
+      </span>
+      <span class="top-badge px-2.5 py-1 rounded-full text-[11px] font-bold text-sky-300">ケアコネ</span>
+      <span class="top-badge px-2.5 py-1 rounded-full text-[11px] font-bold text-pink-300 border-pink-500/40">ケアモニ</span>
+      <span class="top-badge px-2.5 py-1 rounded-full text-[11px] font-bold text-amber-300">U-SUPP-U</span>
+      <span class="top-badge px-2.5 py-1 rounded-full text-[11px] font-bold text-cyan-200 hidden lg:inline-flex">介護ICTマネジャー</span>
+      <span class="top-badge px-2.5 py-1 rounded-full text-[11px] font-bold text-fuchsia-300 hidden xl:inline-flex">NAX ペーパーレス化支援</span>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-3 z-20 max-w-4xl w-full mx-auto relative">
+
+    <!-- タイトル部（採点ボタン押下でフェードアウト・タイトルクリックで設定モード起動） -->
+    <section id="titleSection" class="fade-section relative z-30 pointer-events-auto text-center mb-2 sm:mb-4 mt-8 sm:mt-2 max-h-52">
+      <h1 class="flex flex-col items-center justify-center">
+        <div
+          id="titleClickArea"
+          role="button"
+          tabindex="0"
+          title="クリックして設定モードを開く"
+          aria-label="クリックして設定モードを開く"
+          class="gs-settings-trigger select-none px-4 py-1 rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+        >
+          <span id="gsLogoSettingsBtn" class="neon-gs-logo text-6xl sm:text-7xl md:text-8xl tracking-wider pointer-events-auto">GS</span>
+          <span class="neon-subtitle text-xl sm:text-3xl md:text-4xl mt-1 sm:mt-2 pointer-events-auto">AI精密判定マシン</span>
+        </div>
+      </h1>
+    </section>
+
+    <!-- 中央：女性サイボーグイラストステージ -->
+    <section id="cyborgStage" class="relative flex flex-col items-center justify-center my-1 sm:my-2 select-none">
+      <div id="analyzingBadge" class="hidden mb-2 px-4 py-1 rounded-full bg-black/85 border border-cyan-400 text-cyan-300 text-xs sm:text-sm font-bold tracking-widest shadow-[0_0_16px_rgba(0,240,255,0.65)] animate-pulse">
+        AI NEURAL SCANNING...
+      </div>
+
+      <div id="cyborgWrapper" class="cyborg-idle relative w-56 h-64 sm:w-64 sm:h-72 md:w-72 md:h-80 flex items-center justify-center">
+        <div id="scanBeam" class="scan-beam"></div>
+
+        <!-- 正面を向く女性サイボーグ（精細SVG） -->
+        <svg id="cyborgSvg" viewBox="0 0 320 360" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="neonDualGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff" />
+              <stop offset="50%" stop-color="#7c4dff" />
+              <stop offset="100%" stop-color="#ff007f" />
+            </linearGradient>
+
+            <linearGradient id="cyberHairGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#07192c" />
+              <stop offset="25%" stop-color="#11284b" />
+              <stop offset="50%" stop-color="#1b183a" />
+              <stop offset="75%" stop-color="#2c1238" />
+              <stop offset="100%" stop-color="#180820" />
+            </linearGradient>
+
+            <linearGradient id="faceSkinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c9e6f5" />
+              <stop offset="30%" stop-color="#eef7fc" />
+              <stop offset="70%" stop-color="#f7ebf5" />
+              <stop offset="100%" stop-color="#e3c6de" />
+            </linearGradient>
+
+            <linearGradient id="neckMetalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0b172a" />
+              <stop offset="50%" stop-color="#1e2947" />
+              <stop offset="100%" stop-color="#24102c" />
+            </linearGradient>
+
+            <radialGradient id="eyeGlowLeft" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="45%" stop-color="#00f0ff" />
+              <stop offset="100%" stop-color="#0066ff" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="eyeGlowRight" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="45%" stop-color="#ff2a9d" />
+              <stop offset="100%" stop-color="#ff007f" stop-opacity="0" />
+            </radialGradient>
+
+            <filter id="strongNeonGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur1" />
+              <feGaussianBlur stdDeviation="7" result="blur2" />
+              <feMerge>
+                <feMergeNode in="blur2" />
+                <feMergeNode in="blur1" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 背後ネオン後光リング -->
+          <circle cx="160" cy="168" r="126" fill="none" stroke="url(#neonDualGrad)" stroke-width="2" stroke-dasharray="14 8" opacity="0.55" />
+          <circle cx="160" cy="168" r="114" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.35" />
+
+          <!-- 頭頂部基準アンカー -->
+          <circle id="headTopOrigin" cx="160" cy="40" r="3" fill="transparent" />
+
+          <!-- サイバーヘア -->
+          <path d="M 74 155 C 68 82, 108 36, 160 36 C 212 36, 252 82, 246 155 C 243 205, 232 252, 214 276 L 194 252 L 126 252 L 106 276 C 88 252, 77 205, 74 155 Z"
+                fill="url(#cyberHairGrad)" stroke="url(#neonDualGrad)" stroke-width="2.2" />
+
+          <!-- 首・サイバネティックボディ上部 -->
+          <path d="M 130 232 L 130 278 L 88 308 L 80 342 L 240 342 L 232 308 L 190 278 L 190 232 Z"
+                fill="url(#neckMetalGrad)" stroke="url(#neonDualGrad)" stroke-width="2" />
+
+          <path d="M 145 245 L 145 292 M 175 245 L 175 292 M 134 272 L 186 272"
+                stroke="#00f0ff" stroke-width="1.5" opacity="0.75" />
+          <polygon points="160,282 172,296 160,310 148,296" fill="#091326" stroke="#ff007f" stroke-width="2" filter="url(#strongNeonGlow)" />
+          <circle cx="160" cy="296" r="4" fill="#00f0ff" />
+
+          <!-- 肩アーマー -->
+          <path d="M 88 308 L 125 295 L 142 325 L 82 336 Z" fill="#0b1528" stroke="#00f0ff" stroke-width="1.6" />
+          <path d="M 232 308 L 195 295 L 178 325 L 238 336 Z" fill="#1c0d24" stroke="#ff007f" stroke-width="1.6" />
+
+          <!-- 顔の輪郭 -->
+          <path d="M 103 130 C 103 86, 128 66, 160 66 C 192 66, 217 86, 217 130 C 217 175, 204 214, 180 233 C 170 241, 150 241, 140 233 C 116 214, 103 175, 103 130 Z"
+                fill="url(#faceSkinGrad)" stroke="url(#neonDualGrad)" stroke-width="2" />
+
+          <!-- サイボーグ装甲ライン -->
+          <path d="M 106 154 L 122 168 L 126 204 L 143 226" fill="none" stroke="#00b8d4" stroke-width="1.3" opacity="0.7" />
+          <path d="M 214 154 L 198 168 L 194 204 L 177 226" fill="none" stroke="#ff2a9d" stroke-width="1.3" opacity="0.7" />
+          <path d="M 146 234 L 148 218 L 172 218 L 174 234" fill="none" stroke="#7c4dff" stroke-width="1.2" opacity="0.75" />
+
+          <circle cx="118" cy="182" r="2.2" fill="#00f0ff" />
+          <circle cx="202" cy="182" r="2.2" fill="#ff007f" />
+
+          <!-- 額バイザーセンサー -->
+          <path d="M 122 92 L 144 102 L 176 102 L 198 92 L 184 74 L 136 74 Z"
+                fill="#0b132b" stroke="url(#neonDualGrad)" stroke-width="1.8" />
+          <line x1="130" y1="88" x2="190" y2="88" stroke="#00f0ff" stroke-width="1.4" opacity="0.85" />
+          <polygon points="160,80 167,90 160,99 153,90" fill="#00f0ff" filter="url(#strongNeonGlow)" />
+
+          <!-- 左右サイバーイヤー -->
+          <rect x="86" y="132" width="16" height="44" rx="7" fill="#091529" stroke="#00f0ff" stroke-width="2.2" />
+          <line x1="94" y1="140" x2="94" y2="168" stroke="#00f0ff" stroke-width="2" filter="url(#strongNeonGlow)" />
+          <rect x="218" y="132" width="16" height="44" rx="7" fill="#210b24" stroke="#ff007f" stroke-width="2.2" />
+          <line x1="226" y1="140" x2="226" y2="168" stroke="#ff007f" stroke-width="2" filter="url(#strongNeonGlow)" />
+
+          <!-- 前髪パーツ -->
+          <path d="M 102 128 L 114 96 L 128 116 L 142 94 L 160 112 L 178 94 L 192 116 L 206 96 L 218 128 C 214 82, 190 62, 160 62 C 130 62, 106 82, 102 128 Z"
+                fill="#0d1730" stroke="url(#neonDualGrad)" stroke-width="1.4" />
+
+          <!-- 眉毛 -->
+          <path d="M 118 134 Q 133 128 147 135" fill="none" stroke="#1e3a5f" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 202 134 Q 187 128 173 135" fill="none" stroke="#4a1c40" stroke-width="2.6" stroke-linecap="round" />
+
+          <!-- 閉じた目 -->
+          <g id="eyesClosedGroup">
+            <path d="M 117 148 Q 133 158 148 148" fill="none" stroke="#0b2239" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M 119 149 Q 133 157 146 149" fill="none" stroke="#00f0ff" stroke-width="1.2" opacity="0.85" />
+            <line x1="121" y1="150" x2="117" y2="154" stroke="#0b2239" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="133" y1="153" x2="133" y2="158" stroke="#0b2239" stroke-width="1.8" stroke-linecap="round" />
+
+            <path d="M 172 148 Q 187 158 203 148" fill="none" stroke="#2d102c" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M 174 149 Q 187 157 201 149" fill="none" stroke="#ff007f" stroke-width="1.2" opacity="0.85" />
+            <line x1="199" y1="150" x2="203" y2="154" stroke="#2d102c" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="187" y1="153" x2="187" y2="158" stroke="#2d102c" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+
+          <!-- 開眼状態：左目にG、右目にS -->
+          <g id="eyesOpenGroup" style="display: none;">
+            <ellipse cx="133" cy="147" rx="17" ry="11.5" fill="#041324" stroke="#00f0ff" stroke-width="2.2" filter="url(#strongNeonGlow)" />
+            <circle cx="133" cy="147" r="10.5" fill="url(#eyeGlowLeft)" opacity="0.55" />
+            <text x="133" y="152.5" text-anchor="middle" fill="#ffffff" stroke="#00f0ff" stroke-width="0.8" font-size="16" class="eye-letter" filter="url(#strongNeonGlow)">G</text>
+
+            <ellipse cx="187" cy="147" rx="17" ry="11.5" fill="#210519" stroke="#ff007f" stroke-width="2.2" filter="url(#strongNeonGlow)" />
+            <circle cx="187" cy="147" r="10.5" fill="url(#eyeGlowRight)" opacity="0.55" />
+            <text x="187" y="152.5" text-anchor="middle" fill="#ffffff" stroke="#ff007f" stroke-width="0.8" font-size="16" class="eye-letter" filter="url(#strongNeonGlow)">S</text>
+          </g>
+
+          <!-- 鼻筋 -->
+          <path d="M 160 154 L 157 176 L 162 178" fill="none" stroke="#8aa8c7" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+
+          <!-- 閉じた口 -->
+          <g id="mouthClosedGroup">
+            <path d="M 146 198 Q 160 202 174 198" fill="none" stroke="#c85a82" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 151 203 Q 160 205 169 203" fill="none" stroke="#e48aaa" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          </g>
+
+          <!-- 開いた口 -->
+          <g id="mouthOpenGroup" style="display: none;">
+            <ellipse id="mouthOrigin" cx="160" cy="200" rx="14" ry="11.5" fill="#1b0518" stroke="#ff2a9d" stroke-width="2.4" filter="url(#strongNeonGlow)" />
+            <ellipse cx="160" cy="200" rx="8.5" ry="6.5" fill="#00f0ff" opacity="0.7" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 入力フォームセクション（#inputPanel） -->
+    <section id="inputPanel" class="fade-section w-full max-w-xl mx-auto mt-2 sm:mt-3 max-h-[600px]">
+      <div class="neon-panel rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <label for="corpNameInput" class="block text-xs sm:text-sm font-bold text-cyan-300 mb-1.5 tracking-wide">
+            法人名
+          </label>
+          <input
+            id="corpNameInput"
+            type="text"
+            placeholder="例：社会福祉法人 ケアコネクト福祉会"
+            class="neon-input w-full px-4 py-3 rounded-xl text-sm sm:text-base placeholder-slate-400"
+          />
+        </div>
+
+        <div>
+          <label for="fileInput" class="block text-xs sm:text-sm font-bold text-pink-300 mb-1.5 tracking-wide">
+            評価資料を添付（PDF / PPT / PPTX / PNG / JPG / TXT / CSV 等）
+          </label>
+
+          <!-- 隠しファイル入力要素（確実にクリック・選択できるよう明示配置） -->
+          <input
+            id="fileInput"
+            type="file"
+            multiple
+            accept=".pdf,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.doc,.docx,.xls,.xlsx"
+            class="hidden"
+          />
+
+          <div
+            id="dropZone"
+            role="button"
+            tabindex="0"
+            aria-label="評価資料ファイルを選択またはドロップ"
+            class="relative border-2 border-dashed border-cyan-400/55 hover:border-pink-400 focus:border-pink-400 rounded-xl p-4 text-center cursor-pointer transition-colors bg-slate-950/65 select-none"
+          >
+            <div class="flex flex-col items-center justify-center space-y-1.5">
+              <svg class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+              </svg>
+              <p class="text-xs sm:text-sm font-semibold text-slate-200">
+                ここをクリック または ドラッグ＆ドロップで
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/25 border border-cyan-400/70 text-cyan-200 font-bold">ファイルを選択</span>
+              </p>
+              <p class="text-[11px] text-slate-400">
+                ※添付資料（ICT化・音声入力・ペーパーレス・DX等の記載）の内容に応じてAIが加点評価します
+              </p>
+            </div>
+          </div>
+
+          <div id="fileList" class="mt-2 space-y-1.5"></div>
+        </div>
+
+        <div class="pt-1">
+          <button
+            id="judgeBtn"
+            type="button"
+            class="btn-judge w-full py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-black tracking-widest text-white uppercase cursor-pointer"
+          >
+            採点する
+          </button>
+        </div>
+      </div>
+    </section>
+
+  <!-- ライオン咆哮カットインオーバーレイ（ロボット計算 → ライオン咆哮 → プレミアムユーザー降臨） -->
+  <div
+    id="lionRoarOverlay"
+    class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-slate-950 via-amber-950/90 to-black overflow-hidden select-none"
+  >
+    <!-- 放射状スピードライン＆衝撃波背景 -->
+    <div
+      class="divine-rays-rotate absolute -inset-[45%] opacity-45 pointer-events-none"
+      style="background: repeating-conic-gradient(from 0deg, rgba(251,191,36,0.5) 0deg 4deg, transparent 4deg 14deg);"
+    ></div>
+
+    <!-- 咆哮バッジ -->
+    <div class="relative z-10 mb-2">
+      <span class="px-5 py-1.5 rounded-full bg-red-950/90 border-2 border-amber-400 text-amber-200 text-xs sm:text-base font-black tracking-[0.22em] shadow-[0_0_28px_rgba(245,158,11,0.95)] animate-pulse">
+        🦁 ROAR OF THE KING // 獣王咆哮
+      </span>
+    </div>
+
+    <!-- 天を仰いでアップで吠えるライオンイラスト（添付画像構図モチーフ） -->
+    <div id="lionRoarStage" class="lion-roar-shaking relative z-10 flex items-center justify-center my-1">
+      <div class="lion-roar-zoom-anim relative flex items-center justify-center">
+        <!-- 口元から広がる音響衝撃波リング -->
+        <div class="roar-shockwave-ring absolute left-[8%] top-[24%] w-40 h-40 sm:w-56 sm:h-56 rounded-full border-4 border-amber-300/90 shadow-[0_0_32px_#f59e0b] pointer-events-none"></div>
+        <div class="roar-shockwave-ring absolute left-[8%] top-[24%] w-40 h-40 sm:w-56 sm:h-56 rounded-full border-2 border-orange-400/80 pointer-events-none" style="animation-delay: 0.4s;"></div>
+
+        <svg viewBox="0 0 420 420" class="w-80 h-80 sm:w-[440px] sm:h-[440px] drop-shadow-[0_0_40px_rgba(245,158,11,0.92)] overflow-visible" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="roarAuraGrad" cx="42%" cy="42%" r="54%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88" />
+              <stop offset="48%" stop-color="#d97706" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="maneRichGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="35%" stop-color="#92400e" />
+              <stop offset="72%" stop-color="#451a03" />
+              <stop offset="100%" stop-color="#1c0a00" />
+            </linearGradient>
+            <linearGradient id="maneHighlightGrad" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#fde68a" />
+              <stop offset="45%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+            <linearGradient id="lionFurGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fcd34d" />
+              <stop offset="50%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+            <linearGradient id="mouthCavityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a0308" />
+              <stop offset="65%" stop-color="#450a1a" />
+              <stop offset="100%" stop-color="#7f1d1d" />
+            </linearGradient>
+            <linearGradient id="fangIvoryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="60%" stop-color="#fef3c7" />
+              <stop offset="100%" stop-color="#d97706" />
+            </linearGradient>
+          </defs>
+
+          <!-- 背後オーラ -->
+          <circle cx="205" cy="205" r="195" fill="url(#roarAuraGrad)" />
+
+          <!-- 逆立つ迫力のたてがみ（背面・ボリューム層） -->
+          <path d="M 140 92 C 165 44, 225 32, 272 56 C 318 42, 362 76, 368 126 C 398 158, 396 218, 372 256 C 388 302, 362 356, 326 392 L 154 398 C 138 352, 132 302, 144 258 C 118 242, 108 216, 126 196 Z"
+                fill="url(#maneRichGrad)" stroke="#b45309" stroke-width="2" />
+
+          <!-- たてがみの黄金の毛束（エッジ＆風になびく房） -->
+          <g fill="url(#maneHighlightGrad)" opacity="0.9">
+            <path d="M 208 56 Q 248 26 286 48 Q 252 54 226 76 Z" />
+            <path d="M 272 64 Q 326 44 358 76 Q 318 76 288 94 Z" />
+            <path d="M 326 106 Q 382 98 402 136 Q 362 128 332 138 Z" />
+            <path d="M 344 166 Q 398 172 410 212 Q 368 198 338 202 Z" />
+            <path d="M 334 228 Q 386 248 392 292 Q 354 268 326 264 Z" />
+            <path d="M 152 246 Q 112 254 96 274 Q 126 268 156 264 Z" />
+            <path d="M 146 278 Q 108 292 98 314 Q 126 302 154 294 Z" />
+            <path d="M 148 312 Q 116 332 110 356 Q 134 338 158 328 Z" />
+          </g>
+
+          <!-- 斜め上を見上げるライオンの頭部・鼻梁・額 -->
+          <path d="M 78 134 C 74 114, 94 98, 122 96 L 182 88 C 218 84, 256 102, 274 134 C 288 164, 282 204, 256 226 L 194 234 L 146 206 L 84 166 C 76 156, 78 144, 78 134 Z"
+                fill="url(#lionFurGrad)" stroke="#78350f" stroke-width="2.2" />
+
+          <!-- 鼻先の黒いノーズ＆鼻筋の力強いシワ -->
+          <path d="M 76 128 C 72 116, 84 106, 98 110 L 92 132 Z" fill="#1c1917" stroke="#000000" stroke-width="1.5" />
+          <path d="M 118 106 Q 136 114 152 104" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+          <path d="M 130 116 Q 148 124 164 114" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 144 126 Q 160 132 174 124" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- 咆哮で力強く細めた目＆眉間の盛り上がり -->
+          <path d="M 162 122 Q 186 112 208 122" fill="none" stroke="#451a03" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 168 127 Q 186 133 204 126" fill="none" stroke="#090d16" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="186" cy="128" r="2.2" fill="#fde047" />
+
+          <!-- 丸みのあるライオンの耳 -->
+          <path d="M 252 118 C 272 104, 298 116, 294 140 C 290 158, 268 164, 252 154 Z"
+                fill="#b45309" stroke="#451a03" stroke-width="2.2" />
+          <path d="M 262 126 C 274 118, 286 126, 284 138 C 282 148, 270 150, 260 144 Z" fill="#291204" />
+
+          <!-- 大きく開いた口腔内部（喉奥） -->
+          <path d="M 86 154 L 166 158 L 188 192 L 154 234 L 92 222 C 82 198, 82 174, 86 154 Z"
+                fill="url(#mouthCavityGrad)" />
+
+          <!-- 上顎のマズル（ヒゲ穴ドット＆上唇） -->
+          <path d="M 78 142 C 96 144, 134 148, 166 158 L 158 170 C 126 164, 96 162, 80 158 Z"
+                fill="#eab308" stroke="#451a03" stroke-width="2" />
+          <!-- ヒゲの毛穴ドット -->
+          <g fill="#451a03">
+            <circle cx="96" cy="146" r="2" />
+            <circle cx="108" cy="148" r="2" />
+            <circle cx="120" cy="150" r="2" />
+            <circle cx="102" cy="153" r="2" />
+            <circle cx="114" cy="155" r="2" />
+            <circle cx="126" cy="157" r="2" />
+          </g>
+
+          <!-- 上顎の巨大な犬歯＆前歯 -->
+          <polygon points="94,158 106,160 97,194" fill="url(#fangIvoryGrad)" stroke="#78350f" stroke-width="1.4" />
+          <polygon points="122,163 133,165 125,193" fill="url(#fangIvoryGrad)" stroke="#78350f" stroke-width="1.4" />
+          <polygon points="84,158 92,159 88,169" fill="#fef9c3" />
+
+          <!-- 可動する下顎・舌・下犬歯・顎ヒゲ -->
+          <g class="lion-jaw-anim">
+            <!-- 躍動するピンクの舌 -->
+            <path d="M 102 204 Q 134 194 162 208 Q 144 226 104 220 Z"
+                  fill="#f43f5e" stroke="#881337" stroke-width="1.6" />
+            <path d="M 110 208 Q 132 203 150 211" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round" />
+
+            <!-- 下顎の鋭い犬歯 -->
+            <polygon points="92,216 103,217 95,184" fill="url(#fangIvoryGrad)" stroke="#78350f" stroke-width="1.4" />
+            <polygon points="116,220 126,221 119,192" fill="url(#fangIvoryGrad)" stroke="#78350f" stroke-width="1.4" />
+
+            <!-- 下唇＆力強い下顎の毛並み -->
+            <path d="M 82 216 C 102 222, 138 226, 174 218 L 164 244 C 134 252, 96 248, 82 232 Z"
+                  fill="#b45309" stroke="#291204" stroke-width="2.2" />
+            <path d="M 82 216 C 102 222, 134 224, 158 220" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- 咆哮とともに飛び散る唾液・霧状の飛沫パーティクル -->
+          <g fill="#fef9c3" opacity="0.9">
+            <line x1="97" y1="194" x2="96" y2="216" stroke="#ffffff" stroke-width="1.5" opacity="0.8" />
+            <line x1="125" y1="193" x2="124" y2="214" stroke="#ffffff" stroke-width="1.3" opacity="0.75" />
+            <circle cx="62" cy="166" r="3" />
+            <circle cx="48" cy="182" r="2.4" />
+            <circle cx="66" cy="198" r="3.4" />
+            <circle cx="42" cy="154" r="2" />
+            <circle cx="72" cy="236" r="2.6" />
+            <circle cx="108" cy="264" r="2.2" />
+            <circle cx="122" cy="282" r="1.8" />
+            <circle cx="94" cy="276" r="2" />
+            <circle cx="136" cy="296" r="2.4" />
+          </g>
+
+          <!-- 咆哮の音響衝撃波アーク（口の前方へ放射） -->
+          <path d="M 64 114 Q 32 172 64 232" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+          <path d="M 42 96 Q 2 172 42 248" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+          <path d="M 20 80 Q -24 172 20 264" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 下部咆哮テロップ -->
+    <div class="relative z-10 mt-1">
+      <p style="font-family: 'Orbitron', 'Noto Sans JP', sans-serif;" class="text-xl sm:text-3xl font-black tracking-[0.2em] text-amber-300 drop-shadow-[0_0_16px_rgba(245,158,11,0.95)]">
+        GAOOOOOO!!
+      </p>
+    </div>
+  </div>
+
+  <!-- 判定結果セクション -->
+    <section id="resultSection" class="hidden w-full max-w-2xl mx-auto mt-2 mb-6">
+      <div class="neon-panel rounded-3xl p-5 sm:p-7 text-center relative overflow-hidden">
+        <div id="resultPremiumTag" class="hidden mb-1.5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-gradient-to-r from-amber-500/30 via-yellow-400/30 to-amber-500/30 border border-amber-300 text-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.55)]">
+            🦁 ★ PREMIUM USER 特別認定法人 ★
+          </span>
+        </div>
+
+        <p id="resultCorpLabel" class="text-xs sm:text-sm font-bold text-cyan-300 tracking-wider mb-1">
+          ゲスト法人 様 精密判定結果
+        </p>
+
+        <div class="my-2">
+          <div id="resultScoreText" class="neon-gs-logo text-6xl sm:text-7xl md:text-8xl">
+            GS21
+          </div>
+          <div id="resultRankBadge" class="inline-block mt-2 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500/25 to-pink-500/25 border border-pink-400/60 text-pink-200 shadow-[0_0_15px_rgba(255,0,127,0.35)]">
+            Sランク：高水準ICT・スマート介護推進法人
+          </div>
+        </div>
+
+        <!-- 6項目・10段階 スパイダーチャート -->
+        <div class="mt-4 pt-3 border-t border-cyan-500/25">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-2 px-1">
+            <h2 class="text-sm sm:text-base font-black text-white tracking-wider flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#00f0ff]"></span>
+              6項目精密レーダーチャート（10段階評価）
+            </h2>
+          </div>
+
+          <div class="relative w-full max-w-[440px] mx-auto aspect-square my-1">
+            <canvas id="radarCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div id="metricsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 text-left"></div>
+        </div>
+
+        <!-- 加点結果（「もう一度判定する」ボタンのすぐ上） -->
+        <div id="fileAnalysisNote" class="text-xs sm:text-sm text-cyan-100 bg-slate-950/85 border border-pink-500/45 shadow-[0_0_14px_rgba(255,0,127,0.25)] rounded-xl px-4 py-3 mt-5 text-left">
+          【添付ファイル解析加点: +0pt】基本スキャン完了：標準ポテンシャル値から精密算出しました。
+        </div>
+
+        <!-- もう一度判定するボタン -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-6 py-2.5 rounded-xl text-sm font-bold text-cyan-200 border border-cyan-400/60 bg-slate-900/80 hover:bg-cyan-950/70 hover:border-pink-400 transition-all cursor-pointer shadow-[0_0_14px_rgba(0,240,255,0.25)]"
+          >
+            もう一度判定する
+          </button>
+          <button
+            id="resultOpenRankingBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold text-pink-200 border border-pink-400/60 bg-slate-900/80 hover:bg-pink-950/60 hover:border-cyan-400 transition-all cursor-pointer shadow-[0_0_14px_rgba(255,0,127,0.25)]"
+          >
+            👑 ランキングを確認
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッタークレジット -->
+  <footer class="w-full py-3 text-center z-30 relative">
+    <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-widest text-white/85 drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">
+      <button
+        id="footerGs21SettingsBtn"
+        type="button"
+        title="クリックして設定モードを開く"
+        style="font-family: 'Orbitron', sans-serif;"
+        class="px-2 py-0.5 rounded-md cursor-pointer hover:text-amber-300 hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+      >
+        GS21
+      </button>
+      <span class="text-cyan-400 pointer-events-none">|</span>
+      <span class="pointer-events-none">CARE CONNECT JAPAN</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 定数・アプリケーション状態
+      // =========================================================================
+      const METRIC_LABELS = [
+        '音声入力',
+        'ケアコネ',
+        'ケアモニ',
+        'カスタマイズ',
+        'ペーパーレス',
+        'コスト'
+      ];
+
+      const EVAL_KEYWORDS = [
+        '音声入力', '音声', 'voice',
+        'ケアコネ', 'careconnect', 'carekarte', 'ケアカルテ',
+        'ケアモニ', '見守り', 'センサー',
+        'カスタマイズ', '柔軟', '連携',
+        'ペーパーレス', '電子化', 'タブレット', 'ipad', 'nax',
+        'コスト', '削減', '効率化', 'dx', 'ict', 'ai', '介護'
+      ];
+
+      const STORAGE_KEY = 'gs_ai_judge_ranking_v1';
+      const PREMIUM_STORAGE_KEY = 'gs_ai_premium_users_v1';
+
+      const SAMPLE_PREMIUM_SEED = [
+        'スマイル',
+        'さわら福祉会',
+        '牧羊会',
+        '信愛会',
+        '雪舟福祉会',
+        '和福祉会',
+        'ことぶき会',
+        '藤田長生会',
+        '八生会',
+        'おおさわの福祉会',
+        '武田病院グループ',
+        'ひだまり',
+        '小俣組',
+        '容風会',
+        'コスモスケア',
+        'ハイサポート',
+        '広寿会',
+        'スマイリング・パーク',
+        'スマイリングパーク'
+      ];
+
+      const SAMPLE_RANKING_SEED = [
+        {
+          corpName: '社会福祉法人 ネクストケア福祉会',
+          docTitle: '2026年度_全施設DX推進および音声入力導入計画.pdf',
+          items: [
+            { label: '音声入力', score10: 10 },
+            { label: 'ケアコネ', score10: 9 },
+            { label: 'ケアモニ', score10: 9 },
+            { label: 'カスタマイズ', score10: 8 },
+            { label: 'ペーパーレス', score10: 10 },
+            { label: 'コスト', score10: 9 }
+          ],
+          totalScore: 29,
+          isPremium: false,
+          timestamp: Date.now() - 86400000 * 3
+        },
+        {
+          corpName: '医療法人社団 未来メディカルグループ',
+          docTitle: 'スマート介護ICT基盤構築プレゼン資料.pptx',
+          items: [
+            { label: '音声入力', score10: 9 },
+            { label: 'ケアコネ', score10: 8 },
+            { label: 'ケアモニ', score10: 9 },
+            { label: 'カスタマイズ', score10: 8 },
+            { label: 'ペーパーレス', score10: 8 },
+            { label: 'コスト', score10: 7 }
+          ],
+          totalScore: 25,
+          isPremium: false,
+          timestamp: Date.now() - 86400000 * 2
+        },
+        {
+          corpName: '株式会社 グランドサポート介護',
+          docTitle: 'ペーパーレス化支援NAX効果測定レポート.pdf',
+          items: [
+            { label: '音声入力', score10: 8 },
+            { label: 'ケアコネ', score10: 8 },
+            { label: 'ケアモニ', score10: 7 },
+            { label: 'カスタマイズ', score10: 7 },
+            { label: 'ペーパーレス', score10: 9 },
+            { label: 'コスト', score10: 8 }
+          ],
+          totalScore: 22,
+          isPremium: false,
+          timestamp: Date.now() - 86400000
+        }
+      ];
+
+      const state = {
+        isJudging: false,
+        isMuted: false,
+        overheatActive: false,
+        attachedFiles: [],
+        fileBonusPoints: 0,
+        matchedKeywords: [],
+        lastMetrics: null,
+        rankingList: [],
+        premiumUsers: []
+      };
+
+      // =========================================================================
+      // DOM要素の取得
+      // =========================================================================
+      const fxCanvas = document.getElementById('fxCanvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      const lightningScreenFlash = document.getElementById('lightningScreenFlash');
+
+      const openRankingBtn = document.getElementById('openRankingBtn');
+      const resultOpenRankingBtn = document.getElementById('resultOpenRankingBtn');
+      const rankingCountBadge = document.getElementById('rankingCountBadge');
+      const rankingModal = document.getElementById('rankingModal');
+      const closeRankingBtn = document.getElementById('closeRankingBtn');
+      const rankingListContainer = document.getElementById('rankingListContainer');
+
+      // 左下履歴リセット＆確認モーダル＆トースト
+      const openClearConfirmBtn = document.getElementById('openClearConfirmBtn');
+      const clearConfirmModal = document.getElementById('clearConfirmModal');
+      const cancelClearBtn = document.getElementById('cancelClearBtn');
+      const confirmClearBtn = document.getElementById('confirmClearBtn');
+      const toastBanner = document.getElementById('toastBanner');
+
+      // 設定モード（プレミアムユーザー管理）
+      const titleClickArea = document.getElementById('titleClickArea');
+      const gsLogoSettingsBtn = document.getElementById('gsLogoSettingsBtn');
+      const footerGs21SettingsBtn = document.getElementById('footerGs21SettingsBtn');
+      const settingsModal = document.getElementById('settingsModal');
+      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      const doneSettingsBtn = document.getElementById('doneSettingsBtn');
+      const premiumUserInput = document.getElementById('premiumUserInput');
+      const addPremiumUserBtn = document.getElementById('addPremiumUserBtn');
+      const premiumUserListContainer = document.getElementById('premiumUserListContainer');
+      const premiumCountLabel = document.getElementById('premiumCountLabel');
+
+      // プレミアムユーザー降臨オーバーレイ
+      const lionRoarOverlay = document.getElementById('lionRoarOverlay');
+      const premiumAdventOverlay = document.getElementById('premiumAdventOverlay');
+      const premiumMagmaCanvas = document.getElementById('premiumMagmaCanvas');
+      const magmaCtx = premiumMagmaCanvas ? premiumMagmaCanvas.getContext('2d') : null;
+      const premiumDivineBg = document.getElementById('premiumDivineBg');
+      const premiumHeroStage = document.getElementById('premiumHeroStage');
+      const premiumTypewriterText = document.getElementById('premiumTypewriterText');
+      const resultPremiumTag = document.getElementById('resultPremiumTag');
+
+      const muteToggleBtn = document.getElementById('muteToggleBtn');
+      const soundToggleText = document.getElementById('soundToggleText');
+
+      const topServiceBar = document.getElementById('topServiceBar');
+      const titleSection = document.getElementById('titleSection');
+      const inputPanel = document.getElementById('inputPanel');
+      const resultSection = document.getElementById('resultSection');
+
+      const analyzingBadge = document.getElementById('analyzingBadge');
+      const cyborgWrapper = document.getElementById('cyborgWrapper');
+      const scanBeam = document.getElementById('scanBeam');
+      const eyesClosedGroup = document.getElementById('eyesClosedGroup');
+      const eyesOpenGroup = document.getElementById('eyesOpenGroup');
+      const mouthClosedGroup = document.getElementById('mouthClosedGroup');
+      const mouthOpenGroup = document.getElementById('mouthOpenGroup');
+
+      const corpNameInput = document.getElementById('corpNameInput');
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const fileList = document.getElementById('fileList');
+      const judgeBtn = document.getElementById('judgeBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // =========================================================================
+      // エフェクト用Canvas＆アニメーション状態変数
+      // =========================================================================
+      let confettiParticles = [];
+      let laserBeams = [];
+      let laserSpeedStreaks = [];
+      let shockwaveRings = [];
+      let laserSparks = [];
+      let lightningBolts = [];
+      let smokeParticles = [];
+      let beamCoreFlash = 0;
+      let fxAnimId = null;
+      let smokeSpawnerTimer = null;
+      let beamBurstTimer = null;
+
+      function resizeFxCanvas() {
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+        if (premiumMagmaCanvas) {
+          premiumMagmaCanvas.width = window.innerWidth;
+          premiumMagmaCanvas.height = window.innerHeight;
+        }
+      }
+      resizeFxCanvas();
+      window.addEventListener('resize', () => {
+        resizeFxCanvas();
+        if (!resultSection.classList.contains('hidden') && state.lastMetrics) {
+          drawSpiderChart(state.lastMetrics);
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatFileSize(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      // =========================================================================
+      // ファイル添付処理（クリック選択＆ドラッグ＆ドロップ）
+      // =========================================================================
+      function renderFileList() {
+        fileList.innerHTML = '';
+        state.attachedFiles.forEach((file, index) => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900/90 border border-cyan-500/40 text-xs text-slate-200';
+          item.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold text-[10px] shrink-0">FILE</span>
+              <span class="truncate font-semibold text-white">${escapeHtml(file.name)}</span>
+              <span class="text-slate-400 shrink-0">(${formatFileSize(file.size)})</span>
+            </div>
+            <button type="button" data-fidx="${index}" class="remove-file-btn text-pink-300 hover:text-white font-bold px-2 py-0.5 rounded hover:bg-pink-500/25 transition-colors shrink-0 cursor-pointer">
+              削除
+            </button>
+          `;
+          fileList.appendChild(item);
+        });
+
+        fileList.querySelectorAll('.remove-file-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.getAttribute('data-fidx'));
+            state.attachedFiles.splice(idx, 1);
+            renderFileList();
+          });
+        });
+      }
+
+      function addFiles(fileListObj) {
+        if (!fileListObj || fileListObj.length === 0) return;
+        Array.from(fileListObj).forEach((file) => {
+          const dup = state.attachedFiles.some((f) => f.name === file.name && f.size === file.size);
+          if (!dup) {
+            state.attachedFiles.push(file);
+          }
+        });
+        renderFileList();
+        showToast(`📄 ${fileListObj.length}件の資料を添付しました`);
+      }
+
+      dropZone.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        addFiles(e.target.files);
+        fileInput.value = '';
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-pink-400', 'bg-cyan-950/35');
+      });
+
+      dropZone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-pink-400', 'bg-cyan-950/35');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-pink-400', 'bg-cyan-950/35');
+        if (e.dataTransfer && e.dataTransfer.files) {
+          addFiles(e.dataTransfer.files);
+        }
+      });
+
+      async function analyzeAttachedFiles() {
+        state.fileBonusPoints = 0;
+        state.matchedKeywords = [];
+        if (state.attachedFiles.length === 0) return;
+
+        let combinedText = '';
+        for (const file of state.attachedFiles) {
+          combinedText += ' ' + file.name;
+          try {
+            if (file.size < 3 * 1024 * 1024) {
+              const rawText = await file.text();
+              combinedText += ' ' + rawText.slice(0, 25000);
+            }
+          } catch (_) {}
+        }
+
+        const normalized = combinedText.toLowerCase();
+        const found = new Set();
+        for (const kw of EVAL_KEYWORDS) {
+          if (normalized.includes(kw.toLowerCase())) {
+            found.add(kw);
+          }
+        }
+
+        state.matchedKeywords = Array.from(found).slice(0, 6);
+        const fileCountBonus = Math.min(4, state.attachedFiles.length * 2);
+        const keywordBonus = Math.min(6, state.matchedKeywords.length);
+        state.fileBonusPoints = Math.min(9, Math.max(2, fileCountBonus + keywordBonus));
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 3000);
+      }
+
+      // =========================================================================
+      // プレミアムユーザーリスト管理 & 部分一致判定
+      // =========================================================================
+      function normalizeMatchText(str) {
+        return String(str || '')
+          .normalize('NFKC')
+          .toLowerCase()
+          .replace(/\s+/g, '');
+      }
+
+      function loadPremiumUsersFromStorage() {
+        try {
+          const raw = localStorage.getItem(PREMIUM_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              const merged = [...parsed];
+              SAMPLE_PREMIUM_SEED.forEach((seed) => {
+                const exists = merged.some(
+                  (u) => normalizeMatchText(u) === normalizeMatchText(seed)
+                );
+                if (!exists) {
+                  merged.push(seed);
+                }
+              });
+              state.premiumUsers = merged;
+              persistPremiumUsers();
+              return;
+            }
+          }
+        } catch (_) {}
+        state.premiumUsers = [...SAMPLE_PREMIUM_SEED];
+        persistPremiumUsers();
+      }
+
+      function persistPremiumUsers() {
+        try {
+          localStorage.setItem(PREMIUM_STORAGE_KEY, JSON.stringify(state.premiumUsers));
+        } catch (_) {}
+      }
+
+      function findMatchedPremiumUser(corpName) {
+        const normalizedCorp = normalizeMatchText(corpName);
+        if (!normalizedCorp) return null;
+        for (const entry of state.premiumUsers) {
+          const normalizedEntry = normalizeMatchText(entry);
+          if (normalizedEntry && normalizedCorp.includes(normalizedEntry)) {
+            return entry;
+          }
+        }
+        return null;
+      }
+
+      function renderPremiumUserList() {
+        premiumCountLabel.textContent = `${state.premiumUsers.length} 件`;
+        premiumUserListContainer.innerHTML = '';
+
+        if (state.premiumUsers.length === 0) {
+          premiumUserListContainer.innerHTML = `
+            <div class="text-center py-6 text-slate-400 text-xs sm:text-sm bg-slate-950/60 rounded-xl border border-slate-800">
+              登録されているプレミアムユーザーはありません。上の入力欄から追加してください。
+            </div>
+          `;
+          return;
+        }
+
+        state.premiumUsers.forEach((name, index) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-amber-400/40 text-xs sm:text-sm';
+          row.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-amber-200 font-black text-[10px] shrink-0">PREMIUM</span>
+              <span class="truncate text-white font-bold">${escapeHtml(name)}</span>
+            </div>
+            <button
+              type="button"
+              data-pidx="${index}"
+              class="remove-premium-btn px-2.5 py-1 rounded-lg text-xs font-bold text-pink-300 border border-pink-500/40 hover:bg-pink-500/25 hover:text-white transition-colors shrink-0 cursor-pointer"
+            >
+              削除
+            </button>
+          `;
+          premiumUserListContainer.appendChild(row);
+        });
+
+        premiumUserListContainer.querySelectorAll('.remove-premium-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-pidx'));
+            const removed = state.premiumUsers.splice(idx, 1)[0];
+            persistPremiumUsers();
+            renderPremiumUserList();
+            showToast(`「${removed}」をプレミアムリストから削除しました`);
+          });
+        });
+      }
+
+      function handleAddPremiumUser() {
+        const val = premiumUserInput.value.trim();
+        if (!val) {
+          showToast('法人名またはキーワードを入力してください');
+          return;
+        }
+        const exists = state.premiumUsers.some(
+          (u) => normalizeMatchText(u) === normalizeMatchText(val)
+        );
+        if (exists) {
+          showToast('すでにプレミアムユーザーリストに登録されています');
+          return;
+        }
+        state.premiumUsers.push(val);
+        persistPremiumUsers();
+        premiumUserInput.value = '';
+        renderPremiumUserList();
+        showToast(`🦁「${val}」をプレミアムリストに追加しました`);
+      }
+
+      function openSettingsModal(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (state.isJudging) return;
+        renderPremiumUserList();
+        settingsModal.classList.remove('hidden');
+        setTimeout(() => premiumUserInput.focus(), 60);
+      }
+
+      if (titleClickArea) {
+        titleClickArea.addEventListener('click', openSettingsModal);
+        titleClickArea.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            openSettingsModal(e);
+          }
+        });
+      }
+
+      if (gsLogoSettingsBtn) {
+        gsLogoSettingsBtn.addEventListener('click', openSettingsModal);
+      }
+
+      if (footerGs21SettingsBtn) {
+        footerGs21SettingsBtn.addEventListener('click', openSettingsModal);
+      }
+
+      closeSettingsBtn.addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+      });
+
+      doneSettingsBtn.addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+      });
+
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) {
+          settingsModal.classList.add('hidden');
+        }
+      });
+
+      addPremiumUserBtn.addEventListener('click', handleAddPremiumUser);
+      premiumUserInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddPremiumUser();
+        }
+      });
+
+      loadPremiumUsersFromStorage();
+
+      // =========================================================================
+      // ランキング管理（localStorage永続化 & TOP10描画・11位以下非表示）
+      // =========================================================================
+      function loadRankingFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.rankingList = parsed;
+              updateRankingBadge();
+              return;
+            }
+          }
+        } catch (_) {}
+        state.rankingList = [...SAMPLE_RANKING_SEED];
+        persistRanking();
+        updateRankingBadge();
+      }
+
+      function persistRanking() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rankingList));
+        } catch (_) {}
+      }
+
+      function updateRankingBadge() {
+        const displayCount = Math.min(10, state.rankingList.length);
+        rankingCountBadge.textContent = String(displayCount);
+      }
+
+      function saveRankingRecord(record) {
+        state.rankingList.push(record);
+        state.rankingList.sort((a, b) => {
+          if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+          return (b.timestamp || 0) - (a.timestamp || 0);
+        });
+        persistRanking();
+        updateRankingBadge();
+      }
+
+      function renderRankingModal() {
+        // 上位10件のみ抽出（11位以下は表示しない）
+        const top10 = [...state.rankingList]
+          .sort((a, b) => {
+            if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+            return (b.timestamp || 0) - (a.timestamp || 0);
+          })
+          .slice(0, 10);
+
+        rankingListContainer.innerHTML = '';
+
+        if (top10.length === 0) {
+          rankingListContainer.innerHTML = `
+            <div class="text-center py-10 text-slate-400 text-sm">
+              まだ判定データがありません。「採点する」を実行するとTOP10ランキングに自動登録されます。
+            </div>
+          `;
+          return;
+        }
+
+        top10.forEach((entry, idx) => {
+          const rank = idx + 1;
+          let rankBadgeHtml = '';
+          let cardBorderClass = 'border-cyan-500/35 bg-slate-950/80';
+
+          if (rank === 1) {
+            rankBadgeHtml = `
+              <div class="flex flex-col items-center justify-center w-12 shrink-0">
+                <span class="text-2xl sm:text-3xl crown-gold leading-none">👑</span>
+                <span class="text-[11px] font-black text-amber-300 mt-0.5">1位</span>
+              </div>
+            `;
+            cardBorderClass = 'border-amber-400/75 bg-gradient-to-r from-amber-950/35 via-slate-950/85 to-pink-950/30 shadow-[0_0_16px_rgba(251,191,36,0.25)]';
+          } else if (rank === 2) {
+            rankBadgeHtml = `
+              <div class="flex flex-col items-center justify-center w-12 shrink-0">
+                <span class="text-2xl sm:text-3xl crown-silver leading-none">👑</span>
+                <span class="text-[11px] font-black text-slate-200 mt-0.5">2位</span>
+              </div>
+            `;
+            cardBorderClass = 'border-slate-300/65 bg-gradient-to-r from-slate-800/40 via-slate-950/85 to-cyan-950/30';
+          } else if (rank === 3) {
+            rankBadgeHtml = `
+              <div class="flex flex-col items-center justify-center w-12 shrink-0">
+                <span class="text-2xl sm:text-3xl crown-bronze leading-none">👑</span>
+                <span class="text-[11px] font-black text-orange-300 mt-0.5">3位</span>
+              </div>
+            `;
+            cardBorderClass = 'border-orange-400/65 bg-gradient-to-r from-orange-950/35 via-slate-950/85 to-pink-950/25';
+          } else {
+            rankBadgeHtml = `
+              <div class="flex flex-col items-center justify-center w-12 shrink-0">
+                <span class="text-xl sm:text-2xl leading-none">🏅</span>
+                <span class="text-[11px] font-extrabold text-cyan-300 mt-0.5">${rank}位</span>
+              </div>
+            `;
+          }
+
+          const premiumPill = entry.isPremium
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 border border-amber-300/70 text-amber-200 shrink-0">🦁 PREMIUM</span>`
+            : '';
+
+          const metricsPillsHtml = (entry.items || [])
+            .map(
+              (m) => `
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/95 border border-cyan-500/30 text-[11px] text-slate-200">
+                <span class="text-cyan-300 font-semibold">${escapeHtml(m.label)}:</span>
+                <strong class="text-white font-black">${m.score10}</strong>
+              </span>
+            `
+            )
+            .join('');
+
+          const row = document.createElement('div');
+          row.className = `rounded-2xl p-3 sm:p-4 border ${cardBorderClass} flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+          row.innerHTML = `
+            <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+              ${rankBadgeHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm sm:text-base font-black text-white truncate">${escapeHtml(entry.corpName)}</span>
+                  ${premiumPill}
+                </div>
+                <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5">
+                  📄 ${escapeHtml(entry.docTitle || '資料添付なし')}
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${metricsPillsHtml}
+                </div>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 border-slate-800 pt-2 sm:pt-0 shrink-0">
+              <span class="text-[10px] font-bold text-cyan-300 tracking-wider">TOTAL SCORE</span>
+              <span class="neon-gs-score-sm text-2xl sm:text-3xl">GS${entry.totalScore}</span>
+            </div>
+          `;
+          rankingListContainer.appendChild(row);
+        });
+      }
+
+      // ランキングモーダル開閉＆左下履歴リセットイベント
+      openRankingBtn.addEventListener('click', () => {
+        renderRankingModal();
+        rankingModal.classList.remove('hidden');
+      });
+
+      if (resultOpenRankingBtn) {
+        resultOpenRankingBtn.addEventListener('click', () => {
+          renderRankingModal();
+          rankingModal.classList.remove('hidden');
+        });
+      }
+
+      closeRankingBtn.addEventListener('click', () => {
+        rankingModal.classList.add('hidden');
+      });
+
+      rankingModal.addEventListener('click', (e) => {
+        if (e.target === rankingModal) {
+          rankingModal.classList.add('hidden');
+        }
+      });
+
+      openClearConfirmBtn.addEventListener('click', () => {
+        clearConfirmModal.classList.remove('hidden');
+      });
+
+      cancelClearBtn.addEventListener('click', () => {
+        clearConfirmModal.classList.add('hidden');
+      });
+
+      confirmClearBtn.addEventListener('click', () => {
+        state.rankingList = [];
+        persistRanking();
+        updateRankingBadge();
+        renderRankingModal();
+        clearConfirmModal.classList.add('hidden');
+        showToast('🗑️ 判定履歴・ランキングデータをすべて消去しました');
+      });
+
+      clearConfirmModal.addEventListener('click', (e) => {
+        if (e.target === clearConfirmModal) {
+          clearConfirmModal.classList.add('hidden');
+        }
+      });
+
+      loadRankingFromStorage();
+
+      // =========================================================================
+      // Web Audio API サウンドエンジン（サイバー破壊音・マグマ噴火地鳴り・レールガン）
+      // =========================================================================
+      class CyberSoundFX {
+        constructor() {
+          this.ctx = null;
+          this.scanTimer = null;
+          this.activeNodes = [];
+        }
+
+        ensureCtx() {
+          if (state.isMuted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+
+        createNoiseBuffer(durationSec) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return null;
+          const length = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+          const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          return buffer;
+        }
+
+        createDistortionCurve(amount = 140) {
+          const nSamples = 44100;
+          const curve = new Float32Array(nSamples);
+          const deg = Math.PI / 180;
+          for (let i = 0; i < nSamples; i++) {
+            const x = (i * 2) / nSamples - 1;
+            curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+          }
+          return curve;
+        }
+
+        playStartCharge() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(55, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.45);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        }
+
+        startScanningLoop() {
+          this.stopScanningLoop();
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+
+          this.scanTimer = setInterval(() => {
+            if (state.isMuted) return;
+            const c = this.ensureCtx();
+            if (!c) return;
+            const t = c.currentTime;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(140 + Math.random() * 380, t);
+            gain.gain.setValueAtTime(0.06, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t);
+            osc.stop(t + 0.07);
+          }, 85);
+        }
+
+        stopScanningLoop() {
+          if (this.scanTimer) {
+            clearInterval(this.scanTimer);
+            this.scanTimer = null;
+          }
+        }
+
+        playEyeOpenLaser() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          const sub = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          sub.type = 'sawtooth';
+          sub.frequency.setValueAtTime(190, now);
+          sub.frequency.exponentialRampToValueAtTime(34, now + 0.55);
+          subGain.gain.setValueAtTime(0.32, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          sub.connect(subGain);
+          subGain.connect(ctx.destination);
+          sub.start(now);
+          sub.stop(now + 0.6);
+
+          const slash = ctx.createOscillator();
+          const slashGain = ctx.createGain();
+          slash.type = 'triangle';
+          slash.frequency.setValueAtTime(1250, now);
+          slash.frequency.exponentialRampToValueAtTime(210, now + 0.35);
+          slashGain.gain.setValueAtTime(0.24, now);
+          slashGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          slash.connect(slashGain);
+          slashGain.connect(ctx.destination);
+          slash.start(now);
+          slash.stop(now + 0.38);
+        }
+
+        // GS20以下：重厚サイバー破壊インパクト音
+        playConfettiCrash() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // サブベースドロップ
+          const sub = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(165, now);
+          sub.frequency.exponentialRampToValueAtTime(26, now + 0.85);
+          subGain.gain.setValueAtTime(0.45, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          sub.connect(subGain);
+          subGain.connect(ctx.destination);
+          sub.start(now);
+          sub.stop(now + 0.92);
+
+          // ディストーション金属粉砕ノイズ
+          const noiseBuf = this.createNoiseBuffer(0.75);
+          if (noiseBuf) {
+            const noise = ctx.createBufferSource();
+            noise.buffer = noiseBuf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(520, now);
+            filter.frequency.exponentialRampToValueAtTime(110, now + 0.7);
+            const shaper = ctx.createWaveShaper();
+            shaper.curve = this.createDistortionCurve(180);
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.32, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+            noise.connect(filter);
+            filter.connect(shaper);
+            shaper.connect(nGain);
+            nGain.connect(ctx.destination);
+            noise.start(now);
+          }
+        }
+
+        // ライオンの迫力ある重低音咆哮サウンド（野獣の唸り＋共鳴フォルマント）
+        playLionRoar() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const dur = 1.85;
+
+          // 1. 声帯の低い唸り（Sawtooth + Triangle のうねり）
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          osc1.type = 'sawtooth';
+          osc2.type = 'sawtooth';
+
+          // 咆哮のピッチエンベロープ（低く唸り上がり、轟きながら下がる）
+          osc1.frequency.setValueAtTime(78, now);
+          osc1.frequency.linearRampToValueAtTime(132, now + 0.32);
+          osc1.frequency.linearRampToValueAtTime(118, now + 0.85);
+          osc1.frequency.exponentialRampToValueAtTime(48, now + dur);
+
+          osc2.frequency.setValueAtTime(81.5, now);
+          osc2.frequency.linearRampToValueAtTime(137, now + 0.32);
+          osc2.frequency.linearRampToValueAtTime(114, now + 0.85);
+          osc2.frequency.exponentialRampToValueAtTime(45, now + dur);
+
+          // 喉の震え（グロウルLFO）
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(34, now);
+          lfo.frequency.linearRampToValueAtTime(22, now + dur);
+          lfoGain.gain.setValueAtTime(16, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc1.frequency);
+          lfoGain.connect(osc2.frequency);
+
+          // 口腔共鳴フォルマントフィルタ（280Hz & 640Hz）
+          const formant1 = ctx.createBiquadFilter();
+          formant1.type = 'bandpass';
+          formant1.frequency.setValueAtTime(260, now);
+          formant1.frequency.linearRampToValueAtTime(360, now + 0.4);
+          formant1.frequency.exponentialRampToValueAtTime(170, now + dur);
+          formant1.Q.value = 2.4;
+
+          const formant2 = ctx.createBiquadFilter();
+          formant2.type = 'bandpass';
+          formant2.frequency.setValueAtTime(580, now);
+          formant2.frequency.linearRampToValueAtTime(740, now + 0.38);
+          formant2.frequency.exponentialRampToValueAtTime(340, now + dur);
+          formant2.Q.value = 3.0;
+
+          const shaper = ctx.createWaveShaper();
+          shaper.curve = this.createDistortionCurve(130);
+
+          const roarGain = ctx.createGain();
+          roarGain.gain.setValueAtTime(0.01, now);
+          roarGain.gain.linearRampToValueAtTime(0.55, now + 0.25);
+          roarGain.gain.setValueAtTime(0.52, now + 0.9);
+          roarGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          osc1.connect(formant1);
+          osc2.connect(formant1);
+          osc1.connect(formant2);
+          osc2.connect(formant2);
+          formant1.connect(shaper);
+          formant2.connect(shaper);
+          shaper.connect(roarGain);
+          roarGain.connect(ctx.destination);
+
+          // 2. 息の噴出ノイズ（野獣のブレス音）
+          const breathBuf = this.createNoiseBuffer(dur);
+          if (breathBuf) {
+            const noise = ctx.createBufferSource();
+            noise.buffer = breathBuf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(420, now);
+            bp.frequency.linearRampToValueAtTime(680, now + 0.35);
+            bp.frequency.exponentialRampToValueAtTime(240, now + dur);
+            bp.Q.value = 1.6;
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.01, now);
+            nGain.gain.linearRampToValueAtTime(0.32, now + 0.28);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            noise.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(ctx.destination);
+            noise.start(now);
+          }
+
+          osc1.start(now);
+          osc2.start(now);
+          lfo.start(now);
+          osc1.stop(now + dur + 0.05);
+          osc2.stop(now + dur + 0.05);
+          lfo.stop(now + dur + 0.05);
+        }
+
+        // プレミアムユーザー：大地のマグマ大噴火「ゴゴゴゴ…」地鳴り＆爆発音
+        playDivineThunderAndChime() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // 超低音「ゴゴゴゴ…」地鳴りオシレーター
+          const rumble1 = ctx.createOscillator();
+          const rumble2 = ctx.createOscillator();
+          const rumbleGain = ctx.createGain();
+          rumble1.type = 'sawtooth';
+          rumble2.type = 'triangle';
+          rumble1.frequency.setValueAtTime(34, now);
+          rumble1.frequency.linearRampToValueAtTime(48, now + 0.5);
+          rumble1.frequency.exponentialRampToValueAtTime(24, now + 2.2);
+          rumble2.frequency.setValueAtTime(27, now);
+          rumble2.frequency.linearRampToValueAtTime(41, now + 0.55);
+          rumble2.frequency.exponentialRampToValueAtTime(22, now + 2.2);
+
+          rumbleGain.gain.setValueAtTime(0.05, now);
+          rumbleGain.gain.linearRampToValueAtTime(0.48, now + 0.48);
+          rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + 2.25);
+
+          rumble1.connect(rumbleGain);
+          rumble2.connect(rumbleGain);
+          rumbleGain.connect(ctx.destination);
+          rumble1.start(now);
+          rumble2.start(now);
+          rumble1.stop(now + 2.3);
+          rumble2.stop(now + 2.3);
+
+          // 0.45秒後のマグマ噴火爆発ノイズ
+          const magmaBuf = this.createNoiseBuffer(1.85);
+          if (magmaBuf) {
+            const noise = ctx.createBufferSource();
+            noise.buffer = magmaBuf;
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(180, now);
+            lp.frequency.linearRampToValueAtTime(920, now + 0.48);
+            lp.frequency.exponentialRampToValueAtTime(140, now + 1.85);
+            const shaper = ctx.createWaveShaper();
+            shaper.curve = this.createDistortionCurve(160);
+            const mGain = ctx.createGain();
+            mGain.gain.setValueAtTime(0.08, now);
+            mGain.gain.linearRampToValueAtTime(0.45, now + 0.48);
+            mGain.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
+            noise.connect(lp);
+            lp.connect(shaper);
+            shaper.connect(mGain);
+            mGain.connect(ctx.destination);
+            noise.start(now);
+          }
+        }
+
+        playTypewriterTick() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(680, t);
+          osc.frequency.exponentialRampToValueAtTime(240, t + 0.035);
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.045);
+        }
+
+        // GS21以上：超高速直線プラズマレールガン＆雷鳴衝撃音
+        playLaserBeamAndOverheat() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          const sub = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          sub.type = 'sawtooth';
+          sub.frequency.setValueAtTime(210, now);
+          sub.frequency.exponentialRampToValueAtTime(24, now + 1.0);
+          subGain.gain.setValueAtTime(0.45, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+          sub.connect(subGain);
+          subGain.connect(ctx.destination);
+          sub.start(now);
+          sub.stop(now + 1.1);
+
+          const beam = ctx.createOscillator();
+          const beamGain = ctx.createGain();
+          beam.type = 'square';
+          beam.frequency.setValueAtTime(1650, now);
+          beam.frequency.exponentialRampToValueAtTime(95, now + 0.65);
+          beamGain.gain.setValueAtTime(0.28, now);
+          beamGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+          beam.connect(beamGain);
+          beamGain.connect(ctx.destination);
+          beam.start(now);
+          beam.stop(now + 0.7);
+        }
+
+        stopAll() {
+          this.stopScanningLoop();
+        }
+      }
+
+      const soundFX = new CyberSoundFX();
+
+      // 効果音 ON / OFF 切り替え
+      if (muteToggleBtn) {
+        muteToggleBtn.addEventListener('click', () => {
+          state.isMuted = !state.isMuted;
+          if (state.isMuted) {
+            soundFX.stopAll();
+            soundToggleText.textContent = '🔇 効果音 OFF';
+            muteToggleBtn.classList.add('opacity-70');
+          } else {
+            soundToggleText.textContent = '🔊 効果音 ON';
+            muteToggleBtn.classList.remove('opacity-70');
+            soundFX.ensureCtx();
+          }
+        });
+      }
+
+      function getMouthCenterCoords() {
+        const mouthEl = document.getElementById('mouthOrigin');
+        if (mouthEl) {
+          const rect = mouthEl.getBoundingClientRect();
+          if (rect.width > 0 || rect.top > 0) {
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+          }
+        }
+        const wrapRect = cyborgWrapper.getBoundingClientRect();
+        return { x: wrapRect.left + wrapRect.width / 2, y: wrapRect.top + wrapRect.height * 0.56 };
+      }
+
+      function getHeadTopCoords() {
+        const headEl = document.getElementById('headTopOrigin');
+        if (headEl) {
+          const rect = headEl.getBoundingClientRect();
+          if (rect.width > 0 || rect.top > 0) {
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+          }
+        }
+        const wrapRect = cyborgWrapper.getBoundingClientRect();
+        return { x: wrapRect.left + wrapRect.width / 2, y: wrapRect.top + wrapRect.height * 0.12 };
+      }
+
+      // =========================================================================
+      // トルネード紙吹雪＆GS21以上直線レーザービーム＋雷＆頭頂煙アニメーション
+      // =========================================================================
+      function startFxAnimationLoop() {
+        if (fxAnimId) return;
+        const render = () => {
+          fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+          // 1. トルネード紙吹雪
+          for (let i = confettiParticles.length - 1; i >= 0; i--) {
+            const p = confettiParticles[i];
+            p.age += 1;
+            p.angle += p.angularSpeed;
+            p.radius += p.radialExpand;
+            p.cy += p.vy;
+            p.vy *= 0.985;
+            p.tilt += p.tiltSpeed;
+
+            const x = p.cx + Math.cos(p.angle) * p.radius;
+            const y = p.cy + Math.sin(p.angle) * (p.radius * 0.32);
+
+            if (p.age > p.maxAge) {
+              confettiParticles.splice(i, 1);
+              continue;
+            }
+
+            const alpha = p.age > p.maxAge - 30 ? (p.maxAge - p.age) / 30 : 1;
+            fxCtx.save();
+            fxCtx.globalAlpha = Math.max(0, alpha);
+            fxCtx.translate(x, y);
+            fxCtx.rotate(p.tilt);
+            fxCtx.fillStyle = p.color;
+            fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            fxCtx.restore();
+          }
+
+          // 2. 直線レールガンレーザービーム
+          for (let i = laserBeams.length - 1; i >= 0; i--) {
+            const b = laserBeams[i];
+            b.life -= 0.04;
+            if (b.life <= 0) {
+              laserBeams.splice(i, 1);
+              continue;
+            }
+            const endX = b.x + Math.cos(b.angle) * b.length;
+            const endY = b.y + Math.sin(b.angle) * b.length;
+
+            fxCtx.save();
+            fxCtx.globalAlpha = b.life;
+            fxCtx.strokeStyle = b.color;
+            fxCtx.shadowColor = b.color;
+            fxCtx.shadowBlur = 20;
+            fxCtx.lineWidth = b.width * b.life;
+            fxCtx.beginPath();
+            fxCtx.moveTo(b.x, b.y);
+            fxCtx.lineTo(endX, endY);
+            fxCtx.stroke();
+
+            fxCtx.strokeStyle = '#ffffff';
+            fxCtx.lineWidth = Math.max(1.5, b.width * 0.35 * b.life);
+            fxCtx.beginPath();
+            fxCtx.moveTo(b.x, b.y);
+            fxCtx.lineTo(endX, endY);
+            fxCtx.stroke();
+            fxCtx.restore();
+          }
+
+          // 3. 雷エフェクト
+          for (let i = lightningBolts.length - 1; i >= 0; i--) {
+            const bolt = lightningBolts[i];
+            bolt.life -= 0.08;
+            if (bolt.life <= 0) {
+              lightningBolts.splice(i, 1);
+              continue;
+            }
+            fxCtx.save();
+            fxCtx.globalAlpha = bolt.life;
+            fxCtx.strokeStyle = bolt.color;
+            fxCtx.shadowColor = bolt.color;
+            fxCtx.shadowBlur = 18;
+            fxCtx.lineWidth = 2.6;
+            fxCtx.beginPath();
+            bolt.points.forEach((pt, idx) => {
+              if (idx === 0) fxCtx.moveTo(pt.x, pt.y);
+              else fxCtx.lineTo(pt.x, pt.y);
+            });
+            fxCtx.stroke();
+            fxCtx.restore();
+          }
+
+          // 4. 頭頂部からの煙パーティクル
+          for (let i = smokeParticles.length - 1; i >= 0; i--) {
+            const s = smokeParticles[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.radius += 0.35;
+            s.alpha -= 0.015;
+            if (s.alpha <= 0) {
+              smokeParticles.splice(i, 1);
+              continue;
+            }
+            fxCtx.save();
+            fxCtx.globalAlpha = s.alpha;
+            fxCtx.fillStyle = s.color;
+            fxCtx.beginPath();
+            fxCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+
+          if (
+            confettiParticles.length > 0 ||
+            laserBeams.length > 0 ||
+            lightningBolts.length > 0 ||
+            smokeParticles.length > 0 ||
+            state.overheatActive
+          ) {
+            fxAnimId = requestAnimationFrame(render);
+          } else {
+            fxAnimId = null;
+          }
+        };
+        fxAnimId = requestAnimationFrame(render);
+      }
+
+      function launchMouthConfetti() {
+        const origin = getMouthCenterCoords();
+        const colors = ['#00f0ff', '#ff007f', '#fde047', '#38bdf8', '#f472b6', '#ffffff'];
+        for (let i = 0; i < 140; i++) {
+          confettiParticles.push({
+            cx: origin.x,
+            cy: origin.y,
+            angle: Math.random() * Math.PI * 2,
+            angularSpeed: (Math.random() > 0.5 ? 1 : -1) * (0.07 + Math.random() * 0.09),
+            radius: 4 + Math.random() * 18,
+            radialExpand: 1.8 + Math.random() * 3.8,
+            vy: -(2.5 + Math.random() * 6.5),
+            w: 7 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            tilt: Math.random() * Math.PI,
+            tiltSpeed: 0.08 + Math.random() * 0.12,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            age: 0,
+            maxAge: 110 + Math.floor(Math.random() * 60)
+          });
+        }
+        startFxAnimationLoop();
+      }
+
+      function spawnLightningBolt() {
+        const head = getHeadTopCoords();
+        const startX = head.x + (Math.random() - 0.5) * 180;
+        const startY = Math.max(10, head.y - 120);
+        const points = [{ x: startX, y: startY }];
+        let curX = startX;
+        let curY = startY;
+        const steps = 7;
+        for (let s = 0; s < steps; s++) {
+          curX += (Math.random() - 0.5) * 55;
+          curY += 28 + Math.random() * 22;
+          points.push({ x: curX, y: curY });
+        }
+        lightningBolts.push({
+          points,
+          color: Math.random() > 0.5 ? '#00f0ff' : '#ff2a9d',
+          life: 1
+        });
+      }
+
+      function triggerOverheatLaserAndSmoke() {
+        state.overheatActive = true;
+        cyborgWrapper.classList.add('cyborg-overheat');
+        document.body.classList.add('screen-beam-shake');
+        setTimeout(() => document.body.classList.remove('screen-beam-shake'), 700);
+
+        lightningScreenFlash.classList.remove('lightning-flash-active');
+        void lightningScreenFlash.offsetWidth;
+        lightningScreenFlash.classList.add('lightning-flash-active');
+
+        const mouth = getMouthCenterCoords();
+        const maxLen = Math.hypot(window.innerWidth, window.innerHeight);
+        const rayCount = 26;
+        for (let i = 0; i < rayCount; i++) {
+          const angle = (Math.PI * 2 * i) / rayCount + (Math.random() - 0.5) * 0.08;
+          laserBeams.push({
+            x: mouth.x,
+            y: mouth.y,
+            angle,
+            length: maxLen,
+            width: 5 + Math.random() * 9,
+            color: i % 2 === 0 ? '#00f0ff' : '#ff007f',
+            life: 1
+          });
+        }
+
+        for (let b = 0; b < 5; b++) spawnLightningBolt();
+
+        if (smokeSpawnerTimer) clearInterval(smokeSpawnerTimer);
+        smokeSpawnerTimer = setInterval(() => {
+          if (!state.overheatActive) return;
+          const head = getHeadTopCoords();
+          for (let k = 0; k < 3; k++) {
+            smokeParticles.push({
+              x: head.x + (Math.random() - 0.5) * 34,
+              y: head.y - 4,
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: -(1.6 + Math.random() * 2.2),
+              radius: 7 + Math.random() * 8,
+              alpha: 0.72,
+              color: Math.random() > 0.35 ? 'rgba(226, 232, 240, 0.75)' : 'rgba(71, 85, 105, 0.75)'
+            });
+          }
+          if (Math.random() < 0.35) spawnLightningBolt();
+        }, 120);
+
+        startFxAnimationLoop();
+      }
+
+      // =========================================================================
+      // プレミアムユーザー特別降臨シーケンス（ライオン咆哮 → マグマ噴火＆メカライオン＆タイプライター）
+      // =========================================================================
+      async function playLionRoarCutIn() {
+        if (!lionRoarOverlay) return;
+        lionRoarOverlay.classList.remove('hidden');
+        soundFX.playLionRoar();
+        await wait(1950);
+        lionRoarOverlay.classList.add('hidden');
+      }
+
+      async function playPremiumAdventSequence() {
+        // ステップ1：ロボット計算直後に「ライオンの咆哮」カットイン演出
+        await playLionRoarCutIn();
+
+        // ステップ2：「プレミアムユーザーがあらわれた！」降臨演出
+        resizeFxCanvas();
+        premiumAdventOverlay.classList.remove('hidden');
+        premiumAdventOverlay.classList.add('magma-rumble-active');
+        premiumDivineBg.style.opacity = '0';
+        premiumHeroStage.style.opacity = '0';
+        premiumHeroStage.classList.remove('lion-divine-appear');
+        premiumTypewriterText.textContent = '';
+
+        soundFX.playDivineThunderAndChime();
+
+        // マグマ噴火パーティクルアニメーション
+        let magmaRunning = true;
+        const lavaParticles = [];
+        const magmaColors = ['#ffffff', '#fef08a', '#fb923c', '#ef4444', '#dc2626'];
+
+        const spawnLavaBurst = (count) => {
+          const w = premiumMagmaCanvas ? premiumMagmaCanvas.width : window.innerWidth;
+          const h = premiumMagmaCanvas ? premiumMagmaCanvas.height : window.innerHeight;
+          for (let i = 0; i < count; i++) {
+            lavaParticles.push({
+              x: w * 0.5 + (Math.random() - 0.5) * w * 0.65,
+              y: h + 10,
+              vx: (Math.random() - 0.5) * 7,
+              vy: -(8 + Math.random() * 15),
+              gravity: 0.24,
+              size: 3 + Math.random() * 7,
+              alpha: 1,
+              color: magmaColors[Math.floor(Math.random() * magmaColors.length)]
+            });
+          }
+        };
+
+        const renderMagmaLoop = () => {
+          if (!magmaRunning || !magmaCtx) return;
+          const w = premiumMagmaCanvas.width;
+          const h = premiumMagmaCanvas.height;
+          magmaCtx.clearRect(0, 0, w, h);
+
+          // 下部マグマグロー
+          const baseGrad = magmaCtx.createLinearGradient(0, h * 0.55, 0, h);
+          baseGrad.addColorStop(0, 'rgba(234, 88, 12, 0)');
+          baseGrad.addColorStop(0.6, 'rgba(234, 88, 12, 0.35)');
+          baseGrad.addColorStop(1, 'rgba(254, 240, 138, 0.78)');
+          magmaCtx.fillStyle = baseGrad;
+          magmaCtx.fillRect(0, h * 0.55, w, h * 0.45);
+
+          for (let i = lavaParticles.length - 1; i >= 0; i--) {
+            const p = lavaParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.alpha -= 0.012;
+
+            magmaCtx.save();
+            magmaCtx.globalAlpha = Math.max(0, p.alpha);
+            magmaCtx.fillStyle = p.color;
+            magmaCtx.shadowColor = '#f97316';
+            magmaCtx.shadowBlur = 14;
+            magmaCtx.beginPath();
+            magmaCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            magmaCtx.fill();
+            magmaCtx.restore();
+
+            if (p.alpha <= 0 || p.y > h + 40) {
+              lavaParticles.splice(i, 1);
+            }
+          }
+          requestAnimationFrame(renderMagmaLoop);
+        };
+        requestAnimationFrame(renderMagmaLoop);
+
+        // 0.45秒の「ゴゴゴゴ…」地鳴りタメのあとマグマ大噴火＆メカライオン降臨
+        await wait(450);
+        spawnLavaBurst(110);
+        premiumDivineBg.style.opacity = '1';
+        premiumHeroStage.style.opacity = '1';
+        premiumHeroStage.classList.add('lion-divine-appear');
+
+        await wait(450);
+        spawnLavaBurst(75);
+        premiumAdventOverlay.classList.remove('magma-rumble-active');
+
+        // タイプライター演出：「プレミアムユーザーがあらわれた！」
+        const msg = 'プレミアムユーザーがあらわれた！';
+        for (let i = 0; i < msg.length; i++) {
+          premiumTypewriterText.textContent += msg[i];
+          soundFX.playTypewriterTick();
+          await wait(75);
+        }
+
+        await wait(1150);
+        magmaRunning = false;
+        premiumAdventOverlay.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 6項目・10段階 スパイダーチャート（レーダーチャート）描画
+      // =========================================================================
+      function drawSpiderChart(items) {
+        const canvas = document.getElementById('radarCanvas');
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const size = Math.max(280, Math.floor(rect.width || 380));
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, size, size);
+
+        const cx = size / 2;
+        const cy = size / 2;
+        const maxRadius = size * 0.33;
+        const totalAxes = items.length;
+        const angleStep = (Math.PI * 2) / totalAxes;
+        const startAngle = -Math.PI / 2;
+
+        // 10段階の同心六角形グリッド（2, 4, 6, 8, 10目盛り）
+        for (let level = 2; level <= 10; level += 2) {
+          const r = (maxRadius * level) / 10;
+          ctx.beginPath();
+          for (let i = 0; i < totalAxes; i++) {
+            const a = startAngle + i * angleStep;
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = level === 10 ? 'rgba(0, 240, 255, 0.55)' : 'rgba(148, 163, 184, 0.25)';
+          ctx.lineWidth = level === 10 ? 1.6 : 1;
+          ctx.stroke();
+
+          // 目盛り数字
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+          ctx.font = 'bold 10px Orbitron, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(level), cx + 10, cy - r + 3);
+        }
+
+        // 放射線＆項目ラベル
+        items.forEach((item, i) => {
+          const a = startAngle + i * angleStep;
+          const xEnd = cx + Math.cos(a) * maxRadius;
+          const yEnd = cy + Math.sin(a) * maxRadius;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(xEnd, yEnd);
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.3)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const labelR = maxRadius + 28;
+          const lx = cx + Math.cos(a) * labelR;
+          const ly = cy + Math.sin(a) * labelR;
+
+          ctx.fillStyle = '#e0f2fe';
+          ctx.font = 'bold 12px "Noto Sans JP", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(item.label, lx, ly - 7);
+
+          ctx.fillStyle = '#ff6ec7';
+          ctx.font = '900 12px Orbitron, sans-serif';
+          ctx.fillText(`${item.score10}/10`, lx, ly + 8);
+        });
+
+        // データポリゴン塗りつぶし
+        const fillGrad = ctx.createLinearGradient(cx - maxRadius, cy - maxRadius, cx + maxRadius, cy + maxRadius);
+        fillGrad.addColorStop(0, 'rgba(0, 240, 255, 0.36)');
+        fillGrad.addColorStop(1, 'rgba(255, 0, 127, 0.36)');
+
+        ctx.beginPath();
+        items.forEach((item, i) => {
+          const a = startAngle + i * angleStep;
+          const r = (maxRadius * item.score10) / 10;
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = 2.6;
+        ctx.shadowColor = '#ff007f';
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // 各頂点ノード
+        items.forEach((item, i) => {
+          const a = startAngle + i * angleStep;
+          const r = (maxRadius * item.score10) / 10;
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+
+          ctx.beginPath();
+          ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = '#ff007f';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      }
+
+      function renderMetricsGrid(items) {
+        const grid = document.getElementById('metricsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        // 10段階評価値から合計100%内に収まる構成比を自動算出
+        const sumScore = items.reduce((acc, it) => acc + it.score10, 0) || 1;
+        let remainingPct = 100;
+        const pctList = items.map((it, idx) => {
+          if (idx === items.length - 1) return Math.max(1, remainingPct);
+          const p = Math.max(1, Math.round((it.score10 / sumScore) * 100));
+          remainingPct -= p;
+          return p;
+        });
+
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'px-3 py-2 rounded-xl bg-slate-950/85 border border-cyan-500/35 flex items-center justify-between gap-2';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-bold text-cyan-200">${escapeHtml(item.label)}</div>
+              <div class="text-[10px] text-slate-400">構成比: ${pctList[idx]}%</div>
+            </div>
+            <div class="text-right">
+              <span style="font-family: 'Orbitron', sans-serif;" class="text-base font-black text-white">${item.score10}</span>
+              <span class="text-[10px] text-pink-300 font-bold">/10</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 採点スコア＆6項目レーダーデータ生成
+      // =========================================================================
+      function generateEvaluationData(isPremiumUser) {
+        const baseMin = isPremiumUser ? 15 : 4;
+        const baseMax = isPremiumUser ? 40 : 31;
+        const rawRandom = Math.floor(Math.random() * (baseMax - baseMin + 1)) + baseMin;
+        const totalScore = Math.min(baseMax, rawRandom + state.fileBonusPoints);
+
+        const targetRatio = Math.min(1, Math.max(0.28, totalScore / (isPremiumUser ? 40 : 31)));
+        const items = METRIC_LABELS.map((label) => {
+          const jitter = Math.floor(Math.random() * 3) - 1;
+          let score10 = Math.round(targetRatio * 9 + 1 + jitter);
+          if (state.matchedKeywords.some((kw) => label.includes(kw) || kw.includes(label))) {
+            score10 += 1;
+          }
+          score10 = Math.max(2, Math.min(10, score10));
+          return { label, score10 };
+        });
+
+        return { totalScore, items };
+      }
+
+      // =========================================================================
+      // 「採点する」演出シーケンス実行
+      // =========================================================================
+      function wait(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function runJudgmentSequence() {
+        if (state.isJudging) return;
+        state.isJudging = true;
+        judgeBtn.disabled = true;
+
+        try {
+          await analyzeAttachedFiles();
+
+          const corpRaw = corpNameInput.value.trim();
+          const matchedPremiumKey = findMatchedPremiumUser(corpRaw);
+          const isPremiumUser = Boolean(matchedPremiumKey);
+
+          const evalData = generateEvaluationData(isPremiumUser);
+          state.lastMetrics = evalData.items;
+          const isOverheatRank = evalData.totalScore >= 21;
+
+          // Phase 1 (0s): 重低音起動音＆タイトル・入力パネルのフェードアウト
+          soundFX.playStartCharge();
+          topServiceBar.classList.add('is-hidden');
+          titleSection.classList.add('is-hidden');
+          inputPanel.classList.add('is-hidden');
+
+          await wait(450);
+
+          // Phase 2 (0.45s - 2.2s): 振動・スキャンフェーズ
+          analyzingBadge.textContent = 'AI NEURAL SCANNING...';
+          analyzingBadge.classList.remove('hidden');
+          scanBeam.classList.add('active');
+          cyborgWrapper.classList.remove('cyborg-idle');
+          cyborgWrapper.classList.add('cyborg-vibrating');
+          soundFX.startScanningLoop();
+
+          await wait(1750);
+
+          // Phase 3 (2.2s - 3.0s): 両目開眼（左目にG・右目にS発光）＋重厚ロックオン音
+          soundFX.stopScanningLoop();
+          soundFX.playEyeOpenLaser();
+
+          cyborgWrapper.classList.remove('cyborg-vibrating');
+          cyborgWrapper.classList.add('cyborg-idle');
+          scanBeam.classList.remove('active');
+          analyzingBadge.textContent = 'GS OCULAR LOCK-ON!';
+
+          eyesClosedGroup.style.display = 'none';
+          eyesOpenGroup.style.display = 'inline';
+
+          await wait(800);
+
+          // Phase 4: 口を開けて噴出（プレミアムユーザーは暗転・雷鳴・ライオン降臨演出）
+          mouthClosedGroup.style.display = 'none';
+          mouthOpenGroup.style.display = 'inline';
+          analyzingBadge.classList.add('hidden');
+
+          if (isPremiumUser) {
+            await playPremiumAdventSequence();
+          } else if (isOverheatRank) {
+            soundFX.playLaserBeamAndOverheat();
+            triggerOverheatLaserAndSmoke();
+            await wait(1100);
+          } else {
+            soundFX.playConfettiCrash();
+            launchMouthConfetti();
+            await wait(1100);
+          }
+
+          // Phase 5: 結果パネル表示＆TOP10ランキングへ自動保存
+          const corpDisplayBase = corpRaw || 'ゲスト法人';
+          const displayCorp = `${corpDisplayBase} 様`;
+          const docTitleDisplay =
+            state.attachedFiles.length > 0
+              ? state.attachedFiles.map((f) => f.name).join(' / ')
+              : '資料添付なし（標準AIスキャン）';
+
+          saveRankingRecord({
+            corpName: corpDisplayBase,
+            docTitle: docTitleDisplay,
+            items: evalData.items.map((it) => ({
+              label: it.label,
+              score10: it.score10
+            })),
+            totalScore: evalData.totalScore,
+            isPremium: isPremiumUser,
+            timestamp: Date.now()
+          });
+
+          if (isPremiumUser) {
+            resultPremiumTag.classList.remove('hidden');
+          } else {
+            resultPremiumTag.classList.add('hidden');
+          }
+
+          document.getElementById('resultCorpLabel').textContent = `${displayCorp} 精密判定結果`;
+          document.getElementById('resultScoreText').textContent = `GS${evalData.totalScore}`;
+
+          const rankBadge = document.getElementById('resultRankBadge');
+          if (evalData.totalScore >= 26) {
+            rankBadge.textContent = '⚡ OVERHEAT SSランク：次世代AI・完全DX達成モデル ⚡';
+          } else if (evalData.totalScore >= 21) {
+            rankBadge.textContent = '⚡ OVERHEAT Sランク：高出力ICT・スマート介護推進法人 ⚡';
+          } else if (evalData.totalScore >= 13) {
+            rankBadge.textContent = 'Aランク：業務効率化・ICT定着成長モデル';
+          } else {
+            rankBadge.textContent = 'Bランク：DXポテンシャル開花スタートライン';
+          }
+
+          const noteEl = document.getElementById('fileAnalysisNote');
+
+          if (state.attachedFiles.length > 0) {
+            const fileNames =
+              state.attachedFiles.map((f) => f.name).slice(0, 2).join(', ') +
+              (state.attachedFiles.length > 2 ? ' 他' : '');
+            const kwText =
+              state.matchedKeywords.length > 0
+                ? `【添付ファイル解析加点: +${state.fileBonusPoints}pt】資料（${fileNames}）内の「${state.matchedKeywords.join('・')}」等の評価要素をAIが精密解析し加点しました！`
+                : `【添付ファイル解析加点: +${state.fileBonusPoints}pt】資料（${fileNames}）の内容・情報量をAIが精密解析し加点しました！`;
+            noteEl.textContent = kwText;
+          } else {
+            noteEl.textContent =
+              `【添付ファイル解析加点: +0pt】資料未添付のため基本モードで算出しました。PDFやPPT等の評価資料を添付すると内容に応じて加点されます。`;
+          }
+
+          cyborgWrapper.classList.remove('w-56', 'h-64', 'sm:w-64', 'sm:h-72', 'md:w-72', 'md:h-80');
+          cyborgWrapper.classList.add('w-40', 'h-44', 'sm:w-44', 'sm:h-48');
+
+          resultSection.classList.remove('hidden');
+          resultSection.classList.add('result-appear');
+
+          requestAnimationFrame(() => {
+            try {
+              drawSpiderChart(evalData.items);
+              renderMetricsGrid(evalData.items);
+            } catch (_) {}
+          });
+        } catch (err) {
+          console.error('Judgment error:', err);
+          resultSection.classList.remove('hidden');
+        } finally {
+          state.isJudging = false;
+          judgeBtn.disabled = false;
+        }
+      }
+
+      // 初期状態へリセット
+      function resetMachine() {
+        soundFX.stopAll();
+        state.overheatActive = false;
+        if (lionRoarOverlay) lionRoarOverlay.classList.add('hidden');
+        premiumAdventOverlay.classList.add('hidden');
+        resultPremiumTag.classList.add('hidden');
+
+        if (smokeSpawnerTimer) {
+          clearInterval(smokeSpawnerTimer);
+          smokeSpawnerTimer = null;
+        }
+        if (beamBurstTimer) {
+          clearInterval(beamBurstTimer);
+          beamBurstTimer = null;
+        }
+
+        confettiParticles = [];
+        laserBeams = [];
+        laserSpeedStreaks = [];
+        shockwaveRings = [];
+        laserSparks = [];
+        lightningBolts = [];
+        smokeParticles = [];
+        beamCoreFlash = 0;
+        if (fxAnimId) {
+          cancelAnimationFrame(fxAnimId);
+          fxAnimId = null;
+        }
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        resultSection.classList.add('hidden');
+        resultSection.classList.remove('result-appear');
+
+        eyesOpenGroup.style.display = 'none';
+        eyesClosedGroup.style.display = 'inline';
+        mouthOpenGroup.style.display = 'none';
+        mouthClosedGroup.style.display = 'inline';
+
+        cyborgWrapper.classList.remove('cyborg-overheat', 'cyborg-vibrating');
+        cyborgWrapper.classList.add('cyborg-idle');
+        cyborgWrapper.classList.remove('w-40', 'h-44', 'sm:w-44', 'sm:h-48');
+        cyborgWrapper.classList.add('w-56', 'h-64', 'sm:w-64', 'sm:h-72', 'md:w-72', 'md:h-80');
+
+        topServiceBar.classList.remove('is-hidden');
+        titleSection.classList.remove('is-hidden');
+        inputPanel.classList.remove('is-hidden');
+        judgeBtn.disabled = false;
+      }
+
+      judgeBtn.addEventListener('click', runJudgmentSequence);
+      corpNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          runJudgmentSequence();
+        }
+      });
+      resetBtn.addEventListener('click', resetMachine);
+    });
+  </script>
+</body>
+</html>
