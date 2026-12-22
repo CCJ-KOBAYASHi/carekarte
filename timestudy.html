@@ -514,15 +514,28 @@ const VOICE_ALIASES = {
 let voiceRec = null, voiceOn = false;
 
 function voiceNormalize(s){ return String(s).replace(/[\s、。，,.．　]/g,'').toLowerCase(); }
+/* 分類名（直接介護／間接介護・間接業務／休憩）が含まれる場合は、その分類内で項目を絞り込む。
+   分類内に該当項目がなければ、分類の代表項目（9:その他の直接介護／21:その他の間接業務／22:休憩）にする */
+function voiceFindCategory(t){
+  if(/休憩|きゅうけい/.test(t)) return 'C';
+  if(/間接|かんせつ/.test(t)) return 'B';
+  if(/直接|ちょくせつ/.test(t)) return 'A';
+  return null;
+}
+const VOICE_CAT_DEFAULT = {A:9, B:21, C:22};
 function voiceFindItem(t){
   let m = t.match(/(\d{1,2})番/) || t.match(/(?:no|ナンバー|番号)(\d{1,2})/);
   if(m){ const n = parseInt(m[1],10); if(n>=1 && n<=24) return n; }
+  const cat = voiceFindCategory(t);
   let best = null, len = 0;
   Object.keys(VOICE_ALIASES).forEach(no=>{
+    const it = ITEMS.find(i=>i.no===Number(no));
+    if(cat && it.cat!==cat) return;
     VOICE_ALIASES[no].forEach(a=>{
       if(t.includes(a) && a.length>len){ best = Number(no); len = a.length; }
     });
   });
+  if(best===null && cat) best = VOICE_CAT_DEFAULT[cat];
   return best;
 }
 function voiceFindIntent(t){
@@ -551,6 +564,14 @@ function stopItem(no){
 }
 function handleVoiceText(raw){
   const t = voiceNormalize(raw);
+  if(/一時停止|いちじていし|ポーズ/.test(t)){
+    if(state && !state.isPaused) togglePause(); else showToast('すでに一時停止中です');
+    return true;
+  }
+  if(/再開|さいかい|リスタート/.test(t)){
+    if(state && state.isPaused) togglePause(); else showToast('一時停止中ではありません');
+    return true;
+  }
   const intent = voiceFindIntent(t);
   const no = voiceFindItem(t);
   if(!intent || !no) return false;
@@ -560,7 +581,7 @@ function setVoiceStatus(heard){
   const el = $('voice-status');
   if(!voiceOn){ el.style.display='none'; return; }
   el.style.display='block';
-  el.innerHTML = '🎤 <b>聞き取り中</b>　例：「排泄 開始」「記録 終了」「3番 開始」' + (heard ? '<br>認識：' + escHtml(heard) : '');
+  el.innerHTML = '🎤 <b>聞き取り中</b>　例：「排泄 開始」「直接介護 開始」「記録 終了」「一時停止」「再開」' + (heard ? '<br>認識：' + escHtml(heard) : '');
 }
 function startVoice(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
