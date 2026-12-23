@@ -9,7 +9,7 @@
 :root{
   --bg:#f3f5f8; --panel:#ffffff; --ink:#1b2430; --muted:#5b6878; --line:#d6dce4;
   --sea:#e4eaf1; --c-none:#ffffff; --c-out:#cdd3db; --c-avail:#6b7889; --c-pend:#f0b429;
-  --stroke:rgba(66,78,94,.55); --hl:#0f172a; --accent:#1f4fbf; --c-live:#c99700; --c-select:#ffd83a; --accent-soft:color-mix(in srgb,var(--accent) 9%,var(--panel)); --shadow:0 1px 6px rgba(0,0,0,.08);
+  --stroke:rgba(66,78,94,.55); --hl:#0f172a; --accent:#1f4fbf; --c-select:#ffd83a; --accent-soft:color-mix(in srgb,var(--accent) 9%,var(--panel)); --shadow:0 1px 6px rgba(0,0,0,.08);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -115,7 +115,6 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 .legend li{display:flex;align-items:center;gap:8px;padding:4px 0}
 .legend i{flex:none;width:16px;height:12px;border-radius:4px;border:1px solid var(--stroke)}
 .legend i.dot{width:12px;height:12px;border-radius:50%;margin:0 2px;background:var(--c-out);border:2.4px solid var(--hl)}
-.legend i.blink{background:var(--c-live)}
 hr{border:0;border-top:1px dashed var(--line);margin:16px 0}
 details{font-size:12px;color:var(--muted)}
 summary{cursor:pointer;color:var(--ink);font-size:13px}
@@ -157,17 +156,8 @@ details p{margin:6px 0 0}
 .pb{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 14px;cursor:pointer;font-size:13px;line-height:1.6;transition:background .15s,border-color .15s}
 .pb:hover{border-color:var(--muted)}
 .pb[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft);font-weight:600}
-/* ---- 開始済み・今月開始の地域をゆっくり点滅 ---- */
-@keyframes liveColor{50%{fill:var(--c-live)}}
-/* 開始済みの市区町村：常に黄色（色はCSSだけで決める。点滅も止める） */
-#map path.r.sel,#map circle.m.sel{fill:var(--c-select) !important;animation:none !important;opacity:1 !important}
-
-#gLive path,#map circle.m.live{animation:liveColor 3.6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){
-  #gLive path,#map circle.m.live{animation:none}
-  #gLive path.r{stroke:var(--c-live);stroke-width:1.6}
-  #map circle.m.live{fill:var(--c-live) !important}
-}
+/* 開始済みの市区町村：常に黄色（色はCSSだけで決める） */
+#map path.r.sel,#map circle.m.sel{fill:var(--c-select) !important;opacity:1 !important}
 </style>
 </head>
 <body>
@@ -231,7 +221,6 @@ details p{margin:6px 0 0}
         <li><i style="background:var(--c-out)"></i>選択期間の外に開始</li>
         <li><i style="background:var(--c-select)"></i>開始済み（地図では黄色）</li>
         <li><i style="background:var(--c-avail)"></i>利用可能※（開始済みとして集計）</li>
-        <li><i class="blink"></i>点滅：本日時点で利用可能</li>
         <li><i class="dot"></i>地図に図形がない町村（海上に小さな丸で表示）</li>
       </ul>
       <hr>
@@ -813,11 +802,7 @@ window.addEventListener('resize', applyVB);
 function todayK() { const d = new Date(); return d.getFullYear()*12 + d.getMonth() - base; }   // 今月の月インデックス
 function startSel() { return Math.min(Math.max(todayK(), 0), N-1); }                            // 表示期間の開始 = 今月
 function isLiveRow(ex) {   // 本日時点で利用可能（開始日が今日以前、利用可能※を含む）
-  if (ex < 0) return false;
-  const r = ROWS[ex];
-  if (r[3] === 2) return true;
-  if (r[3] === 1) return false;
-  return r[2] <= TODAY;
+  return false;   // 点滅表示は行わない
 }
 function refreshLive() {
   regEls.forEach((p, i) => { const g = isLiveRow(regEx[i]) ? gLive : gReg; if (p.parentNode !== g) g.appendChild(p); });
