@@ -38,7 +38,7 @@ textarea{width:100%}
 <label class="shot"><b>下膳時</b><img id="i1" hidden alt="下膳時"><input id="f1" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
 </div>
 <p class="sub">斜め上から、器の中身が全部見えるように、2枚を同じ向きで撮ってください。写真はAI（Claude）に送って判定します。顔や名札は写さないでください。</p>
-<button class="go" id="run" disabled>判定する</button>
+<button class="go" id="run">判定する</button>
 <p class="warn" id="msg" role="status"></p>
 </section>
 <section id="out" hidden>
@@ -55,11 +55,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const blobs=[];let dishes=[],sample=null,ver=0;
 const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const ready=()=>$('run').disabled=!(sample&&blobs[0]&&blobs[1]);
+let busy=false,checked=false;
+const ready=()=>$('run').disabled=busy;
 (async()=>{
- try{sample=window.claude?await window.claude.use('sample'):null;if(sample&&!(await sample.limits()).images)sample=null}catch(e){sample=null}
- if(!sample)$('msg').textContent='この画面では画像の自動判定を利用できません。claude.ai にサインインして開いてください。';
- ready();
+ try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sample=null}
+ checked=true;
+ if(!sample)$('msg').textContent=NG;
 })();
 [0,1].forEach(n=>$('f'+n).onchange=e=>{
  const f=e.target.files[0];if(!f)return;
@@ -73,6 +74,7 @@ const ready=()=>$('run').disabled=!(sample&&blobs[0]&&blobs[1]);
  im.onerror=()=>$('msg').textContent='画像を読み込めません。JPEGかPNGを選んでください。';
  im.src=URL.createObjectURL(f);
 });
+const NG='この画面ではAI判定を使えません。HTMLファイルを直接開いた場合やプレビュー表示では動きません。チャットの「食事摂取量の自動判定」のカードから開いてください。';
 const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者です。1枚目が配膳時、2枚目が下膳時の写真です。
 器の形・色・位置と食材から、器ごとに対応づけて、料理を判定してください。器の位置は入れ替わることがあります。
 残量は器の形状（深さ・底のすぼまり）と盛りの高さを考えた「量（体積）」で、配膳時を100とした値にします。面積だけで判断しないでください。
@@ -81,7 +83,9 @@ const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者
 次のJSONだけを返してください。
 {"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
 $('run').onclick=async()=>{
- const v=ver;$('run').disabled=true;$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
+ if(!blobs[0]||!blobs[1]){$('msg').textContent=(!blobs[0]?'配膳時':'下膳時')+'の写真がまだ読み込めていません。もう一度選んでください。';return}
+ if(!sample){$('msg').textContent=checked?NG:'準備中です。少し待ってから、もう一度押してください。';return}
+ const v=ver;busy=true;ready();$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
  try{
   const r=await sample.json(PROMPT,{images:[blobs[0],blobs[1]],modelTier:'complex',cache:false});
   if(v!==ver)return;
@@ -89,8 +93,8 @@ $('run').onclick=async()=>{
   dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
   $('msg').textContent='';$('out').hidden=false;render();
  }catch(e){
-  $('msg').textContent=e.code==='rate_limited'?'利用が集中しています。少し待ってから押してください。':e.code==='not_granted'?'判定には利用の許可が必要です。':'判定できませんでした。もう一度押してください。';
- }finally{ready()}
+  $('msg').textContent=e.code==='rate_limited'?'利用が集中しています。少し待ってから押してください。':e.code==='not_granted'?'判定には利用の許可が必要です。':'判定できませんでした。もう一度押してください。（エラー：'+(e.code||e.message||'不明')+'）';
+ }finally{busy=false;ready()}
 };
 const avg=t=>{const a=dishes.filter(x=>x.type===t&&x.v!==null);return a.length?Math.round(a.reduce((s,x)=>s+x.v,0)/a.length/10):null};
 const fmt=v=>v===null?'―':v+'/10';
