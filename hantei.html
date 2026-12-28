@@ -61,6 +61,28 @@ body.detail main{display:block}
 #home{margin-bottom:10px}
 #msg{position:fixed;left:8px;right:8px;bottom:8px;max-width:640px;margin:auto;padding:10px 14px;background:var(--card);border:2px solid var(--main);border-radius:10px;z-index:5;cursor:pointer}
 #msg:empty{display:none}
+#grid .mk{display:inline-block;width:1.2em;min-height:1.4em;letter-spacing:0;vertical-align:top}
+.acts{display:flex;gap:6px;margin-top:10px}
+.acts .act{flex:1 1 0;width:auto;min-width:0;margin:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 4px;font-size:.9rem;font-weight:bold;white-space:nowrap}
+.acts .line{background:transparent;border:2px solid var(--main);color:var(--main)}
+.acts svg{flex:none}
+@media(max-width:380px){.acts .act{font-size:.78rem;gap:2px}.acts svg{width:15px;height:15px}}
+.shot img[hidden]{display:none}
+.shot .cam{display:block;margin:12px auto 6px;color:var(--main)}
+.shot img:not([hidden])+.cam{display:none}
+.shot img,#day img,#m0,#m1{cursor:zoom-in}
+.scan{display:block;margin:auto;max-width:100%}
+.scope{animation:scope 2.4s cubic-bezier(.7,0,.3,1) infinite}
+.beam{animation:beam .4s ease-in-out infinite alternate}
+@keyframes scope{0%,25%{transform:translateX(0)}33%,58%{transform:translateX(75px)}66%,92%{transform:translateX(150px)}100%{transform:translateX(0)}}
+@keyframes beam{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+#prog{position:fixed;inset:auto 8px 70px auto;margin:0;width:190px;padding:8px;background:var(--card);color:var(--ink);border-radius:10px;z-index:4}
+#grid .need{font-style:normal;font-weight:bold;background:#ff7a00;color:#000;border-radius:3px;padding:0 1px}
+#prog{inset:8px 8px auto auto}
+#task{position:fixed;top:0;left:0;right:0;z-index:6;background:var(--card);border-bottom:2px solid var(--main);padding:4px 8px;padding-top:calc(4px + env(safe-area-inset-top,0px));text-align:right}
+#task button{font-size:.85rem;padding:3px 10px}
+#task progress{width:90px;vertical-align:middle;accent-color:var(--main)}
+body.tasked{padding-top:44px}
 </style>
 </head>
 <body>
@@ -71,19 +93,26 @@ body.detail main{display:block}
 <section>
 <h2 style="font-size:1.05rem;margin:0">利用者一覧</h2>
 <div style="display:flex;gap:6px;align-items:center;margin:6px 0"><button id="prev" aria-label="前の日">◀</button><input type="date" id="gday" aria-label="表示する日" style="flex:1;min-width:0"><button id="next" aria-label="次の日">▶</button></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center">
+<select id="fcond" aria-label="絞り込み条件" style="flex:1;min-width:11em"><option value="">全員</option><option value="nob">配膳の写真がない</option><option value="noa">下膳の写真がない</option><option value="noj">判定していない</option><option value="chk">判定後のチェックが必要</option></select>
+<select id="fmeal" aria-label="対象の食事"><option value="">朝昼夕すべて</option><option value="朝食">朝</option><option value="昼食">昼</option><option value="夕食">夕</option></select>
+<span class="sub" id="fcount"></span>
+</div>
 <div style="overflow-x:auto"><table id="grid"></table></div>
 <div class="row" style="margin-top:8px"><input id="newName" placeholder="利用者名" style="flex:1;min-width:8em"><button id="addName">追加</button></div>
 </section>
 <section>
 <div class="row"><input id="user" placeholder="利用者名（送信されません）"><input id="date" type="date"><select id="meal"><option>朝食</option><option selected>昼食</option><option>夕食</option><option>おやつ</option></select></div>
 <div class="grid">
-<label class="shot"><b>配膳時</b><img id="i0" hidden alt="配膳時"><input id="f0" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
-<label class="shot"><b>下膳時</b><img id="i1" hidden alt="下膳時"><input id="f1" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
+<label class="shot"><b>配膳時</b><img id="i0" hidden alt="配膳時"><svg class="cam" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><input id="f0" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
+<label class="shot"><b>下膳時</b><img id="i1" hidden alt="下膳時"><svg class="cam" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><input id="f1" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
 </div>
 <p class="sub">斜め上から、器の中身が全部見えるように、2枚を同じ向きで撮ってください。写真は、設定したAIサービスに送って判定します。顔や名札は写さないでください。</p>
-<button class="go" id="stock">取りだめに保存して次の人へ</button>
-<button class="go" id="run">今すぐ判定する</button>
-<button class="go" id="all">判定待ちをまとめて判定</button>
+<div class="acts">
+<button class="act line" id="stock"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg><span>一時保存</span></button>
+<button class="go act" id="run"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 16v4M17 18h4"/></svg><span>AI判定</span></button>
+<button class="go act" id="all"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M17 13.5c2.4.6 4 2.700 4 5.5"/></svg><span>全員AI判定</span></button>
+</div>
 </section>
 </aside>
 <main>
@@ -106,10 +135,16 @@ body.detail main{display:block}
 </section>
 </main>
 </div>
-<dialog id="prog" aria-label="判定中" style="width:min(86vw,340px);text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px">
-<svg class="spin" viewBox="0 0 24 24" width="72" height="72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M19.5 2.5v4.8h-4.8"/></svg>
-<p id="stage" role="status"></p>
-<button id="stop" hidden>この件で中止する</button>
+<div id="task" hidden><button id="restore" aria-label="AI判定の画面を元に戻す">AI判定中 <progress id="tbar" max="100" value="0"></progress> <b id="tpct">0%</b> <span id="tcnt"></span> ▢</button></div>
+<dialog id="prog" aria-label="AI判定の進捗"><div style="text-align:right"><button id="mini" aria-label="最小化" title="最小化" style="font-size:.9rem;line-height:1;padding:2px 10px">―</button></div>
+<svg class="scan" viewBox="0 0 240 85" width="150" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="var(--sub)" stroke-width="2"><circle cx="45" cy="45" r="28"/><path d="M30 53q4-20 15-18q11-2 15 18z"/></g>
+<g fill="none" stroke="var(--sub)" stroke-width="2"><circle cx="120" cy="45" r="28"/><path d="M105 40l28-5 3 16-28 6z"/></g>
+<g fill="none" stroke="var(--sub)" stroke-width="2"><circle cx="195" cy="45" r="28"/><circle cx="187" cy="44" r="7"/><circle cx="201" cy="40" r="6"/><circle cx="198" cy="54" r="7"/></g>
+<g class="scope" fill="none" stroke="var(--main)" stroke-width="3"><circle cx="45" cy="45" r="33"/><path d="M45 6v14M45 70v14M6 45h14M70 45h14"/><path class="beam" d="M18 45h54"/></g>
+</svg>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><progress id="bar" max="100" value="0" aria-label="進捗" style="flex:1;min-width:0;height:18px;accent-color:var(--main)"></progress><b id="pct" style="width:3.2em;text-align:right;color:var(--main)">0%</b></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="sub" id="cnt"></span><button id="stop" style="font-size:.8rem;padding:2px 8px">残りを中止</button></div>
 </dialog>
 <dialog id="dlg" style="width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px">
 <h2 style="font-size:1.1rem;margin:0 0 8px">API設定</h2>
@@ -125,6 +160,10 @@ body.detail main{display:block}
 
 
 <p class="warn" id="msg" role="status"></p>
+<dialog id="zoom" aria-label="写真の拡大" style="width:96vw;max-width:96vw;height:92vh;max-height:92vh;padding:8px;background:var(--card);color:var(--ink)">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="sub">画像を押すと、さらに拡大・元に戻します</span><button id="zclose">✕ 閉じる</button></div>
+<div style="overflow:auto;height:calc(100% - 52px);margin-top:8px;text-align:center"><img id="zimg" alt="拡大した写真"></div>
+</dialog>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -164,14 +203,14 @@ async function post(url,headers,body){
 const BUSY=[500,502,503,504,529];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let used='';
-async function ask(){
+async function ask(pair){
  const c=conf(cfg.prov);
  const models=[...new Set([c.model,...c.sub.split(/[,、]/).map(x=>x.trim()).filter(Boolean)])];
  let last;
  for(const [i,m] of models.entries()){
   if(i)$('msg').textContent=`別のモデル（${m}）で接続しています…`;
   for(let t=0;t<2;t++){
-   try{const r=await askOnce(m);used=m;return r}
+   try{const r=await askOnce(m,pair);used=m;return r}
    catch(e){
     last=e;
     if(e.name==='TimeoutError'){$('msg').textContent='60秒以内に応答がありませんでした。';break}
@@ -186,9 +225,9 @@ async function ask(){
  if(last.name==='TimeoutError'||BUSY.includes(last.status))throw new Error('どのモデルも応答できませんでした。数分後に押し直すか、歯車から別のサービスに切り替えてください。');
  throw last;
 }
-async function askOnce(model){
+async function askOnce(model,pair){
  const n=cfg.prov,{key,url}=conf(n);
- const imgs=await Promise.all(blobs.map(b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(b)})));
+ const imgs=await Promise.all(pair.map(b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(b)})));
  const names=['配膳時','下膳時'],b64=u=>u.split(',')[1],auth={authorization:'Bearer '+key};
  let t='';
  if(n==='gemini'){
@@ -237,50 +276,73 @@ const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者
 type の区分：主食はご飯・粥・パン・麺。副食は主菜（肉・魚・卵・大豆製品が中心のおかず）。副菜は野菜・芋・海藻などの小鉢、和え物、漬物。汁物と飲み物は別にします。丼物やカレーのように混ざった一皿は主食にします。
 次のJSONだけを返してください。
 {"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|副菜|汁物|飲み物","position":"配膳写真での位置","shape":"器の形状","dishBefore":[{"x":0,"y":0}],"dishAfter":[{"x":0,"y":0}],"before":[[{"x":0,"y":0}]],"after":[[{"x":0,"y":0}]],"remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
-let timer=0;
-function progStart(){
- const t0=Date.now();
- const tick=()=>{
-  const m=$('msg').textContent;
-  $('stage').textContent=batch+(m&&!m.startsWith('判定しています')?m:Date.now()-t0<20000?'判定しています…':'判定しています。もう少しお待ちください…');
- };
- tick();$('prog').showModal();timer=setInterval(tick,300);
+let timer=0,t0=0,took=20;
+function setPct(v){$('bar').value=$('tbar').value=v;$('pct').textContent=$('tpct').textContent=Math.floor(v)+'%'}
+let mini=false;
+function panel(){
+ const bar=working&&mini;$('task').hidden=!bar;document.body.classList.toggle('tasked',bar);
+ if(working&&!mini){if(!$('prog').open)$('prog').show()}else $('prog').close();
 }
-function progStop(){clearInterval(timer);$('prog').close()}
-$('prog').oncancel=e=>e.preventDefault();
+$('mini').onclick=()=>{mini=true;panel()};
+$('restore').onclick=()=>{mini=false;panel()};
 let batch='',curId=null,items=[],stopped=false;
 function configured(){
  const c=conf(cfg.prov);
  if(c.key&&c.model&&(cfg.prov!=='custom'||c.url))return true;
  $('msg').textContent='右上の歯車からAPIを設定してください。';return false;
 }
-async function judge(){
- const v=ver;$('out').hidden=true;$('msg').textContent='判定しています…';
- try{
-  const r=await ask();
-  if(v!==ver)throw new Error('写真が変更されたため中止しました。');
-  if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length)throw new Error(r.retake||'器を見つけられませんでした。撮り直してください。');
-  dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.floor(100-Math.min(100,Math.max(0,x.remaining))):null}));
-  dishes.forEach(x=>x.ai=x.v);
-  show();
-  $('msg').textContent=used!==conf(cfg.prov).model?`予備のモデル（${used}）で判定しました。`:'';
-  return '';
- }catch(e){
-  const m='判定できませんでした。'+(e instanceof TypeError?'インターネット接続を確認してください。':e.message);
-  $('msg').textContent=m;return m;
- }
-}
 function screen(detail){document.body.classList.toggle('detail',detail);scrollTo(0,0)}
 $('home').onclick=()=>screen(false);
 $('msg').onclick=()=>$('msg').textContent='';
-function show(){$('out').hidden=false;paint();calc();if(!batch){selUser='';renderDay();screen(true)}render()}
+function show(){$('out').hidden=false;paint();calc();selUser='';renderDay();screen(true);render()}
 function lock(on){busy=on;ready();$('all').disabled=$('stock').disabled=on}
+const jobs=[];let working=false,total=0,done=0;
+const needCheck=list=>list.some(x=>x.v===null||x.confidence==='低'||(x.type!=='汁物'&&x.type!=='飲み物'&&!x.byDot)||(x.byDot&&x.ai!==null&&Math.abs(x.ai-x.dot)>=30));
+const count=()=>$('cnt').textContent=$('tcnt').textContent=working?`${Math.min(done+1,total)}/${total}`:'';
+function enqueue(ids){
+ ids.forEach(id=>{if(!jobs.includes(id)){jobs.push(id);total++}});
+ count();grid();work();
+}
+async function analyze(pair){
+ const r=await ask(pair);
+ if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length)throw new Error(r.retake||'器を見つけられませんでした。撮り直してください。');
+ const found=r.dishes.map(x=>{const v=typeof x.remaining==='number'?Math.floor(100-Math.min(100,Math.max(0,x.remaining))):null;return {...x,v,ai:v}});
+ const imgs=await Promise.all(pair.map(async b=>{const im=new Image();im.src=URL.createObjectURL(b);await im.decode();return im}));
+ paint(found,imgs,[document.createElement('canvas'),document.createElement('canvas')]);calc(found);
+ imgs.forEach(im=>URL.revokeObjectURL(im.src));
+ return found;
+}
+async function work(){
+ if(working)return;working=true;let ok=0,ng=0;
+ panel();count();
+ while(jobs.length){
+  const id=jobs[0],it=items.find(x=>x.id===id);
+  if(it){
+   t0=Date.now();setPct(0);clearInterval(timer);
+   timer=setInterval(()=>{const r=(Date.now()-t0)/1000/took;setPct(Math.min(99,r<1?90*r:90+9*(1-Math.exp(1-r))))},200);
+   let found=null,error='';
+   try{found=await analyze(it.blobs);took=Math.max(5,(Date.now()-t0)/1000)}
+   catch(e){error='判定できませんでした。'+(e instanceof TypeError?'インターネット接続を確認してください。':e.message)}
+   clearInterval(timer);setPct(100);
+   const now=items.find(x=>x.id===id);
+   if(now&&now.blobs[0]===it.blobs[0]&&now.blobs[1]===it.blobs[1]){
+    now.dishes=found;now.error=error;now.recorded=false;
+    try{await put(now);found?ok++:ng++}catch(e){ng++}
+   }
+   if(/APIキー|接続先URL|インターネット/.test(error)){$('msg').textContent=error;jobs.length=0;break}
+  }
+  jobs.shift();done++;count();grid();
+ }
+ working=false;total=done=0;panel();grid();
+ if(ok||ng)$('msg').textContent=`AI判定が終わりました（成功${ok}件、失敗${ng}件）。`;
+}
 $('run').onclick=async()=>{
  if(!blobs[0]||!blobs[1]){$('msg').textContent='配膳時と下膳時の写真を両方選んでください。';return}
  if(!configured())return;
- lock(true);batch='';progStart();
- const err=await judge();progStop();lock(false);
- if(!err)await stockSave(true);
+ const it=await stockSave();if(!it)return;
+ it.dishes=null;it.error='';it.recorded=false;await put(it);
+ enqueue([it.id]);
+ $('msg').textContent=`${it.user}さんを判定中です。続けて撮影できます。`;
 };
 const wari=v=>Math.floor(v/10);
 const band=v=>v===null?'b0':v<30?'b1':v<50?'b2':v<80?'b3':'b4';
@@ -308,14 +370,14 @@ function maskOf(polys,w,h,scale){
  return g.getImageData(0,0,w,h).data;
 }
 /* 器の内側をドット単位で判定し、食べ物のドット数÷器のドット数を返す */
-function paint(){
+function paint(list=dishes,imgs=[$('i0'),$('i1')],cvs=[$('m0'),$('m1')]){
  const th=+$('th').value;
  ['before','after'].forEach((key,n)=>{
-  const im=$('i'+n),c=$('m'+n),g=c.getContext('2d',{willReadFrequently:true});
+  const im=imgs[n],c=cvs[n],g=c.getContext('2d',{willReadFrequently:true});
   const w=c.width=im.naturalWidth,h=c.height=im.naturalHeight;g.drawImage(im,0,0);
   const data=g.getImageData(0,0,w,h),p=data.data,src=p.slice(),labels=[];
   const at=k=>lab(src[k*4],src[k*4+1],src[k*4+2]);
-  dishes.forEach((x,i)=>{
+  list.forEach((x,i)=>{
    x.ratio=x.ratio||[null,null];x.ratio[n]=null;
    const dish=points(x[n?'dishAfter':'dishBefore'],w,h);if(dish.length<3)return;
    const inner=maskOf([dish],w,h,.92),core=maskOf([dish],w,h,.75);
@@ -357,8 +419,8 @@ function paint(){
  });
 }
 /* 配膳時を10割として、減った分を摂取とする。汁物・飲み物と判定困難な器はAIの推定 */
-function calc(){
- dishes.forEach(x=>{
+function calc(list=dishes){
+ list.forEach(x=>{
   const [b,a]=x.ratio||[];
   x.byDot=x.type!=='汁物'&&x.type!=='飲み物'&&b>=.08&&a!==null&&a!==undefined;
   x.dot=x.byDot?(a/b<0.1?100:Math.floor(Math.max(0,1-a/b)*100+1e-9)):null;
@@ -421,7 +483,7 @@ async function stockSave(keep){
  try{await put(it)}catch(e){return false}
  if(old)items[items.indexOf(old)]=it;else items.push(it);
  if(keep){curId=it.id;$('f0').value=$('f1').value=''}else clearForm();
- list();$('msg').textContent=`${user}さんを保存しました。`;return true;
+ list();$('msg').textContent=`${user}さんを保存しました。`;return it;
 }
 $('stock').onclick=()=>stockSave();
 async function autoSave(key){
@@ -430,25 +492,12 @@ async function autoSave(key){
  armed=key;screen(false);$('msg').textContent+=' 破棄して移る場合は、もう一度同じ操作をしてください。';return false;
 }
 
-$('stop').onclick=()=>{stopped=true;$('stop').textContent='この件が終わると停止します'};
-$('all').onclick=async()=>{
- const todo=items.filter(x=>x.blobs[0]&&x.blobs[1]&&!x.dishes);
+$('stop').onclick=()=>{jobs.splice(1);total=done+jobs.length;count();$('msg').textContent='この件が終わると停止します。'};
+$('all').onclick=()=>{
+ const todo=items.filter(x=>x.blobs[0]&&x.blobs[1]&&!x.dishes&&!jobs.includes(x.id));
  if(!todo.length){$('msg').textContent='判定待ちはありません。';return}
  if(!configured())return;
- lock(true);stopped=false;$('stop').hidden=false;$('stop').textContent='この件で中止する';batch='';progStart();
- let ok=0,ng=0;
- try{
-  for(const [n,it] of todo.entries()){
-   if(stopped)break;
-   batch=`${n+1}/${todo.length}件目 ${it.user}さん：`;
-   await load(it);
-   const err=await judge();
-   if(err){it.error=err;ng++}else{it.dishes=dishes;it.error='';ok++}
-   await put(it);list();
-   if(/APIキー|接続先URL|インターネット/.test(err))break;
-  }
- }finally{progStop();$('stop').hidden=true;batch='';clearForm();lock(false);list()}
- $('msg').textContent=`まとめて判定：成功${ok}件、失敗${ng}件。利用者一覧のマスで確認してください。`;
+ enqueue(todo.map(x=>x.id));$('msg').textContent=`${todo.length}件を判定します。続けて撮影できます。`;
 };
 const saveRecord=$('save').onclick;
 $('save').onclick=async()=>{
@@ -460,16 +509,28 @@ const MEALS=['朝食','昼食','夕食'];
 let names=[],armed='';
 try{names=JSON.parse(localStorage.getItem('mealNames'))||[]}catch(e){}
 const find=(user,meal)=>items.find(x=>x.user===user&&x.date===$('date').value&&x.meal===meal);
+const TESTS={
+ nob:it=>!it?.blobs[0],
+ noa:it=>!it?.blobs[1],
+ noj:it=>!it?.dishes,
+ chk:it=>!!it&&(!!it.error||(!!it.dishes&&!it.recorded))
+};
+const svg=(c,d)=>`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px;margin-right:2px">${d}</svg>`;
+const MICON={'朝食':svg('#ff8a3d','<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.500 6.500L12 4l2.500 2.500M4.500 11.500l2 1.500M19.500 11.500l-2 1.500"/>'),
+'昼食':svg('#f2b705','<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
+'夕食':svg('#8c9eff','<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>')};
 function grid(){
  const all=[...new Set([...names,...items.map(x=>x.user)])].sort((a,b)=>a.localeCompare(b,'ja'));
  $('gday').value=$('date').value;
+ const cond=$('fcond').value,shown=all.filter(u=>!cond||($('fmeal').value?[$('fmeal').value]:MEALS).some(m=>TESTS[cond](find(u,m))));
+ $('fcount').textContent=`${shown.length}人／${all.length}人`;
  renderDay();
- $('grid').innerHTML='<tr><th>利用者</th>'+['朝','昼','夕'].map(m=>`<th>${m}<div class="sub">配 下 判</div></th>`).join('')+'</tr>'+
- (all.map(u=>`<tr><td><button data-name="${esc(u)}" style="letter-spacing:0;text-align:left;text-decoration:underline">${esc(u)}</button></td>`+MEALS.map(m=>{
-  const it=find(u,m),marks=[it?.blobs[0]?'●':'○',it?.blobs[1]?'●':'○',it?.dishes?'●':it?.error?'！':'○'];
+ $('grid').innerHTML='<tr><th>利用者</th>'+['朝','昼','夕'].map((m,n)=>`<th>${MICON[MEALS[n]]}${m}<div class="sub">配 下 判</div></th>`).join('')+'</tr>'+
+ (shown.map(u=>`<tr><td><button data-name="${esc(u)}" style="letter-spacing:0;text-align:left">${esc(u)}</button></td>`+MEALS.map(m=>{
+  const it=find(u,m),marks=[it?.blobs[0]?'●':'',it?.blobs[1]?'●':'',it&&jobs.includes(it.id)?'…':it?.error||(it?.dishes&&!it.recorded&&needCheck(it.dishes))?'<i class="need">要</i>':it?.dishes?'●':''];
   const on=$('user').value===u&&$('meal').value===m;
-  return `<td><button class="${on?'sel':''}" data-u="${esc(u)}" data-m="${m}" title="配膳${marks[0]} 下膳${marks[1]} 判定${marks[2]}">${marks.join('')}${it?.dishes?['主','副','菜'].map((l,n)=>{const v=rate(it.dishes,TYPES[n]);return `<span class="pc ${band(v)}">${l} ${v===null?'―':wari(v)+'割'}</span>`}).join(''):''}</button></td>`;
- }).join('')+'</tr>').join('')||'<tr><td colspan="4">利用者を追加してください。</td></tr>');
+  return `<td><button class="${on?'sel':''}" data-u="${esc(u)}" data-m="${m}">${marks.map(v=>`<span class="mk">${v}</span>`).join('')}${it?.dishes?['主','副','菜'].map((l,n)=>{const v=rate(it.dishes,TYPES[n]);return `<span class="pc ${band(v)}">${l} ${v===null?'―':wari(v)+'割'}</span>`}).join(''):''}</button></td>`;
+ }).join('')+'</tr>').join('')||`<tr><td colspan="4">${all.length?'該当する利用者はいません。':'利用者を追加してください。'}</td></tr>`);
 }
 const unsaved=()=>{const it=items.find(x=>x.id===curId);return [0,1].some(n=>blobs[n]&&(!it||(it.blobs[n]!==blobs[n]&&$('f'+n).value)))};
 $('grid').onclick=$('day').onclick=async e=>{
@@ -477,6 +538,10 @@ $('grid').onclick=$('day').onclick=async e=>{
  if(b.dataset.remove){
   if(b.textContent==='削除'){b.textContent='もう一度押すと削除';return}
   const id=b.dataset.remove;await tx('readwrite',o=>o.delete(id));items=items.filter(x=>x.id!==id);if(curId===id)clearForm();grid();return;
+ }
+ if(b.dataset.id){
+  const it=items.find(x=>x.id===b.dataset.id);if(!it||!await autoSave('h'+it.id))return;
+  screen(false);await load(it);lastDate=it.date;grid();if(it.dishes){dishes=it.dishes;show()}return;
  }
  if(b.dataset.name){if(!await autoSave('n'+b.dataset.name))return;selUser=b.dataset.name;$('out').hidden=true;renderDay();screen(true);return}
  const {u,m}=b.dataset,key=u+m;
@@ -508,21 +573,31 @@ $('gday').onchange=()=>setDate($('gday').value);
 const shift=n=>{const t=new Date(lastDate+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);setDate(t.toISOString().slice(0,10))};
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 let selUser='',urls=[];
+const ORDER=['朝食','昼食','おやつ','夕食'];
 function renderDay(){
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
  $('day').hidden=!selUser;if(!selUser)return;
  const pct=(it,type)=>badge(rate(it.dishes,type));
  const photo=(b,label)=>{if(!b)return `<div class="sub">${label}：写真なし</div>`;const u=URL.createObjectURL(b);urls.push(u);return `<figure style="margin:0"><figcaption class="sub">${label}</figcaption><img src="${u}" alt="${label}" style="width:100%"></figure>`};
- $('day').innerHTML=`<h2 style="font-size:1.05rem;margin:0">${esc(selUser)}さん　${esc($('date').value)}</h2>`+[...MEALS,...(find(selUser,'おやつ')?['おやつ']:[])].map(m=>{
-  const it=find(selUser,m);
-  return `<div class="res"><b>${m}</b>　<span class="sub">${esc(it?status(it):'記録なし')}</span>
+ $('day').innerHTML=`<h2 style="font-size:1.05rem;margin:0">${esc(selUser)}さんの食事記録（新しい順）</h2>`+(items.filter(x=>x.user===selUser).sort((p,q)=>q.date.localeCompare(p.date)||ORDER.indexOf(q.meal)-ORDER.indexOf(p.meal)).map(it=>{const m=it.meal;
+  return `<div class="res">${MICON[m]||''}<b>${esc(it.date)}　${m}</b>　<span class="sub">${esc(it?status(it):'記録なし')}</span>
   ${it?`<div class="grid">${photo(it.blobs[0],'配膳')}${photo(it.blobs[1],'下膳')}</div>`:''}
   ${it?.dishes?`<div>${TYPES.slice(0,3).map(t=>`${t} ${pct(it,t)}`).join('　')}</div><div class="sub">${it.dishes.map(x=>`${esc(x.name)} ${badge(x.v)}`).join(' ／ ')}</div>`:''}
-  <button data-u="${esc(selUser)}" data-m="${m}">${it?'開く':'撮影する'}</button> ${it?`<button data-remove="${it.id}">削除</button>`:''}</div>`;
- }).join('');
+  <button data-id="${it.id}">開く</button> ${it?`<button data-remove="${it.id}">削除</button>`:''}</div>`;
+ }).join('')||'<p class="sub">まだ記録がありません。</p>');
 }
 $('meal').onchange=grid;
+$('fcond').onchange=$('fmeal').onchange=grid;
 tx('readonly',o=>o.getAll()).then(a=>{items=a;list()}).catch(()=>{$('msg').textContent='このブラウザでは取りだめを利用できません。';$('stock').disabled=true});
+
+const fit=big=>{const z=$('zimg');z.dataset.big=big?'1':'';z.style.cssText=big?'width:250%;max-width:none;cursor:zoom-out':'max-width:100%;max-height:100%;cursor:zoom-in'};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.shot img,#day img,#m0,#m1');if(!t)return;
+ e.preventDefault();
+ $('zimg').src=t.tagName==='CANVAS'?t.toDataURL('image/jpeg',.92):t.src;fit(false);$('zoom').showModal();
+});
+$('zimg').onclick=()=>fit(!$('zimg').dataset.big);
+$('zclose').onclick=()=>$('zoom').close();
 </script>
 </body>
 </html>
