@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>食事摂取量の自動判定</title>
+<meta name="claude:search" content="配膳時と下膳時の写真2枚から、器と料理をAIが判定し、摂取割合を推定するツール。結果は手で修正して記録できる。">
+<style>
+:root{--bg:#eef2ef;--card:#fff;--ink:#22302b;--sub:#5d6b65;--line:#cbd6d0;--main:#2f6b54;--warn:#a8481c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151c19;--card:#1f2925;--ink:#e6eee9;--sub:#a3b2ab;--line:#3a4a43;--main:#4f9d7f;--warn:#f09a6c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151c19;--card:#1f2925;--ink:#e6eee9;--sub:#a3b2ab;--line:#3a4a43;--main:#4f9d7f;--warn:#f09a6c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.3rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+input,select,button,textarea{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}button:disabled{opacity:.5}
+.go{width:100%;background:var(--main);border-color:var(--main);color:#fff;font-weight:bold;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shot{display:block;border:1px dashed var(--line);border-radius:8px;padding:8px;text-align:center;min-height:130px;cursor:pointer}
+.shot img{max-width:100%;max-height:150px;display:block;margin:6px auto}
+.shot input{position:absolute;opacity:0;width:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.sub{color:var(--sub);font-size:.85rem}.warn{color:var(--warn);font-size:.85rem}
+.big{font-size:1.8rem;font-weight:bold;color:var(--main)}
+.res{border-top:1px solid var(--line);padding:8px 0}
+textarea{width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>食事摂取量の自動判定</h1>
+<section>
+<div class="row"><input id="user" placeholder="利用者名（送信されません）"><input id="date" type="date"><select id="meal"><option>朝食</option><option selected>昼食</option><option>夕食</option><option>おやつ</option></select></div>
+<div class="grid">
+<label class="shot"><b>配膳時</b><img id="i0" hidden alt="配膳時"><input id="f0" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
+<label class="shot"><b>下膳時</b><img id="i1" hidden alt="下膳時"><input id="f1" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
+</div>
+<p class="sub">斜め上から、器の中身が全部見えるように、2枚を同じ向きで撮ってください。写真はAI（Claude）に送って判定します。顔や名札は写さないでください。</p>
+<button class="go" id="run" disabled>判定する</button>
+<p class="warn" id="msg" role="status"></p>
+</section>
+<section id="out" hidden>
+<div id="total"></div>
+<div id="list"></div>
+<p class="sub">写真からの推定値です。目で確認し、違う値は修正してください。</p>
+<button class="go" id="save">記録を保存する</button>
+<button class="go" id="copy">記録をコピーする（表計算に貼り付け）</button>
+<textarea id="tsv" rows="4" hidden></textarea>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blobs=[];let dishes=[],sample=null,ver=0;
+const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const ready=()=>$('run').disabled=!(sample&&blobs[0]&&blobs[1]);
+(async()=>{
+ try{sample=window.claude?await window.claude.use('sample'):null;if(sample&&!(await sample.limits()).images)sample=null}catch(e){sample=null}
+ if(!sample)$('msg').textContent='この画面では画像の自動判定を利用できません。claude.ai にサインインして開いてください。';
+ ready();
+})();
+[0,1].forEach(n=>$('f'+n).onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const im=new Image();
+ im.onload=()=>{
+  const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  $('i'+n).src=c.toDataURL('image/jpeg',.85);$('i'+n).hidden=false;
+  c.toBlob(b=>{blobs[n]=b;ver++;dishes=[];$('out').hidden=true;$('msg').textContent='';ready()},'image/jpeg',.85);
+ };
+ im.onerror=()=>$('msg').textContent='画像を読み込めません。JPEGかPNGを選んでください。';
+ im.src=URL.createObjectURL(f);
+});
+const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者です。1枚目が配膳時、2枚目が下膳時の写真です。
+器の形・色・位置と食材から、器ごとに対応づけて、料理を判定してください。器の位置は入れ替わることがあります。
+残量は器の形状（深さ・底のすぼまり）と盛りの高さを考えた「量（体積）」で、配膳時を100とした値にします。面積だけで判断しないでください。
+見えない、隠れている、ふた付きなど判断できない器は remaining を null にします。推測で埋めないでください。
+2枚が同じ食事と思えない、または暗い・ぼけている場合は、retake に撮り直しの指示を日本語で書き、dishes を空にします。
+次のJSONだけを返してください。
+{"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
+$('run').onclick=async()=>{
+ const v=ver;$('run').disabled=true;$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
+ try{
+  const r=await sample.json(PROMPT,{images:[blobs[0],blobs[1]],modelTier:'complex',cache:false});
+  if(v!==ver)return;
+  if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length){$('msg').textContent=r.retake||'器を見つけられませんでした。明るい場所で撮り直してください。';return}
+  dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
+  $('msg').textContent='';$('out').hidden=false;render();
+ }catch(e){
+  $('msg').textContent=e.code==='rate_limited'?'利用が集中しています。少し待ってから押してください。':e.code==='not_granted'?'判定には利用の許可が必要です。':'判定できませんでした。もう一度押してください。';
+ }finally{ready()}
+};
+const avg=t=>{const a=dishes.filter(x=>x.type===t&&x.v!==null);return a.length?Math.round(a.reduce((s,x)=>s+x.v,0)/a.length/10):null};
+const fmt=v=>v===null?'―':v+'/10';
+function render(){
+ $('total').innerHTML=['主食','副食','汁物','飲み物'].map(t=>`${t} <span class="big">${fmt(avg(t))}</span> `).join('');
+ $('list').innerHTML=dishes.map((x,i)=>`<div class="res"><b>${esc(x.name)}</b>（${esc(x.type)}・${esc(x.position)}）
+<div class="row"><select data-i="${i}" aria-label="摂取割合"><option value="">未判定</option>${[...Array(11)].map((_,n)=>`<option value="${n*10}" ${x.v===n*10?'selected':''}>${n*10}%摂取</option>`).join('')}</select></div>
+<div class="${x.v===null||x.confidence==='低'?'warn':'sub'}">確信度：${esc(x.confidence)}　${esc(x.reason)}</div></div>`).join('');
+}
+$('list').onchange=e=>{dishes[e.target.dataset.i].v=e.target.value===''?null:+e.target.value;render()};
+let records=[];try{records=JSON.parse(localStorage.getItem('mealAuto'))||[]}catch(e){}
+$('save').onclick=()=>{
+ if(!$('user').value.trim()){$('msg').textContent='利用者名を入力してください。';return}
+ if(dishes.some(x=>x.v===null)){$('msg').textContent='未判定の器があります。割合を選んでください。';return}
+ records.push([$('date').value,$('meal').value,$('user').value.trim(),...['主食','副食','汁物','飲み物'].map(t=>avg(t)??''),dishes.map(x=>`${x.name}:${x.v}%`).join(' / ')]);
+ try{localStorage.setItem('mealAuto',JSON.stringify(records));$('msg').textContent=`保存しました（全${records.length}件）`}
+ catch(e){$('msg').textContent='この端末に保存できません。コピーして控えてください。'}
+};
+$('copy').onclick=async()=>{
+ const t=[['日付','食事','利用者名','主食','副食','汁物','飲み物','内訳'],...records].map(r=>r.map(v=>String(v).replace(/[\t\r\n]/g,' ').replace(/^[=+\-@]/,"'$&")).join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent=`${records.length}件をコピーしました`}
+ catch(e){$('tsv').hidden=false;$('tsv').value=t;$('tsv').select();$('msg').textContent='下の欄を選んでコピーしてください。'}
+};
+</script>
+</body>
+</html>
