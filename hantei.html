@@ -33,6 +33,8 @@ textarea{width:100%}
 <h1>食事摂取量の自動判定</h1>
 <section>
 <div class="row"><input id="user" placeholder="利用者名（送信されません）"><input id="date" type="date"><select id="meal"><option>朝食</option><option selected>昼食</option><option>夕食</option><option>おやつ</option></select></div>
+<div class="row"><input id="key" type="password" autocomplete="off" placeholder="APIキー（sk-ant-…）" style="flex:1;min-width:14em"><label class="sub"><input id="keep" type="checkbox">この端末に保存</label></div>
+<p class="sub">APIキーは console.anthropic.com で発行します（利用は有料）。共用の端末では保存しないでください。キーを保存したファイルや端末を他の人に渡さないでください。</p>
 <div class="grid">
 <label class="shot"><b>配膳時</b><img id="i0" hidden alt="配膳時"><input id="f0" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
 <label class="shot"><b>下膳時</b><img id="i1" hidden alt="下膳時"><input id="f1" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
@@ -53,15 +55,24 @@ textarea{width:100%}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const blobs=[];let dishes=[],sample=null,ver=0;
+const blobs=[];let dishes=[],ver=0;
 const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-let busy=false,checked=false;
+let busy=false;
 const ready=()=>$('run').disabled=busy;
-(async()=>{
- try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sample=null}
- checked=true;
- if(!sample)$('msg').textContent=NG;
-})();
+try{const k=localStorage.getItem('mealKey');if(k){$('key').value=k;$('keep').checked=true}}catch(e){}
+const storeKey=()=>{try{$('keep').checked?localStorage.setItem('mealKey',$('key').value.trim()):localStorage.removeItem('mealKey')}catch(e){}};
+$('key').onchange=$('keep').onchange=storeKey;
+async function ask(){
+ const images=await Promise.all(blobs.map(b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=ng;r.readAsDataURL(b)})));
+ const content=[];
+ images.forEach((data,n)=>content.push({type:'text',text:n?'下膳時':'配膳時'},{type:'image',source:{type:'base64',media_type:'image/jpeg',data}}));
+ content.push({type:'text',text:PROMPT});
+ const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':$('key').value.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:8000,messages:[{role:'user',content}]})});
+ const j=await res.json();
+ if(!res.ok)throw new Error(res.status===401?'APIキーが正しくありません。':res.status===429?'利用が集中しています。少し待ってください。':res.status+' '+(j.error?.message||''));
+ const t=j.content.filter(c=>c.type==='text').map(c=>c.text).join('');
+ return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+}
 [0,1].forEach(n=>$('f'+n).onchange=e=>{
  const f=e.target.files[0];if(!f)return;
  const im=new Image();
@@ -74,7 +85,6 @@ const ready=()=>$('run').disabled=busy;
  im.onerror=()=>$('msg').textContent='画像を読み込めません。JPEGかPNGを選んでください。';
  im.src=URL.createObjectURL(f);
 });
-const NG='この画面ではAI判定を使えません。HTMLファイルを直接開いた場合やプレビュー表示では動きません。チャットの「食事摂取量の自動判定」のカードから開いてください。';
 const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者です。1枚目が配膳時、2枚目が下膳時の写真です。
 器の形・色・位置と食材から、器ごとに対応づけて、料理を判定してください。器の位置は入れ替わることがあります。
 残量は器の形状（深さ・底のすぼまり）と盛りの高さを考えた「量（体積）」で、配膳時を100とした値にします。面積だけで判断しないでください。
@@ -84,16 +94,17 @@ const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者
 {"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
 $('run').onclick=async()=>{
  if(!blobs[0]||!blobs[1]){$('msg').textContent=(!blobs[0]?'配膳時':'下膳時')+'の写真がまだ読み込めていません。もう一度選んでください。';return}
- if(!sample){$('msg').textContent=checked?NG:'準備中です。少し待ってから、もう一度押してください。';return}
+ if(!$('key').value.trim()){$('msg').textContent='APIキーを入力してください。';return}
+ storeKey();
  const v=ver;busy=true;ready();$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
  try{
-  const r=await sample.json(PROMPT,{images:[blobs[0],blobs[1]],modelTier:'complex',cache:false});
+  const r=await ask();
   if(v!==ver)return;
   if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length){$('msg').textContent=r.retake||'器を見つけられませんでした。明るい場所で撮り直してください。';return}
   dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
   $('msg').textContent='';$('out').hidden=false;render();
  }catch(e){
-  $('msg').textContent=e.code==='rate_limited'?'利用が集中しています。少し待ってから押してください。':e.code==='not_granted'?'判定には利用の許可が必要です。':'判定できませんでした。もう一度押してください。（エラー：'+(e.code||e.message||'不明')+'）';
+  if(v===ver)$('msg').textContent='判定できませんでした。'+(e instanceof TypeError?'インターネット接続を確認してください。':e.message);
  }finally{busy=false;ready()}
 };
 const avg=t=>{const a=dishes.filter(x=>x.type===t&&x.v!==null);return a.length?Math.round(a.reduce((s,x)=>s+x.v,0)/a.length/10):null};
