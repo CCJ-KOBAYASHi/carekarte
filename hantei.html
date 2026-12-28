@@ -32,6 +32,12 @@ textarea{width:100%}
 <main>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>食事摂取量の自動判定</h1><button id="gear" aria-label="API設定" title="API設定" style="font-size:1.4rem;line-height:1">⚙️</button></div>
 <p class="sub" id="now"></p>
+<dialog id="prog" aria-label="判定の進捗" style="width:min(86vw,340px);text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px">
+<div class="big" id="pct" style="font-size:2.6rem">0%</div>
+<progress id="bar" max="100" value="0" aria-label="進捗" style="width:100%;height:18px;accent-color:var(--main)"></progress>
+<p id="stage" role="status"></p>
+<p class="sub">割合は経過時間からの目安です。</p>
+</dialog>
 <dialog id="dlg" style="width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px">
 <h2 style="font-size:1.1rem;margin:0 0 8px">API設定</h2>
 <label>AIサービス<select id="prov" style="width:100%"></select></label>
@@ -93,11 +99,33 @@ now();
 async function post(url,headers,body){
  const res=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
  const j=await res.json().catch(()=>({}));
- if(!res.ok)throw new Error((res.status===401||res.status===403?'APIキーを確認してください。':res.status===404?'モデル名か接続先URLを確認してください。':res.status===429?'利用上限に達しました。少し待つか、契約内容を確認してください。':'')+`（${res.status} ${j.error?.message||''}）`);
+ if(!res.ok)throw Object.assign(new Error((res.status===401||res.status===403?'APIキーを確認してください。':res.status===404?'モデル名か接続先URLを確認してください。':res.status===429?'利用上限に達しました。少し待つか、契約内容を確認してください。':'')+`（${res.status} ${j.error?.message||''}）`),{status:res.status});
  return j;
 }
+const BUSY=[500,502,503,504,529];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let used='';
 async function ask(){
- const n=cfg.prov,{key,model,url}=conf(n);
+ const n=cfg.prov,first=conf(n).model;
+ const models=[...new Set(n==='gemini'?[first,'gemini-3.6-flash','gemini-3.5-flash-lite']:[first])];
+ let last;
+ for(const [i,m] of models.entries()){
+  for(let t=0;t<3;t++){
+   try{const r=await askOnce(m);used=m;return r}
+   catch(e){
+    last=e;
+    if(e.status===404&&i>0)break;
+    if(!BUSY.includes(e.status))throw e;
+    if(t<2){$('msg').textContent=`混雑しています。自動で再試行します…（${m}・${t+2}回目）`;await wait([3000,8000][t])}
+   }
+  }
+  if(models[i+1])$('msg').textContent='別のモデルに切り替えて判定しています…';
+ }
+ if(BUSY.includes(last.status))throw new Error('AIサービスが混雑しています。数分後に押し直すか、歯車から別のサービスに切り替えてください。（'+last.status+'）');
+ throw last;
+}
+async function askOnce(model){
+ const n=cfg.prov,{key,url}=conf(n);
  const imgs=await Promise.all(blobs.map(b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(b)})));
  const names=['配膳時','下膳時'],b64=u=>u.split(',')[1],auth={authorization:'Bearer '+key};
  let t='';
@@ -105,6 +133,7 @@ async function ask(){
   const parts=imgs.flatMap((u,i)=>[{text:names[i]},{inlineData:{mimeType:'image/jpeg',data:b64(u)}}]);
   const j=await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{'x-goog-api-key':key},{contents:[{role:'user',parts:[...parts,{text:PROMPT}]}],generationConfig:{responseMimeType:'application/json'}});
   t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+  if(!t)throw new Error('AIが回答を返しませんでした（理由：'+(j.promptFeedback?.blockReason||j.candidates?.[0]?.finishReason||'不明')+'）。写真を撮り直してください。');
  }else if(n==='openai'){
   const content=imgs.flatMap((u,i)=>[{type:'input_text',text:names[i]},{type:'input_image',image_url:u}]);
   const j=await post('https://api.openai.com/v1/responses',auth,{model,input:[{role:'user',content:[...content,{type:'input_text',text:PROMPT}]}]});
@@ -124,7 +153,7 @@ async function ask(){
  const f=e.target.files[0];if(!f)return;
  const im=new Image();
  im.onload=()=>{
-  const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  const s=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   $('i'+n).src=c.toDataURL('image/jpeg',.85);$('i'+n).hidden=false;
   c.toBlob(b=>{blobs[n]=b;ver++;dishes=[];$('out').hidden=true;$('msg').textContent='';ready()},'image/jpeg',.85);
@@ -139,20 +168,42 @@ const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者
 2枚が同じ食事と思えない、または暗い・ぼけている場合は、retake に撮り直しの指示を日本語で書き、dishes を空にします。
 次のJSONだけを返してください。
 {"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
+let timer=0,took=20;
+function setPct(p){$('pct').textContent=Math.floor(p)+'%';$('bar').value=p}
+function progStart(){
+ const t0=Date.now();setPct(0);$('prog').showModal();
+ const tick=()=>{
+  const sec=(Date.now()-t0)/1000,p=Math.min(95,95*(1-Math.exp(-2.5*sec/took)));
+  setPct(p);
+  const m=$('msg').textContent;
+  $('stage').textContent=m&&!m.startsWith('判定しています')?m:p<15?'写真を送っています…':p<80?'器と料理を判定しています…':'結果を待っています…';
+ };
+ timer=setInterval(tick,200);
+ progStart.t0=t0;
+}
+async function progDone(){
+ clearInterval(timer);took=Math.max(5,(Date.now()-progStart.t0)/1000);
+ setPct(100);$('stage').textContent='判定が終わりました';
+ await new Promise(r=>setTimeout(r,600));
+}
+function progStop(){clearInterval(timer);$('prog').close()}
+$('prog').oncancel=e=>e.preventDefault();
 $('run').onclick=async()=>{
  if(!blobs[0]||!blobs[1]){$('msg').textContent=(!blobs[0]?'配膳時':'下膳時')+'の写真がまだ読み込めていません。もう一度選んでください。';return}
  const c=conf(cfg.prov);
  if(!c.key||!c.model||(cfg.prov==='custom'&&!c.url)){$('msg').textContent='右上の歯車からAPIを設定してください。';return}
- const v=ver;busy=true;ready();$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
+ const v=ver;busy=true;ready();progStart();$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
  try{
   const r=await ask();
+  await progDone();
   if(v!==ver)return;
   if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length){$('msg').textContent=r.retake||'器を見つけられませんでした。明るい場所で撮り直してください。';return}
   dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
   $('msg').textContent='';$('out').hidden=false;render();
+  if(used!==conf(cfg.prov).model)$('msg').textContent=`混雑のため、予備のモデル（${used}）で判定しました。`;
  }catch(e){
   if(v===ver)$('msg').textContent='判定できませんでした。'+(e instanceof TypeError?'インターネット接続を確認してください。':e.message);
- }finally{busy=false;ready()}
+ }finally{progStop();busy=false;ready()}
 };
 const avg=t=>{const a=dishes.filter(x=>x.type===t&&x.v!==null);return a.length?Math.round(a.reduce((s,x)=>s+x.v,0)/a.length/10):null};
 const fmt=v=>v===null?'―':v+'/10';
