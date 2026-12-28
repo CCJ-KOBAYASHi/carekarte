@@ -65,6 +65,12 @@ dialog:focus,dialog:focus-visible{outline:none}
 </section>
 <section id="out" hidden>
 <div id="total"></div>
+<p class="sub">色のドット＝食べ物と判定した部分（番号は下の一覧と対応）</p>
+<div class="grid">
+<figure style="margin:0"><figcaption>配膳時</figcaption><canvas id="m0" style="width:100%"></canvas><button id="d0">画像を保存</button></figure>
+<figure style="margin:0"><figcaption>下膳時</figcaption><canvas id="m1" style="width:100%"></canvas><button id="d1">画像を保存</button></figure>
+</div>
+<label class="sub">ドット判定の感度（左ほど薄い色も食べ物とみなす）<input type="range" id="th" min="6" max="45" value="18" style="width:100%"></label>
 <div id="list"></div>
 <p class="sub">写真からの推定値です。目で確認し、違う値は修正してください。</p>
 <button class="go" id="save">記録を保存する</button>
@@ -149,7 +155,7 @@ async function askOnce(model){
   t=(j.output||[]).flatMap(o=>o.content||[]).filter(c=>c.type==='output_text').map(c=>c.text).join('');
  }else if(n==='claude'){
   const content=imgs.flatMap((u,i)=>[{type:'text',text:names[i]},{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64(u)}}]);
-  const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:8000,messages:[{role:'user',content:[...content,{type:'text',text:PROMPT}]}]});
+  const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:16000,messages:[{role:'user',content:[...content,{type:'text',text:PROMPT}]}]});
   t=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
  }else{
   const content=imgs.flatMap((u,i)=>[{type:'text',text:names[i]},{type:'image_url',image_url:{url:u}}]);
@@ -172,11 +178,17 @@ async function askOnce(model){
 });
 const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者です。1枚目が配膳時、2枚目が下膳時の写真です。
 器の形・色・位置と食材から、器ごとに対応づけて、料理を判定してください。器の位置は入れ替わることがあります。
-残量は器の形状（深さ・底のすぼまり）と盛りの高さを考えた「量（体積）」で、配膳時を100とした値にします。面積だけで判断しないでください。
+残食は次の手順で求めます。
+1) 器ごとに形状（平皿・浅鉢・深鉢・椀・コップ・仕切り皿など）と、縁、内側の深さ、底のすぼまりを分析し、空の状態を想定する。
+2) 写っているもののうち、器そのもの（縁・内面・絵柄・影・反射）を除いた部分を中身とする。箸・スプーン・包装・骨・種など食べないものは中身に含めない。薄い汚れやソースの跡は残食に数えない。
+3) 器の形状と中身の高さから体積を推定し、残量は配膳時の中身を100とした値にする。深い器やすぼまった底は、面積だけで判断しない。
+各器の shape に、判定した器の形状を日本語で入れます。
+各器の dishBefore と dishAfter に、それぞれの写真でのその器の内側（料理が入る面）の輪郭を16点以内の多角形1つで入れます。座標の取り方は before と同じです。
+各器の before に配膳写真の可食部、after に下膳写真の可食部の輪郭を多角形で入れます。座標は各写真の左上を(0,0)、右下を(1000,1000)とした {"x":横,"y":縦} です。器・骨・種・包装は含めません。離れた塊は別の多角形にし、1つの多角形は12点以内、可食部がなければ [] にします。
 見えない、隠れている、ふた付きなど判断できない器は remaining を null にします。推測で埋めないでください。
 2枚が同じ食事と思えない、または暗い・ぼけている場合は、retake に撮り直しの指示を日本語で書き、dishes を空にします。
 次のJSONだけを返してください。
-{"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
+{"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","shape":"器の形状","dishBefore":[{"x":0,"y":0}],"dishAfter":[{"x":0,"y":0}],"before":[[{"x":0,"y":0}]],"after":[[{"x":0,"y":0}]],"remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
 let timer=0;
 function progStart(){
  const t0=Date.now();
@@ -198,7 +210,8 @@ $('run').onclick=async()=>{
   if(v!==ver)return;
   if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length){$('msg').textContent=r.retake||'器を見つけられませんでした。明るい場所で撮り直してください。';return}
   dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
-  $('msg').textContent='';$('out').hidden=false;render();
+  dishes.forEach(x=>x.ai=x.v);
+  $('msg').textContent='';$('out').hidden=false;paint();calc();render();
   if(used!==conf(cfg.prov).model)$('msg').textContent=`予備のモデル（${used}）で判定しました。`;
  }catch(e){
   if(v===ver)$('msg').textContent='判定できませんでした。'+(e instanceof TypeError?'インターネット接続を確認してください。':e.message);
@@ -206,13 +219,85 @@ $('run').onclick=async()=>{
 };
 const avg=t=>{const a=dishes.filter(x=>x.type===t&&x.v!==null);return a.length?Math.round(a.reduce((s,x)=>s+x.v,0)/a.length/10):null};
 const fmt=v=>v===null?'―':v+'/10';
+const COLORS=['#e6194b','#2f6bff','#f58231','#911eb4','#00a6a6','#f032e6','#c9a400','#3cb44b'];
+function lab(r,g,b){
+ const f=v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92};
+ r=f(r);g=f(g);b=f(b);
+ const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+ const X=h((.4124*r+.3576*g+.1805*b)/.9505),Y=h(.2126*r+.7152*g+.0722*b),Z=h((.0193*r+.1192*g+.9505*b)/1.089);
+ return [116*Y-16,500*(X-Y),200*(Y-Z)];
+}
+const points=(poly,w,h)=>(Array.isArray(poly)?poly:[]).filter(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)).map(p=>[p.x*w/1000,p.y*h/1000]);
+function maskOf(polys,w,h,scale){
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+ polys.forEach(pts=>{
+  if(pts.length<3)return;
+  const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+  g.beginPath();pts.forEach((p,k)=>g[k?'lineTo':'moveTo'](mx+(p[0]-mx)*scale,my+(p[1]-my)*scale));g.fill();
+ });
+ return g.getImageData(0,0,w,h).data;
+}
+/* 器の内側をドット単位で判定し、食べ物のドット数÷器のドット数を返す */
+function paint(){
+ const th=+$('th').value;
+ ['before','after'].forEach((key,n)=>{
+  const im=$('i'+n),c=$('m'+n),g=c.getContext('2d',{willReadFrequently:true});
+  const w=c.width=im.naturalWidth,h=c.height=im.naturalHeight;g.drawImage(im,0,0);
+  const data=g.getImageData(0,0,w,h),p=data.data,src=p.slice(),labels=[];
+  const at=k=>lab(src[k*4],src[k*4+1],src[k*4+2]);
+  dishes.forEach((x,i)=>{
+   x.ratio=x.ratio||[null,null];x.ratio[n]=null;
+   const dish=points(x[n?'dishAfter':'dishBefore'],w,h);if(dish.length<3)return;
+   const inner=maskOf([dish],w,h,.92),core=maskOf([dish],w,h,.75);
+   const food=maskOf((Array.isArray(x[key])?x[key]:[]).map(q=>points(q,w,h)),w,h,1);
+   const area=[],empty=[],ring=[];
+   for(let k=0;k<w*h;k++){
+    if(inner[k*4+3]<128)continue;
+    area.push(k);
+    if(food[k*4+3]<128)empty.push(k);
+    if(core[k*4+3]<128)ring.push(k);
+   }
+   if(area.length<100)return;
+   const ref=(empty.length>area.length*.05?empty:ring).filter((_,m)=>m%7===0).map(at);
+   const base=[0,1,2].map(a=>ref.map(v=>v[a]).sort((m,q)=>m-q)[ref.length>>1]||0);
+   const rgb=COLORS[i%COLORS.length].match(/\w\w/g).map(v=>parseInt(v,16));
+   let count=0,sx=0,sy=0;
+   area.forEach(k=>{
+    const v=at(k),px=k%w,py=k/w|0;
+    const diff=Math.hypot((v[0]-base[0])*.5,v[1]-base[1],v[2]-base[2]);
+    const tex=px+2<w&&py+2<h?Math.abs(v[0]-at(k+2)[0])+Math.abs(v[0]-at(k+2*w)[0]):0;
+    if(diff<=th&&tex<=th*.8)return;
+    count++;sx+=px;sy+=py;
+    if(px%3<2&&py%3<2)rgb.forEach((u,a)=>p[k*4+a]=u);
+   });
+   x.ratio[n]=count/area.length;
+   if(count)labels.push([i+1,sx/count,sy/count]);
+  });
+  g.putImageData(data,0,0);
+  g.font='bold 32px sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#000';g.fillStyle='#fff';
+  labels.forEach(([t,a,b])=>{g.strokeText(t,a,b);g.fillText(t,a,b)});
+ });
+}
+/* 配膳時を10割として、減った分を摂取とする。汁物・飲み物と判定困難な器はAIの推定 */
+function calc(){
+ dishes.forEach(x=>{
+  const [b,a]=x.ratio||[];
+  x.byDot=x.type!=='汁物'&&x.type!=='飲み物'&&b>=.08&&a!==null&&a!==undefined;
+  x.dot=x.byDot?Math.round(Math.max(0,1-a/b)*10)*10:null;
+  if(!x.manual)x.v=x.byDot?x.dot:x.ai;
+ });
+}
+[0,1].forEach(n=>$('d'+n).onclick=()=>$('m'+n).toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(n?'下膳':'配膳')+'_可食部_'+$('date').value+'_'+$('meal').value+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/jpeg',.9));
 function render(){
  $('total').innerHTML=['主食','副食','汁物','飲み物'].map(t=>`${t} <span class="big">${fmt(avg(t))}</span> `).join('');
- $('list').innerHTML=dishes.map((x,i)=>`<div class="res"><b>${esc(x.name)}</b>（${esc(x.type)}・${esc(x.position)}）
+ $('list').innerHTML=dishes.map((x,i)=>`<div class="res"><b><span style="color:${COLORS[i%COLORS.length]}">■</span> ${i+1}. ${esc(x.name)}</b>（${esc(x.type)}・${esc(x.position)}・器：${esc(x.shape||'不明')}）　${x.v===null?'':'残食 約'+(100-x.v)+'%'}
 <div class="row"><select data-i="${i}" aria-label="摂取割合"><option value="">未判定</option>${[...Array(11)].map((_,n)=>`<option value="${n*10}" ${x.v===n*10?'selected':''}>${n*10}%摂取</option>`).join('')}</select></div>
+<div class="sub">${x.byDot?`配膳 10割 → 残り ${10-x.dot/10}割 → 摂取 ${x.dot/10}割（ドット判定）`:'ドット判定できないため、AIの推定値です'}</div>
+${x.byDot&&x.ai!==null&&Math.abs(x.ai-x.dot)>=30?`<div class="warn">AIの推定（摂取${x.ai/10}割）と差があります。画像を確認してください。</div>`:''}
 <div class="${x.v===null||x.confidence==='低'?'warn':'sub'}">確信度：${esc(x.confidence)}　${esc(x.reason)}</div></div>`).join('');
 }
-$('list').onchange=e=>{dishes[e.target.dataset.i].v=e.target.value===''?null:+e.target.value;render()};
+$('th').onchange=()=>{paint();calc();render()};
+$('list').onchange=e=>{dishes[e.target.dataset.i].manual=true;dishes[e.target.dataset.i].v=e.target.value===''?null:+e.target.value;render()};
 let records=[];try{records=JSON.parse(localStorage.getItem('mealAuto'))||[]}catch(e){}
 $('save').onclick=()=>{
  if(!$('user').value.trim()){$('msg').textContent='利用者名を入力してください。';return}
