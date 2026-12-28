@@ -30,16 +30,25 @@ textarea{width:100%}
 </head>
 <body>
 <main>
-<h1>食事摂取量の自動判定</h1>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>食事摂取量の自動判定</h1><button id="gear" aria-label="API設定" title="API設定" style="font-size:1.4rem;line-height:1">⚙️</button></div>
+<p class="sub" id="now"></p>
+<dialog id="dlg" style="width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px">
+<h2 style="font-size:1.1rem;margin:0 0 8px">API設定</h2>
+<label>AIサービス<select id="prov" style="width:100%"></select></label>
+<label>APIキー<input id="key" type="password" autocomplete="off" style="width:100%"></label>
+<label>モデル名<input id="model" autocomplete="off" style="width:100%"></label>
+<label id="urlRow">接続先URL（…/v1 まで）<input id="url" placeholder="https://example.com/v1" style="width:100%"></label>
+<p class="sub" id="help"></p>
+<label class="sub"><input id="keep" type="checkbox">この端末に保存（共用の端末ではチェックしない）</label>
+<div class="row" style="margin-top:8px"><button id="ng">キャンセル</button><button id="done">設定する</button></div>
+</dialog>
 <section>
 <div class="row"><input id="user" placeholder="利用者名（送信されません）"><input id="date" type="date"><select id="meal"><option>朝食</option><option selected>昼食</option><option>夕食</option><option>おやつ</option></select></div>
-<div class="row"><input id="key" type="password" autocomplete="off" placeholder="APIキー（sk-ant-…）" style="flex:1;min-width:14em"><label class="sub"><input id="keep" type="checkbox">この端末に保存</label></div>
-<p class="sub">APIキーは console.anthropic.com で発行します（利用は有料）。共用の端末では保存しないでください。キーを保存したファイルや端末を他の人に渡さないでください。</p>
 <div class="grid">
 <label class="shot"><b>配膳時</b><img id="i0" hidden alt="配膳時"><input id="f0" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
 <label class="shot"><b>下膳時</b><img id="i1" hidden alt="下膳時"><input id="f1" type="file" accept="image/*"><div class="sub">タップして撮影・選択</div></label>
 </div>
-<p class="sub">斜め上から、器の中身が全部見えるように、2枚を同じ向きで撮ってください。写真はAI（Claude）に送って判定します。顔や名札は写さないでください。</p>
+<p class="sub">斜め上から、器の中身が全部見えるように、2枚を同じ向きで撮ってください。写真は、設定したAIサービスに送って判定します。顔や名札は写さないでください。</p>
 <button class="go" id="run">判定する</button>
 <p class="warn" id="msg" role="status"></p>
 </section>
@@ -59,19 +68,57 @@ const blobs=[];let dishes=[],ver=0;
 const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let busy=false;
 const ready=()=>$('run').disabled=busy;
-try{const k=localStorage.getItem('mealKey');if(k){$('key').value=k;$('keep').checked=true}}catch(e){}
-const storeKey=()=>{try{$('keep').checked?localStorage.setItem('mealKey',$('key').value.trim()):localStorage.removeItem('mealKey')}catch(e){}};
-$('key').onchange=$('keep').onchange=storeKey;
+const PROVS={
+ gemini:{label:'Google Gemini',model:'gemini-3.8-flash',help:'キーは Google AI Studio（aistudio.google.com）で発行します。'},
+ openai:{label:'OpenAI',model:'gpt-6.1-terra',help:'キーは platform.openai.com で発行します。'},
+ claude:{label:'Anthropic Claude',model:'claude-sonnet-5-6',help:'キーは console.anthropic.com で発行します。'},
+ custom:{label:'その他（OpenAI互換）',model:'',help:'画像入力に対応し、ブラウザから直接接続できるサービスが必要です。'}};
+let cfg={prov:'gemini',keep:false,p:{}};
+try{const c=JSON.parse(localStorage.getItem('mealApi'));if(c&&PROVS[c.prov])cfg=c}catch(e){}
+const conf=n=>({key:'',url:'',model:PROVS[n].model,...cfg.p[n]});
+const now=()=>$('now').textContent=`使用するAI：${PROVS[cfg.prov].label}（${conf(cfg.prov).key?'キー設定済み':'キー未設定。右上の歯車から設定してください'}）`;
+for(const k in PROVS)$('prov').add(new Option(PROVS[k].label,k));
+function fill(){const n=$('prov').value,c=conf(n);$('key').value=c.key;$('model').value=c.model;$('url').value=c.url;$('help').textContent=PROVS[n].help+'利用料金は各サービスの規定によります。';$('urlRow').hidden=n!=='custom'}
+$('prov').onchange=fill;
+$('gear').onclick=()=>{$('prov').value=cfg.prov;$('keep').checked=cfg.keep;fill();$('dlg').showModal()};
+$('ng').onclick=()=>$('dlg').close();
+$('done').onclick=()=>{
+ const n=$('prov').value;cfg.prov=n;cfg.keep=$('keep').checked;
+ cfg.p[n]={key:$('key').value.trim(),model:$('model').value.trim()||PROVS[n].model,url:$('url').value.trim().replace(/\/+$/,'')};
+ try{cfg.keep?localStorage.setItem('mealApi',JSON.stringify(cfg)):localStorage.removeItem('mealApi')}catch(e){}
+ $('dlg').close();$('msg').textContent='';now();
+};
+try{localStorage.removeItem('mealKey')}catch(e){}
+now();
+async function post(url,headers,body){
+ const res=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
+ const j=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error((res.status===401||res.status===403?'APIキーを確認してください。':res.status===404?'モデル名か接続先URLを確認してください。':res.status===429?'利用上限に達しました。少し待つか、契約内容を確認してください。':'')+`（${res.status} ${j.error?.message||''}）`);
+ return j;
+}
 async function ask(){
- const images=await Promise.all(blobs.map(b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=ng;r.readAsDataURL(b)})));
- const content=[];
- images.forEach((data,n)=>content.push({type:'text',text:n?'下膳時':'配膳時'},{type:'image',source:{type:'base64',media_type:'image/jpeg',data}}));
- content.push({type:'text',text:PROMPT});
- const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':$('key').value.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:8000,messages:[{role:'user',content}]})});
- const j=await res.json();
- if(!res.ok)throw new Error(res.status===401?'APIキーが正しくありません。':res.status===429?'利用が集中しています。少し待ってください。':res.status+' '+(j.error?.message||''));
- const t=j.content.filter(c=>c.type==='text').map(c=>c.text).join('');
- return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+ const n=cfg.prov,{key,model,url}=conf(n);
+ const imgs=await Promise.all(blobs.map(b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(b)})));
+ const names=['配膳時','下膳時'],b64=u=>u.split(',')[1],auth={authorization:'Bearer '+key};
+ let t='';
+ if(n==='gemini'){
+  const parts=imgs.flatMap((u,i)=>[{text:names[i]},{inlineData:{mimeType:'image/jpeg',data:b64(u)}}]);
+  const j=await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{'x-goog-api-key':key},{contents:[{role:'user',parts:[...parts,{text:PROMPT}]}],generationConfig:{responseMimeType:'application/json'}});
+  t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+ }else if(n==='openai'){
+  const content=imgs.flatMap((u,i)=>[{type:'input_text',text:names[i]},{type:'input_image',image_url:u}]);
+  const j=await post('https://api.openai.com/v1/responses',auth,{model,input:[{role:'user',content:[...content,{type:'input_text',text:PROMPT}]}]});
+  t=(j.output||[]).flatMap(o=>o.content||[]).filter(c=>c.type==='output_text').map(c=>c.text).join('');
+ }else if(n==='claude'){
+  const content=imgs.flatMap((u,i)=>[{type:'text',text:names[i]},{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64(u)}}]);
+  const j=await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model,max_tokens:8000,messages:[{role:'user',content:[...content,{type:'text',text:PROMPT}]}]});
+  t=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+ }else{
+  const content=imgs.flatMap((u,i)=>[{type:'text',text:names[i]},{type:'image_url',image_url:{url:u}}]);
+  const j=await post(url+'/chat/completions',auth,{model,messages:[{role:'user',content:[...content,{type:'text',text:PROMPT}]}]});
+  t=j.choices?.[0]?.message?.content||'';
+ }
+ try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){throw new Error('AIの回答を読み取れませんでした。もう一度押してください。')}
 }
 [0,1].forEach(n=>$('f'+n).onchange=e=>{
  const f=e.target.files[0];if(!f)return;
@@ -94,8 +141,8 @@ const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者
 {"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
 $('run').onclick=async()=>{
  if(!blobs[0]||!blobs[1]){$('msg').textContent=(!blobs[0]?'配膳時':'下膳時')+'の写真がまだ読み込めていません。もう一度選んでください。';return}
- if(!$('key').value.trim()){$('msg').textContent='APIキーを入力してください。';return}
- storeKey();
+ const c=conf(cfg.prov);
+ if(!c.key||!c.model||(cfg.prov==='custom'&&!c.url)){$('msg').textContent='右上の歯車からAPIを設定してください。';return}
  const v=ver;busy=true;ready();$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
  try{
   const r=await ask();
