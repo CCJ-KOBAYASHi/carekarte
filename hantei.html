@@ -47,6 +47,7 @@ dialog:focus,dialog:focus-visible{outline:none}
 <label>AIサービス<select id="prov" style="width:100%"></select></label>
 <label>APIキー<input id="key" type="password" autocomplete="off" style="width:100%"></label>
 <label>モデル名<input id="model" autocomplete="off" style="width:100%"></label>
+<label>予備モデル（カンマ区切り）<input id="subm" autocomplete="off" style="width:100%"></label>
 <label id="urlRow">接続先URL（…/v1 まで）<input id="url" placeholder="https://example.com/v1" style="width:100%"></label>
 <p class="sub" id="help"></p>
 <label class="sub"><input id="keep" type="checkbox">この端末に保存（共用の端末ではチェックしない）</label>
@@ -79,30 +80,31 @@ const d=new Date();$('date').value=new Date(d-d.getTimezoneOffset()*6e4).toISOSt
 let busy=false;
 const ready=()=>$('run').disabled=busy;
 const PROVS={
- gemini:{label:'Google Gemini',model:'gemini-3.8-flash',help:'キーは Google AI Studio（aistudio.google.com）で発行します。'},
- openai:{label:'OpenAI',model:'gpt-6.1-terra',help:'キーは platform.openai.com で発行します。'},
- claude:{label:'Anthropic Claude',model:'claude-sonnet-5-6',help:'キーは console.anthropic.com で発行します。'},
- custom:{label:'その他（OpenAI互換）',model:'',help:'画像入力に対応し、ブラウザから直接接続できるサービスが必要です。'}};
+ gemini:{label:'Google Gemini',model:'gemini-3.8-flash',sub:'gemini-3.6-flash, gemini-3.5-flash-lite',help:'キーは Google AI Studio（aistudio.google.com）で発行します。'},
+ openai:{label:'OpenAI',model:'gpt-6.1-terra',sub:'gpt-6-luna',help:'キーは platform.openai.com で発行します。'},
+ claude:{label:'Anthropic Claude',model:'claude-sonnet-5-6',sub:'claude-haiku-5-5',help:'キーは console.anthropic.com で発行します。'},
+ custom:{label:'その他（OpenAI互換）',model:'',sub:'',help:'画像入力に対応し、ブラウザから直接接続できるサービスが必要です。'}};
 let cfg={prov:'gemini',keep:false,p:{}};
 try{const c=JSON.parse(localStorage.getItem('mealApi'));if(c&&PROVS[c.prov])cfg=c}catch(e){}
-const conf=n=>({key:'',url:'',model:PROVS[n].model,...cfg.p[n]});
+const conf=n=>({key:'',url:'',model:PROVS[n].model,sub:PROVS[n].sub,...cfg.p[n]});
 const now=()=>$('now').textContent=`使用するAI：${PROVS[cfg.prov].label}（${conf(cfg.prov).key?'キー設定済み':'キー未設定。右上の歯車から設定してください'}）`;
 for(const k in PROVS)$('prov').add(new Option(PROVS[k].label,k));
-function fill(){const n=$('prov').value,c=conf(n);$('key').value=c.key;$('model').value=c.model;$('url').value=c.url;$('help').textContent=PROVS[n].help+'利用料金は各サービスの規定によります。';$('urlRow').hidden=n!=='custom'}
+function fill(){const n=$('prov').value,c=conf(n);$('key').value=c.key;$('model').value=c.model;$('subm').value=c.sub;$('url').value=c.url;$('help').textContent=PROVS[n].help+'利用料金は各サービスの規定によります。';$('urlRow').hidden=n!=='custom'}
 $('prov').onchange=fill;
 $('gear').onclick=()=>{$('prov').value=cfg.prov;$('keep').checked=cfg.keep;fill();$('dlg').showModal()};
 $('ng').onclick=()=>$('dlg').close();
 $('done').onclick=()=>{
  const n=$('prov').value;cfg.prov=n;cfg.keep=$('keep').checked;
- cfg.p[n]={key:$('key').value.trim(),model:$('model').value.trim()||PROVS[n].model,url:$('url').value.trim().replace(/\/+$/,'')};
+ cfg.p[n]={key:$('key').value.trim(),model:$('model').value.trim()||PROVS[n].model,sub:$('subm').value.trim(),url:$('url').value.trim().replace(/\/+$/,'')};
  try{cfg.keep?localStorage.setItem('mealApi',JSON.stringify(cfg)):localStorage.removeItem('mealApi')}catch(e){}
  $('dlg').close();$('msg').textContent='';now();
 };
 try{localStorage.removeItem('mealKey')}catch(e){}
 now();
 async function post(url,headers,body){
- const res=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
- const j=await res.json().catch(()=>({}));
+ const signal=AbortSignal.timeout(60000);
+ const res=await fetch(url,{signal,method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
+ const j=await res.json().catch(e=>{if(signal.aborted)throw e;return {}});
  if(!res.ok)throw Object.assign(new Error((res.status===401||res.status===403?'APIキーを確認してください。':res.status===404?'モデル名か接続先URLを確認してください。':res.status===429?'利用上限に達しました。少し待つか、契約内容を確認してください。':'')+`（${res.status} ${j.error?.message||''}）`),{status:res.status});
  return j;
 }
@@ -110,22 +112,25 @@ const BUSY=[500,502,503,504,529];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let used='';
 async function ask(){
- const n=cfg.prov,first=conf(n).model;
- const models=[...new Set(n==='gemini'?[first,'gemini-3.6-flash','gemini-3.5-flash-lite']:[first])];
+ const c=conf(cfg.prov);
+ const models=[...new Set([c.model,...c.sub.split(/[,、]/).map(x=>x.trim()).filter(Boolean)])];
  let last;
  for(const [i,m] of models.entries()){
-  for(let t=0;t<3;t++){
+  if(i)$('msg').textContent=`別のモデル（${m}）で接続しています…`;
+  for(let t=0;t<2;t++){
    try{const r=await askOnce(m);used=m;return r}
    catch(e){
     last=e;
+    if(e.name==='TimeoutError'){$('msg').textContent='60秒以内に応答がありませんでした。';break}
     if(e.status===404&&i>0)break;
-    if(!BUSY.includes(e.status))throw e;
-    if(t<2){$('msg').textContent=`混雑しています。自動で再試行します…（${m}・${t+2}回目）`;await wait([3000,8000][t])}
+    if(e.status===429)break;
+    if(e.status&&!BUSY.includes(e.status))throw e;
+    if(e instanceof TypeError)throw e;
+    if(t===0){$('msg').textContent=`失敗したため、もう一度試しています…（${m}）`;await wait(3000)}
    }
   }
-  if(models[i+1])$('msg').textContent='別のモデルに切り替えて判定しています…';
  }
- if(BUSY.includes(last.status))throw new Error('AIサービスが混雑しています。数分後に押し直すか、歯車から別のサービスに切り替えてください。（'+last.status+'）');
+ if(last.name==='TimeoutError'||BUSY.includes(last.status))throw new Error('どのモデルも応答できませんでした。数分後に押し直すか、歯車から別のサービスに切り替えてください。');
  throw last;
 }
 async function askOnce(model){
@@ -194,7 +199,7 @@ $('run').onclick=async()=>{
   if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length){$('msg').textContent=r.retake||'器を見つけられませんでした。明るい場所で撮り直してください。';return}
   dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
   $('msg').textContent='';$('out').hidden=false;render();
-  if(used!==conf(cfg.prov).model)$('msg').textContent=`混雑のため、予備のモデル（${used}）で判定しました。`;
+  if(used!==conf(cfg.prov).model)$('msg').textContent=`予備のモデル（${used}）で判定しました。`;
  }catch(e){
   if(v===ver)$('msg').textContent='判定できませんでした。'+(e instanceof TypeError?'インターネット接続を確認してください。':e.message);
  }finally{progStop();busy=false;ready()}
