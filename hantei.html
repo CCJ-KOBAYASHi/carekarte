@@ -280,7 +280,7 @@ $('run').onclick=async()=>{
  if(!configured())return;
  lock(true);batch='';progStart();
  const err=await judge();progStop();lock(false);
- if(!err&&curId){const it=items.find(x=>x.id===curId);if(it){it.dishes=dishes;it.error='';await put(it);list()}}
+ if(!err)await stockSave(true);
 };
 const wari=v=>Math.floor(v/10);
 const band=v=>v===null?'b0':v<30?'b1':v<50?'b2':v<80?'b3':'b4';
@@ -361,7 +361,7 @@ function calc(){
  dishes.forEach(x=>{
   const [b,a]=x.ratio||[];
   x.byDot=x.type!=='汁物'&&x.type!=='飲み物'&&b>=.08&&a!==null&&a!==undefined;
-  x.dot=x.byDot?Math.floor(Math.max(0,1-a/b)*100+1e-9):null;
+  x.dot=x.byDot?(a/b<0.1?100:Math.floor(Math.max(0,1-a/b)*100+1e-9)):null;
   if(!x.manual)x.v=x.byDot?x.dot:x.ai;
  });
 }
@@ -409,19 +409,27 @@ async function load(it){
   blobs[n]=it.blobs[n];const im=$('i'+n);im.src=URL.createObjectURL(it.blobs[n]);im.hidden=false;await im.decode();
  }
 }
-$('stock').onclick=async()=>{
+async function stockSave(keep){
  const user=$('user').value.trim(),date=$('date').value,meal=$('meal').value;
- if(!user||!(blobs[0]||blobs[1])){$('msg').textContent='利用者名を入力し、写真を選んでください。';return}
+ if(!user||!(blobs[0]||blobs[1])){$('msg').textContent='利用者名を入力し、写真を選んでください。';return false}
  const same=items.find(x=>x.user===user&&x.date===date&&x.meal===meal);
- if(same&&same.id!==curId&&blobs[0]&&same.blobs[0]){$('msg').textContent='同じ利用者・食事の保存があります。利用者一覧のマスから追加してください。';return}
+ if(same&&same.id!==curId&&blobs[0]&&same.blobs[0]){$('msg').textContent='同じ利用者・食事の保存があります。利用者一覧のマスから追加してください。';return false}
  const old=same||items.find(x=>x.id===curId);
  const next=[blobs[0]||old?.blobs[0],blobs[1]||old?.blobs[1]];
  const unchanged=old&&next.every((b,n)=>b===old.blobs[n]);
- const it={id:old?old.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),user,date,meal,blobs:next,dishes:dishes.length?dishes:unchanged?old.dishes:null,recorded:unchanged&&old.recorded,error:''};
- await put(it);
+ const it={id:old?old.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),user,date,meal,blobs:next,dishes:dishes.length?dishes:unchanged?old.dishes:null,recorded:!!(unchanged&&old.dishes===(dishes.length?dishes:old.dishes)&&old.recorded),error:''};
+ try{await put(it)}catch(e){return false}
  if(old)items[items.indexOf(old)]=it;else items.push(it);
- clearForm();list();$('msg').textContent=`${user}さんを保存しました。`;
-};
+ if(keep){curId=it.id;$('f0').value=$('f1').value=''}else clearForm();
+ list();$('msg').textContent=`${user}さんを保存しました。`;return true;
+}
+$('stock').onclick=()=>stockSave();
+async function autoSave(key){
+ if(!unsaved()||await stockSave()){armed='';return true}
+ if(armed===key){armed='';return true}
+ armed=key;screen(false);$('msg').textContent+=' 破棄して移る場合は、もう一度同じ操作をしてください。';return false;
+}
+
 $('stop').onclick=()=>{stopped=true;$('stop').textContent='この件が終わると停止します'};
 $('all').onclick=async()=>{
  const todo=items.filter(x=>x.blobs[0]&&x.blobs[1]&&!x.dishes);
@@ -470,9 +478,9 @@ $('grid').onclick=$('day').onclick=async e=>{
   if(b.textContent==='削除'){b.textContent='もう一度押すと削除';return}
   const id=b.dataset.remove;await tx('readwrite',o=>o.delete(id));items=items.filter(x=>x.id!==id);if(curId===id)clearForm();grid();return;
  }
- if(b.dataset.name){selUser=b.dataset.name;$('out').hidden=true;renderDay();screen(true);return}
+ if(b.dataset.name){if(!await autoSave('n'+b.dataset.name))return;selUser=b.dataset.name;$('out').hidden=true;renderDay();screen(true);return}
  const {u,m}=b.dataset,key=u+m;
- if(unsaved()&&armed!==key){armed=key;$('msg').textContent='未保存の写真があります。先に保存してください。破棄して移る場合は、もう一度同じマスを押してください。';$('msg').scrollIntoView();return}
+ if(!await autoSave(key))return;
  armed='';screen(false);
  const it=find(u,m);
  if(it){await load(it);if(it.dishes){dishes=it.dishes;show()}}
@@ -486,13 +494,13 @@ $('addName').onclick=()=>{
  $('newName').value='';grid();
 };
 let lastDate=$('date').value;
-function setDate(v){
+async function setDate(v){
  if(busy||!v){$('date').value=$('gday').value=lastDate;return}
- if(v!==lastDate&&unsaved()&&armed!=='d'+v){
-  armed='d'+v;$('date').value=$('gday').value=lastDate;
-  $('msg').textContent='未保存の写真があります。先に保存してください。破棄して日付を変える場合は、もう一度同じ操作をしてください。';$('msg').scrollIntoView();return;
+ if(v!==lastDate){
+  $('date').value=$('gday').value=lastDate;
+  if(!await autoSave('d'+v))return;
  }
- armed='';lastDate=$('date').value=v;
+ lastDate=$('date').value=v;
  const u=$('user').value;clearForm();$('user').value=u;grid();
 }
 $('date').onchange=()=>setDate($('date').value);
