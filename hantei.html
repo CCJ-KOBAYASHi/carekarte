@@ -83,6 +83,15 @@ body.detail main{display:block}
 #task button{font-size:.85rem;padding:3px 10px}
 #task progress{width:90px;vertical-align:middle;accent-color:var(--main)}
 body.tasked{padding-top:44px}
+.res.chk{border:4px solid #ffd400;border-radius:8px;padding:8px;margin:8px 0}
+body.detail .wrap{max-width:1100px}
+main{max-width:1100px}
+#out,#home{max-width:640px;margin-left:auto;margin-right:auto}
+#home{display:block;margin-left:0}
+#day .cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(11%,calc(50% - 210px)) 12px}
+#day .cards>*{flex:0 0 100%;scroll-snap-align:center}
+#day .cards .res{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);opacity:.55;transition:opacity .2s}
+#day .cards .res.on{opacity:1;border:2px solid var(--main)}
 </style>
 </head>
 <body>
@@ -120,6 +129,7 @@ body.tasked{padding-top:44px}
 <section id="day" hidden></section>
 
 <section id="out" hidden>
+<div id="nav" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button id="pv">◀ 前</button><span class="sub" id="pos"></span><button id="nx">次 ▶</button></div>
 <div id="total"></div>
 <p class="sub">色のドット＝食べ物と判定した部分（番号は下の一覧と対応）</p>
 <div class="grid">
@@ -294,10 +304,11 @@ function configured(){
 function screen(detail){document.body.classList.toggle('detail',detail);scrollTo(0,0)}
 $('home').onclick=()=>screen(false);
 $('msg').onclick=()=>$('msg').textContent='';
-function show(){$('out').hidden=false;paint();calc();selUser='';renderDay();screen(true);render()}
+function show(){$('out').hidden=false;paint();calc();selUser='';renderDay();screen(true);render();position()}
 function lock(on){busy=on;ready();$('all').disabled=$('stock').disabled=on}
 const jobs=[];let working=false,total=0,done=0;
-const needCheck=list=>list.some(x=>x.v===null||x.confidence==='低'||(x.type!=='汁物'&&x.type!=='飲み物'&&!x.byDot)||(x.byDot&&x.ai!==null&&Math.abs(x.ai-x.dot)>=30));
+const needOne=x=>!x.manual&&(x.v===null||x.confidence==='低'||(x.type!=='汁物'&&x.type!=='飲み物'&&!x.byDot)||(x.byDot&&x.ai!==null&&Math.abs(x.ai-x.dot)>=30));
+const needCheck=list=>list.some(needOne);
 const count=()=>$('cnt').textContent=$('tcnt').textContent=working?`${Math.min(done+1,total)}/${total}`:'';
 function enqueue(ids){
  ids.forEach(id=>{if(!jobs.includes(id)){jobs.push(id);total++}});
@@ -430,7 +441,7 @@ function calc(list=dishes){
 [0,1].forEach(n=>$('d'+n).onclick=()=>$('m'+n).toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(n?'下膳':'配膳')+'_可食部_'+$('date').value+'_'+$('meal').value+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/jpeg',.9));
 function render(){
  $('total').innerHTML=`<div><b>${esc($('user').value||'（名前未入力）')}　${esc($('date').value)}　${esc($('meal').value)}</b></div>`+TYPES.map(t=>`${t} <span class="big">${badge(avg(t))}</span> `).join('');
- $('list').innerHTML=dishes.map((x,i)=>`<div class="res"><b><span style="color:${COLORS[i%COLORS.length]}">■</span> ${i+1}. ${esc(x.name)}</b>（${esc(x.type)}・${esc(x.position)}・器：${esc(x.shape||'不明')}）　${x.v===null?'':'残食 '+(10-wari(x.v))+'割'}
+ $('list').innerHTML=dishes.map((x,i)=>`<div class="res${needOne(x)&&!items.find(y=>y.id===curId)?.recorded?' chk':''}"><b><span style="color:${COLORS[i%COLORS.length]}">■</span> ${i+1}. ${esc(x.name)}</b>（${esc(x.type)}・${esc(x.position)}・器：${esc(x.shape||'不明')}）　${x.v===null?'':'残食 '+(10-wari(x.v))+'割'}
 <div class="row">区分 <select data-i="${i}" data-f="type" aria-label="区分">${TYPES.map(t=>`<option ${x.type===t?'selected':''}>${t}</option>`).join('')}</select> 摂取 <select data-i="${i}" aria-label="摂取割合" class="${band(x.v)}"><option value="">未判定</option>${[...Array(11)].map((_,n)=>`<option value="${n*10}" ${x.v!==null&&wari(x.v)===n?'selected':''}>${n}割</option>`).join('')}</select></div>
 <div class="sub">${x.byDot?`① 器：${esc(x.shape||'不明')}　② 配膳ドット 10割　③ 残量ドット ${10-wari(x.dot)}割　④ 差し引き摂取 ${wari(x.dot)}割（${x.count[0]}点→${x.count[1]}点・器の大きさで補正）`:'ドット判定できないため、AIの推定値です'}</div>
 ${x.byDot&&x.ai!==null&&Math.abs(x.ai-x.dot)>=30?`<div class="warn">AIの推定（摂取${wari(x.ai)}割）と差があります。画像を確認してください。</div>`:''}
@@ -539,6 +550,7 @@ $('grid').onclick=$('day').onclick=async e=>{
   if(b.textContent==='削除'){b.textContent='もう一度押すと削除';return}
   const id=b.dataset.remove;await tx('readwrite',o=>o.delete(id));items=items.filter(x=>x.id!==id);if(curId===id)clearForm();grid();return;
  }
+ if(b.dataset.step){moveUser(+b.dataset.step);return}
  if(b.dataset.id){
   const it=items.find(x=>x.id===b.dataset.id);if(!it||!await autoSave('h'+it.id))return;
   screen(false);await load(it);lastDate=it.date;grid();if(it.dishes){dishes=it.dishes;show()}return;
@@ -574,17 +586,33 @@ const shift=n=>{const t=new Date(lastDate+'T00:00:00Z');t.setUTCDate(t.getUTCDat
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 let selUser='',urls=[];
 const ORDER=['朝食','昼食','おやつ','夕食'];
+let shownUser='';
+function mark(){
+ const box=document.querySelector('#day .cards');if(!box)return;
+ const mid=box.getBoundingClientRect().left+box.clientWidth/2;let best,near=1e9;
+ box.querySelectorAll('.res').forEach(c=>{c.classList.remove('on');const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<near){near=d;best=c}});
+ best?.classList.add('on');
+}
+function place(left){
+ const box=document.querySelector('#day .cards');if(!box)return;
+ const c=left===null?box.querySelector(`.res[data-date="${$('date').value}"]`):null;
+ if(c)box.scrollLeft+=c.getBoundingClientRect().left+c.offsetWidth/2-box.getBoundingClientRect().left-box.clientWidth/2;
+ else if(left!==null)box.scrollLeft=left;
+ box.onscroll=mark;mark();
+}
 function renderDay(){
+ const keep=shownUser===selUser?document.querySelector('#day .cards')?.scrollLeft??null:null;
+ shownUser=selUser;requestAnimationFrame(()=>place(keep));
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
  $('day').hidden=!selUser;if(!selUser)return;
  const pct=(it,type)=>badge(rate(it.dishes,type));
  const photo=(b,label)=>{if(!b)return `<div class="sub">${label}：写真なし</div>`;const u=URL.createObjectURL(b);urls.push(u);return `<figure style="margin:0"><figcaption class="sub">${label}</figcaption><img src="${u}" alt="${label}" style="width:100%"></figure>`};
- $('day').innerHTML=`<h2 style="font-size:1.05rem;margin:0">${esc(selUser)}さんの食事記録（新しい順）</h2>`+(items.filter(x=>x.user===selUser).sort((p,q)=>q.date.localeCompare(p.date)||ORDER.indexOf(q.meal)-ORDER.indexOf(p.meal)).map(it=>{const m=it.meal;
-  return `<div class="res">${MICON[m]||''}<b>${esc(it.date)}　${m}</b>　<span class="sub">${esc(it?status(it):'記録なし')}</span>
+ $('day').innerHTML=`<h2 style="font-size:1.05rem;margin:0">${esc(selUser)}さんの食事記録（新しい順）</h2><div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button data-step="-1">◀ 前の人</button><span class="sub">${users().indexOf(selUser)+1}／${users().length}人</span><button data-step="1">次の人 ▶</button></div><div class="cards">`+(items.filter(x=>x.user===selUser).sort((p,q)=>q.date.localeCompare(p.date)||ORDER.indexOf(q.meal)-ORDER.indexOf(p.meal)).map(it=>{const m=it.meal;
+  return `<div class="res" data-date="${esc(it.date)}">${MICON[m]||''}<b>${esc(it.date)}　${m}</b>　<span class="sub">${esc(it?status(it):'記録なし')}</span>
   ${it?`<div class="grid">${photo(it.blobs[0],'配膳')}${photo(it.blobs[1],'下膳')}</div>`:''}
   ${it?.dishes?`<div>${TYPES.slice(0,3).map(t=>`${t} ${pct(it,t)}`).join('　')}</div><div class="sub">${it.dishes.map(x=>`${esc(x.name)} ${badge(x.v)}`).join(' ／ ')}</div>`:''}
   <button data-id="${it.id}">開く</button> ${it?`<button data-remove="${it.id}">削除</button>`:''}</div>`;
- }).join('')||'<p class="sub">まだ記録がありません。</p>');
+ }).join('')||'<p class="sub">まだ記録がありません。</p>')+'</div>';
 }
 $('meal').onchange=grid;
 $('fcond').onchange=$('fmeal').onchange=grid;
@@ -598,6 +626,45 @@ document.addEventListener('click',e=>{
 });
 $('zimg').onclick=()=>fit(!$('zimg').dataset.big);
 $('zclose').onclick=()=>$('zoom').close();
+
+const cards=()=>items.filter(x=>x.dishes&&x.date===$('date').value).sort((a,b)=>ORDER.indexOf(a.meal)-ORDER.indexOf(b.meal)||a.user.localeCompare(b.user,'ja'));
+function position(){
+ const a=cards(),n=a.findIndex(x=>x.id===curId);
+ $('nav').style.display=n<0?'none':'flex';$('pos').textContent=`${n+1}／${a.length}件（左右にスワイプ）`;
+ $('pv').disabled=n<=0;$('nx').disabled=n>=a.length-1;
+}
+let moving=false;
+async function move(step){
+ if(moving)return;
+ const a=cards(),n=a.findIndex(x=>x.id===curId),it=a[n+step];if(n<0||!it)return;
+ moving=true;
+ try{await load(it);dishes=it.dishes;$('msg').textContent='';show();grid()}finally{moving=false}
+}
+$('pv').onclick=()=>move(-1);$('nx').onclick=()=>move(1);
+let sx=null,sy=0;
+$('out').addEventListener('touchstart',e=>{sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+$('out').addEventListener('touchend',e=>{
+ if(sx===null)return;
+ const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)move(dx<0?1:-1);
+},{passive:true});
+$('list').addEventListener('change',async()=>{const it=items.find(x=>x.id===curId);if(it){it.dishes=dishes;await put(it);grid()}});
+$('save').addEventListener('click',()=>setTimeout(render,300));
+
+function users(){return [...new Set([...names,...items.map(x=>x.user)])].sort((a,b)=>a.localeCompare(b,'ja'))}
+function moveUser(step){
+ const a=users(),n=a.indexOf(selUser);if(n<0||a.length<2)return;
+ selUser=a[(n+step+a.length)%a.length];renderDay();scrollTo(0,0);
+}
+let ux=null,uy=0;
+$('day').addEventListener('touchstart',e=>{ux=e.touches.length===1&&!e.target.closest('.cards')?e.touches[0].clientX:null;uy=e.touches[0].clientY},{passive:true});
+$('day').addEventListener('touchend',e=>{
+ if(ux===null)return;
+ const dx=e.changedTouches[0].clientX-ux,dy=e.changedTouches[0].clientY-uy;ux=null;
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)moveUser(dx<0?1:-1);
+},{passive:true});
+
+$('day').addEventListener('click',e=>{const c=e.target.closest('.cards .res');if(c&&!c.classList.contains('on')&&!e.target.closest('button,img'))c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 </script>
 </body>
 </html>
