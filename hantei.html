@@ -26,17 +26,21 @@ button{cursor:pointer}button:disabled{opacity:.5}
 .big{font-size:1.8rem;font-weight:bold;color:var(--main)}
 .res{border-top:1px solid var(--line);padding:8px 0}
 textarea{width:100%}
+dialog{border:2px solid var(--main)!important;outline:none}
+input,select,button,textarea,progress{accent-color:var(--main)}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+dialog:focus,dialog:focus-visible{outline:none}
+.spin{color:var(--main);animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <main>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>食事摂取量の自動判定</h1><button id="gear" aria-label="API設定" title="API設定" style="font-size:1.4rem;line-height:1">⚙️</button></div>
 <p class="sub" id="now"></p>
-<dialog id="prog" aria-label="判定の進捗" style="width:min(86vw,340px);text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px">
-<div class="big" id="pct" style="font-size:2.6rem">0%</div>
-<progress id="bar" max="100" value="0" aria-label="進捗" style="width:100%;height:18px;accent-color:var(--main)"></progress>
+<dialog id="prog" aria-label="判定中" style="width:min(86vw,340px);text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px">
+<svg class="spin" viewBox="0 0 24 24" width="72" height="72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M19.5 2.5v4.8h-4.8"/></svg>
 <p id="stage" role="status"></p>
-<p class="sub">割合は経過時間からの目安です。</p>
 </dialog>
 <dialog id="dlg" style="width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px">
 <h2 style="font-size:1.1rem;margin:0 0 8px">API設定</h2>
@@ -168,23 +172,14 @@ const PROMPT=`あなたは介護施設の食事摂取量を記録する補助者
 2枚が同じ食事と思えない、または暗い・ぼけている場合は、retake に撮り直しの指示を日本語で書き、dishes を空にします。
 次のJSONだけを返してください。
 {"retake":null,"dishes":[{"name":"料理名","type":"主食|副食|汁物|飲み物","position":"配膳写真での位置","remaining":0から100の整数かnull,"confidence":"高|中|低","reason":"根拠を30字以内"}]}`;
-let timer=0,took=20;
-function setPct(p){$('pct').textContent=Math.floor(p)+'%';$('bar').value=p}
+let timer=0;
 function progStart(){
- const t0=Date.now();setPct(0);$('prog').showModal();
+ const t0=Date.now();
  const tick=()=>{
-  const sec=(Date.now()-t0)/1000,p=Math.min(95,95*(1-Math.exp(-2.5*sec/took)));
-  setPct(p);
   const m=$('msg').textContent;
-  $('stage').textContent=m&&!m.startsWith('判定しています')?m:p<15?'写真を送っています…':p<80?'器と料理を判定しています…':'結果を待っています…';
+  $('stage').textContent=m&&!m.startsWith('判定しています')?m:Date.now()-t0<20000?'判定しています…':'判定しています。もう少しお待ちください…';
  };
- timer=setInterval(tick,200);
- progStart.t0=t0;
-}
-async function progDone(){
- clearInterval(timer);took=Math.max(5,(Date.now()-progStart.t0)/1000);
- setPct(100);$('stage').textContent='判定が終わりました';
- await new Promise(r=>setTimeout(r,600));
+ tick();$('prog').showModal();timer=setInterval(tick,300);
 }
 function progStop(){clearInterval(timer);$('prog').close()}
 $('prog').oncancel=e=>e.preventDefault();
@@ -195,7 +190,6 @@ $('run').onclick=async()=>{
  const v=ver;busy=true;ready();progStart();$('out').hidden=true;$('msg').textContent='判定しています…（数十秒かかることがあります）';
  try{
   const r=await ask();
-  await progDone();
   if(v!==ver)return;
   if(r.retake||!Array.isArray(r.dishes)||!r.dishes.length){$('msg').textContent=r.retake||'器を見つけられませんでした。明るい場所で撮り直してください。';return}
   dishes=r.dishes.map(x=>({...x,v:typeof x.remaining==='number'?Math.round((100-Math.min(100,Math.max(0,x.remaining)))/10)*10:null}));
